@@ -16,7 +16,7 @@
 - [web-search-and-reach.md](../references/web-search-and-reach.md)
 
 ## Execution Instructions
-Use egolite browser (and Agent-Reach when platform extraction is required) to search exact subject + action + date/place for real footage, archival clips, and original document captures.
+Use egolite browser (and Agent-Reach when platform extraction is required) to search exact subject + action + date/place for **real moving video B-roll** (Wikimedia Commons videos, Internet Archive, NASA/government public domain, Creative Commons / news / industry clips) plus original document captures. Target **30%–60% moving video coverage** across the film—do not settle for 3–4 static `.jpg` photos when real moving footage exists.
 
 ## Handoff Gate
 Do not pass to the next step until `media/candidates.json` is written, verified against `brief-ledger.md` (if created), and any unresolved gaps are explicitly flagged.

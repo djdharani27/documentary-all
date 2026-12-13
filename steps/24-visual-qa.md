@@ -16,7 +16,7 @@
 - [animation-engineering.md](../references/animation-engineering.md)
 
 ## Execution Instructions
-Verify backward seeking renderAt(t), inspect busiest frames at 1920x1080 and 640x360, and check label collisions, chart units, contrast, and caption clearance.
+Verify backward seeking `renderAt(t)`, inspect busiest frames at `1920x1080` and downscaled `640x360`, and check label collisions, chart units, contrast, and caption clearance (`>= 42px` subtitles/captions, `>= 56px` headlines, `>= 36px` labels at 1080p). **Audit pacing & mix:** fail QA if cut density is `< 7 cuts/min`, if any shot holds a bare/static Cream void `> 1.5s`, if moving video B-roll is `< 25%` of shots without documented cause, or if the music bed chops in and out every few seconds.
 
 ## Handoff Gate
 Do not pass to the next step until `qa/report.md` is written, verified against `brief-ledger.md` (if created), and any unresolved gaps are explicitly flagged.

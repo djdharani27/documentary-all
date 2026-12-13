@@ -51,6 +51,8 @@ Execute sequentially or fan out independent subagents across these 5 phases (det
 
 ## Core non-negotiable guardrails
 
-- **0% AI-slop:** None of the 7 top-performing reference films relied on AI-generated video; they combined real archival/stock footage with clean 2D/2.5D/3D explanatory graphics.
-- **Clause-paced, not beat-locked:** Cut on spoken syntax and breath pauses; reserve subtle `pop`/`ding`/`whoosh` SFX for intra-shot graphic reveals.
-- **Honesty:** Keep observations, inferences, and proposals separate. Never fabricate documents, quotes, data, or clearances. Report the exact completion state (plan, storyboard, timed preview, or inspected MP4).
+- **0% AI-slop, real moving B-roll required:** None of the 7 top-performing reference films relied on AI-generated video, and none were 95% static slides. Target **30%–60% real moving video/archival footage** (never substitute 3–4 static `.jpg`s for an entire film's B-roll).
+- **1 Beat ≠ 1 Shot (8–14 cuts/min target):** Break each narrative beat into **2–5 shots** alternating graphics with moving B-roll/artifacts (`3–7s` median shot length; **6–12 shots in the first 35s Cold Open hook**). Use `12–25s` graphic holds *only* when internal elements animate every `1.5–3s`—never hold a static frame or empty Cream void.
+- **Tactile canvas & mobile-readable type:** Give Cream (`#E9E1D6`) canvases subtle paper/grid/contour texture so they never look like bare slides. At 1080p, enforce `>= 42px` captions/subtitles, `>= 56px` headlines, and `>= 36px` labels so everything reads clearly at `640×360`.
+- **Clause-paced edit, continuous ducked audio:** Cut on spoken syntax and breath pauses. Keep the music bed **continuous** across sections with smooth ducking under voice (never choppy 3s on/off gating), and place `pop`/`ding`/`whoosh` SFX strictly on visible graphic reveals.
+- **Honesty & self-audit:** Keep observations, inferences, and proposals separate. Never fabricate documents, quotes, data, or clearances. Run a `640×360` visual check and cut-density check (`>= 7 cuts/min`) before accepting any MP4.

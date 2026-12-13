@@ -24,11 +24,19 @@ Use aubergine for reading text. Gold is a fill or emphasis region; label it in a
 
 ## Composition system
 
-Design at the delivery aspect ratio, normally 1920×1080. Keep critical text and symbols inside a 5% safe inset; reserve the lower caption area when subtitles are present. Establish an optical anchor: a map, object, chart or document. Place labels close to their referents rather than around the edges in a dashboard. Let empty cream space separate ideas. Keep sources discreet but legible; don't hide a source inside an unreadable decorative footer.
+Design at the delivery aspect ratio, normally 1920×1080. Keep critical text and symbols inside a 5% safe inset; reserve the lower caption area when subtitles are present. **Never leave a bare, unstyled Cream void on screen:** give Cream (`#E9E1D6`) canvases a subtle tactile texture (2–4% opacity paper grain, fine architectural grid, or topographic contour lines as in `@neueconomics` and `@CaspianReport`) and subtle 2.5D camera drift or progressive element reveals every `1.5–3s` so the frame stays alive.
+
+Establish an optical anchor: a map, object, chart or document. Place labels close to their referents rather than around the edges in a dashboard. Let empty cream space separate ideas without leaving >1.5s of near-empty screen before the visual appears. Keep sources discreet but legible; don't hide a source inside an unreadable decorative footer.
 
 Use a consistent alignment grid, stroke weight and label treatment across the film. Each shot may have different composition; consistency does not mean repeating the same card. Prefer direct labels over a distant legend. If multiple comparisons compete, sequence them or split the frame into clearly related panels. Avoid nested panels, ornamental corner brackets, pill badges, decorative grids and faux control-room UI unless those things are themselves the subject.
 
-A practical starting typography scale at 1080p is 64–88 px for a short headline, 40–56 px for key labels/values, and 28–36 px for secondary text. Adapt after actual inspection at 640×360. Use no more than two font families; one neutral sans family with several weights is enough. Enable tabular numerals for aligned data. Use mixed case for reading sentences and compact uppercase only for short locators. Real source material may need a tight crop or an honestly labeled typeset extract; shrinking an entire page into frame is not an explanation.
+**Minimum 1080p typography scale (mobile-legible at `640×360`):**
+- **Headlines:** `64–88 px` bold.
+- **Key labels / data values:** `38–56 px`.
+- **Subtitles / captions:** `42–50 px` (never microscopic 18–24px pills that disappear on phones).
+- **Secondary / source text:** `26–32 px`.
+
+Adapt after actual inspection at 640×360. Use no more than two font families; one neutral sans family with several weights is enough. Enable tabular numerals for aligned data. Use mixed case for reading sentences and compact uppercase only for short locators. Real source material may need a tight crop or an honestly labeled typeset extract; shrinking an entire page into frame is not an explanation.
 
 ## Graphics by explanatory job
 

@@ -15,7 +15,7 @@
 - [reference-synthesis.md](../references/reference-synthesis.md)
 
 ## Execution Instructions
-Apply two-speed anchor-and-breather rhythm: 15-33s steady holds for dense diagrams, rapid bursts for compression, clause-paced cuts, and 0.3-0.5s dissolves across archival clips.
+Break every 15–25s narrative beat into **2–5 distinct shots** (`Concept-Then-Artifact` alternation: graphic -> moving B-roll -> archival/document -> graphic/consequence). Target **8–14 cuts/min** overall (`3–7s` median shot length, with **6–12 shots in the first 35s**). Use `12–25s` graphic holds *only* when internal elements animate every `1.5–3s` (never hold a static box or blank Cream void). Apply `0.3–0.5s` dissolves across heterogeneous archival/stock clips.
 
 ## Handoff Gate
 Do not pass to the next step until `edit/cuts.json` is written, verified against `brief-ledger.md` (if created), and any unresolved gaps are explicitly flagged.
