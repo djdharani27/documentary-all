@@ -16,7 +16,7 @@
 - [reference-synthesis.md](../references/reference-synthesis.md)
 
 ## Execution Instructions
-Structure the narrative arc: hook/anomaly -> causal escalation -> steel-manned counter-argument -> third-act turn -> visual bookend callback. Plan a high-contrast **Cold Open Hook (first 30–40s, 6–12 shots)** combining real moving footage, a concrete anomaly, and rapid visual escalation before settling into Act 1.
+Structure the narrative arc using **But / Therefore** causal chaining (never `"And then"` chronology) and **Nested Open Loops** (open a new unanswered tension pivot every `45–75s` before closing the previous one): In-Medias-Res Paradox Cold Open (`0:00–0:40`, `6–12` shots) -> causal escalation -> steel-manned counter-argument -> third-act turn -> visual bookend callback.
 
 ## Handoff Gate
 Do not pass to the next step until `act-outline.md` is written, verified against `brief-ledger.md` (if created), and any unresolved gaps are explicitly flagged.

@@ -15,7 +15,7 @@
 - [reference-synthesis.md](../references/reference-synthesis.md)
 
 ## Execution Instructions
-Break every 15–25s narrative beat into **2–5 distinct shots** (`Concept-Then-Artifact` alternation: graphic -> moving B-roll -> archival/document -> graphic/consequence). Target **8–14 cuts/min** overall (`3–7s` median shot length, with **6–12 shots in the first 35s**). Use `12–25s` graphic holds *only* when internal elements animate every `1.5–3s` (never hold a static box or blank Cream void). Apply `0.3–0.5s` dissolves across heterogeneous archival/stock clips.
+Break every 15–25s narrative beat into **2–5 distinct shots** (`Concept-Then-Artifact` alternation: graphic -> moving B-roll -> archival/document -> graphic/consequence). Target **8–14 cuts/min** overall (`3–7s` median shot length, with **6–12 shots in the first 35s** and **`0.5–1.8s` archival/B-roll compression bursts** at escalation points). Use `12–25s` graphic holds *only* when internal elements animate every `0.8–1.8s`. Apply **FFmpeg `xfade` `0.3–0.5s` cross-dissolves** across heterogeneous archival/stock clips, **`0.25–0.5s` audio J/L-cuts** into major act turns, and **visual match-cut bridges** where shape/direction connects real footage to diagrams.
 
 ## Handoff Gate
 Do not pass to the next step until `edit/cuts.json` is written, verified against `brief-ledger.md` (if created), and any unresolved gaps are explicitly flagged.

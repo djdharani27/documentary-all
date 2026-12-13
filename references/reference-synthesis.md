@@ -56,7 +56,17 @@ Do **not** adopt any reference channel's colors (e.g. slate blue, coral red, or 
 | **Split-screen legend** (`Wendover` `#68`) | Left legend panel ground | Active category card / icon fill | Panel divider, card labels, framing |
 | **Object-as-chart / persistent prop** (`Micro-Econ-YT` `#19`, `neueconomics` `#55`) | Negative space around hero silhouette | Proportional fill / active flag / state | Silhouette outline, numeric callout, units |
 
-## 4. `rea-video` audit notes (for future reference runs)
+## 4. The Combined 7-Channel Viral Formula ("The Sauce")
+
+Synthesizing all 7 channels reveals **five interlocking mechanics** that drive retention—and why mechanical imitation without them produces lifeless slides:
+
+1. **In-Medias-Res + Paradox Cold Open (0:00–0:45):** Never open with a generic thesis statement or encyclopedia summary. Anchor the first 10 seconds in a **specific date, place, or physical object** (`fern`: `"It's the 13th of July in Butler, Pennsylvania..."`; `Micro-Econ-YT`: `"In the late afternoon of June 30th, 2018..."`; `neueconomics`: `"Somewhere in the Indian Ocean..."`), then immediately introduce a **counter-intuitive paradox** (`6–12` rapid, varied shots in the first 35s).
+2. **Concept-Then-Artifact Alternation (Evidence Loop):** Every abstract claim made on a 2D/3D graphic is immediately proven or given physical stakes by real moving footage, archival photography, or a **contrast-gated authentic primary-source screenshot** (`fern` `#18, #50`, `CaspianReport` `#09`, `neueconomics` `#70`). Never stack 3+ synthetic graphic cards in a row without real-world visual proof.
+3. **Two-Speed Rhythm ("Anchor & Breather" + Escalation Bursts):** Do not edit at a flat `4–6s` metronome. Compress multi-year recaps and crisis cascades into **0.5–2.0s archival/B-roll bursts** (`ColdFusion`, `fern`), then **hold 12–25s** on a single stable diagram/map while internal elements animate sequentially every `1.5–2.5s` on spoken clauses (`Wendover`, `hiddenindustrialgeo`, `Micro-Econ-YT`).
+4. **Object-as-Chart & Spatial Truth (Zero Slide-Deck Templates):** Replace generic rounded-rectangle cards with **subject-specific geometry**—a ship hull filled by cost share (`Micro-Econ-YT` `#19`), a 50/50 split-screen legend (`Wendover` `#68`), a 2.5D tilted desk (`CaspianReport` `#130`), or a matte-clay 3D sightline reconstruction (`fern` `#04`). Return to the opening map/object in Act 3 (**Visual Bookending**: `hiddenindustrialgeo` `#4 → #68`, `Wendover` `#19 → #107`).
+5. **Textured Audio & Breathing Room:** Use real, textured music beds (or deliberate silence as in `Wendover`/`neueconomics`), varied foley SFX (`paper`, `shutter`, `pop`, `whoosh`, `hit`) tied to intra-shot reveals, and **live environmental audio pockets** (`fern` `#58–#59`)—never synthetic oscillator tones and never hard-burned closed-caption boxes covering chart axes.
+
+## 5. `rea-video` audit notes (for future reference runs)
 
 - Always visually inspect `storyboard.jpg` and `shots/shot_XXX.jpg` before trusting `ai_video` or `cg_3d` percentages from a `--no-vlm` run.
 - Check `packaging/sticker_*.jpg` before reporting overlays: cropped mechanical details or map icons frequently trigger false-positive "sticker" detections.

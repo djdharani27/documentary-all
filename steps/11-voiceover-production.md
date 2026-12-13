@@ -15,7 +15,7 @@
 - [reference-synthesis.md](../references/reference-synthesis.md)
 
 ## Execution Instructions
-Record or generate dry, measured narration matching script clauses. Leave clean breathing room where raw archival or environmental audio carries the moment.
+Record or generate **expressive, directed** narration matching script clauses—never a flat, breathless monotone. Enforce `0.4–1.0s` dramatic pauses before key paradoxes/numbers, vary cadence between urgent Cold Open hooks and measured analytical explanations, and leave clean breathing room where raw archival or environmental audio carries the moment.
 
 ## Handoff Gate
 Do not pass to the next step until `audio/narration.wav` is written, verified against `brief-ledger.md` (if created), and any unresolved gaps are explicitly flagged.

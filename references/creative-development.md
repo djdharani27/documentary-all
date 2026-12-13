@@ -8,6 +8,13 @@ The user requires relevant B-roll, clean infographics, room for Three.js/animati
 
 Write a compact creative brief: central question, audience knowledge, promised understanding, strongest supported contradiction, human or physical stakes, and a recurring subject the camera can return to. Name the material that makes this film distinct: an object, route, place, machine, document, transaction or decision. A topic such as “the economy” is too broad to function as a visual spine.
 
+**In-Medias-Res + Paradox Cold Open:** Open the first 10–35 seconds in a specific date, place, or physical scene—not a generic encyclopedia summary—then spring the central paradox across `6–12` varied shots (`B-roll → proof/map → contrast → stakes`). Plan a **visual bookend** in Act 3 that returns to the opening metric, map, or object with transformed meaning.
+
+**Dopamine-Driven Retention ("But / Therefore" + Nested Open Loops):**
+- **Ban `"And then..."` chronology:** Connect every beat with **"But..."** (reversal/complication) or **"Therefore..."** (consequence). If a paragraph is just `"In 2019... In 2022... In 2024..."`, rewrite it around the causal friction.
+- **Nested Open Loops every `45–75s`:** Before resolving one mystery, open the next sharper question (`"They survived 2015—but hidden inside that ₹2 deal was a clause that would detonate three years later"`).
+- **Concrete Scale Translation:** Never leave abstract numbers (`₹4,000 crore`, `36 aircraft`) alone—anchor them to physical reality (`"more than half the entire fleet sitting idle on tarmac while rent ticked every day"`).
+
 Find the story's visual logic. Can one ship carry the viewer through a supply chain? Can one machine show the engineering bottleneck? Can one route explain a geopolitical constraint? Use the subject repeatedly as understanding develops. A recurring object with a changing meaning is stronger than a procession of unrelated stock clips.
 
 Separate three things in the working notes:

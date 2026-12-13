@@ -2,9 +2,9 @@
 
 ## The acceptance test
 
-For every candidate answer: what is visibly happening, how does it support the exact line, and could it imply a false identity, place, date or cause? A clip that merely shares the topic fails. Establishing context is valid, but call it context and follow it with the evidence or mechanism the narration needs.
+For every candidate answer: what is visibly happening, how does it support the exact line, and could it imply a false identity, place, date or cause? A clip that merely shares the topic fails. **Enforce literal action match & clip diversity:** never show an active takeoff/landing clip when the narration says operations stopped or planes were grounded; never reuse the same B-roll source more than twice; and source at least `8–12` distinct B-roll/archival clips for a `2–3m` documentary (`20+` for `8m+`). Establishing context is valid, but call it context and follow it with the evidence or mechanism the narration needs.
 
-Inspect the actual interval at start/middle/end and in motion when the action matters. Confirm subject/model, era, geography and activity from reliable metadata. A video title or thumbnail is not verification. Record the viewed timestamps and the visible content; distinguish observed detail from inferred provenance. Check crop, resolution, baked-in text, watermarks and sufficient usable duration.
+Inspect the actual interval at start/middle/end and in motion when the action matters. Confirm subject/model, era, geography and activity from reliable metadata. A video title or thumbnail is not verification. Record the viewed timestamps and the visible content; distinguish observed detail from inferred provenance. Check crop, resolution, baked-in text, **corner watermarks/channel logos** (a `1.08x` crop only trims 4% per edge—verify the actual cropped output frame!), and sufficient usable duration. Also check whether **environmental/ambient audio** from the B-roll can be retained at `-24 to -18 dB` instead of stripping all audio.
 
 Examples:
 - Jet engine manufacturing: turbine blade fabrication or a labeled engine cutaway explains engineering barriers. An airliner taking off only establishes aviation.

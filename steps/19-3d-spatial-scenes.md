@@ -16,7 +16,7 @@
 - [art-direction.md](../references/art-direction.md)
 
 ## Execution Instructions
-Build matte-Cream spatial reconstructions/cutaways with Gold active mechanisms/routes and Aubergine structural edges/projected labels only where depth clarifies.
+Build matte-Cream spatial reconstructions/cutaways with Gold active mechanisms/routes and Aubergine structural edges/projected labels only where depth clarifies. **Enforce silhouette fidelity:** for complex vehicles/machinery, fetch verified CC0/CC-BY `.glb` models (e.g., NASA 3D Resources, Sketchfab CC-BY) and re-shade them in 60/30/10 matte Cream/Gold/Aubergine, or build multi-part `ExtrudeGeometry`/`LatheGeometry` profiles—never use crude `BoxGeometry` crosses—and keep headlines in a clear top/side zone so text never collides with 3D meshes.
 
 ## Handoff Gate
 Do not pass to the next step until `graphics/3d/*.html` is written, verified against `brief-ledger.md` (if created), and any unresolved gaps are explicitly flagged.

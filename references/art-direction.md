@@ -28,12 +28,16 @@ Design at the delivery aspect ratio, normally 1920×1080. Keep critical text and
 
 Establish an optical anchor: a map, object, chart or document. Place labels close to their referents rather than around the edges in a dashboard. Let empty cream space separate ideas without leaving >1.5s of near-empty screen before the visual appears. Keep sources discreet but legible; don't hide a source inside an unreadable decorative footer.
 
-Use a consistent alignment grid, stroke weight and label treatment across the film. Each shot may have different composition; consistency does not mean repeating the same card. Prefer direct labels over a distant legend. If multiple comparisons compete, sequence them or split the frame into clearly related panels. Avoid nested panels, ornamental corner brackets, pill badges, decorative grids and faux control-room UI unless those things are themselves the subject.
+Use a consistent alignment grid, stroke weight and label treatment across the film. **Ban PowerPoint / slide-deck templates:** never repeat a uniform "top-left pill + top-right source + bold header + single rounded card" layout across consecutive scenes. Vary compositions intentionally across explanatory jobs: full-bleed map, 50/50 split-screen legend, object-as-chart silhouette, 2.5D tilted desk, authentic primary-source clipping, and spatial cutaway. Prefer direct labels over a distant legend. If multiple comparisons compete, sequence them or split the frame into clearly related panels. Avoid nested panels, ornamental corner brackets, decorative grids and faux control-room UI unless those things are themselves the subject.
+
+**Document highlighting & overflow prevention:** Never wrap a highlight rectangle independently of the text it highlights. Use inline `<mark>` / measured `getBoundingClientRect()` or SVG `<tspan>` rects sized dynamically to the exact text run with `>= 12px` horizontal padding so highlight bars never stop mid-word or clip trailing characters. Prefer authentic primary-source screenshots or realistic editorial clippings (masthead, date, citation) over generic 3-bullet cards.
+
+**Captions & safe zones:** Do **not** burn opaque closed-caption boxes over the bottom of 16:9 infographics (deliver `.vtt`/`.srt` sidecar subtitles by default, as the 7 reference channels do). Only burn captions if explicitly requested; when burned, reserve `y >= 920px` as an exclusive caption lane that no chart axis, label, or document border may enter.
 
 **Minimum 1080p typography scale (mobile-legible at `640×360`):**
 - **Headlines:** `64–88 px` bold.
 - **Key labels / data values:** `38–56 px`.
-- **Subtitles / captions:** `42–50 px` (never microscopic 18–24px pills that disappear on phones).
+- **Subtitles / captions (if burned):** `42–50 px` (never microscopic 18–24px pills that disappear on phones).
 - **Secondary / source text:** `26–32 px`.
 
 Adapt after actual inspection at 640×360. Use no more than two font families; one neutral sans family with several weights is enough. Enable tabular numerals for aligned data. Use mixed case for reading sentences and compact uppercase only for short locators. Real source material may need a tight crop or an honestly labeled typeset extract; shrinking an entire page into frame is not an explanation.

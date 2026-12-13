@@ -15,7 +15,7 @@
 - [media-and-relevance.md](../references/media-and-relevance.md)
 
 ## Execution Instructions
-Inspect start, middle, and end frames of every candidate clip to verify exact subject/model, era, geography, crop, usable duration, and absence of watermarks or baked-in clutter.
+Inspect start, middle, and end frames of every candidate clip to verify exact subject/model, era, geography, usable duration, literal action match, and absence of watermarks or baked-in clutter. If a corner watermark/logo requires cropping, test the exact crop factor and inspect the **cropped** frame—do not assume `1.08x` removes a corner mark. Also note whether clean ambient B-roll audio can be retained.
 
 ## Handoff Gate
 Do not pass to the next step until `media/inspected.md` is written, verified against `brief-ledger.md` (if created), and any unresolved gaps are explicitly flagged.

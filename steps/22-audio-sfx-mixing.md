@@ -16,7 +16,7 @@
 - [acceptance.md](../references/acceptance.md)
 
 ## Execution Instructions
-Layer a **continuous** supportive music bed smoothly ducked `-18 to -24 dB` under voice (with `1.0–1.5s` fade-in/fade-out at act breaks—never choppy 3–5s on/off music gating). Place subtle `pop`/`ding`/`whoosh` SFX strictly on visible intra-shot graphic reveals (not every cut), and preserve real-world environmental/archival audio pockets so raw documentary sound breathes.
+Source **real CC0/CC-BY royalty-free music & foley SFX** via `egolite` (e.g., Wikimedia Commons, Freesound, Incompetech, Pixabay Audio) and log them in `licenses.csv`. Layer a **continuous** textured music bed (or deliberate `Wendover`-style silent analytical stretches) smoothly sidechain-ducked `-18 to -24 dB` under voice (`loudnorm=I=-14:TP=-1.5:LRA=11`, `1.0–1.5s` act fades—**never** raw `math.sin` oscillator chords). Place varied **foley SFX** (`paper_rustle`, `shutter`, `soft_pop`, `whoosh`, `sub_hit`) strictly on visible intra-shot reveals (never a uniform sine-sweep beep), and **preserve real-world environmental/archival audio pockets** (`-24 to -18 dB`) from B-roll instead of stripping `-an` on every clip.
 
 ## Handoff Gate
 Do not pass to the next step until `audio/mix.wav` is written, verified against `brief-ledger.md` (if created), and any unresolved gaps are explicitly flagged.
