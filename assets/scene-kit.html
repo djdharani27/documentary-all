@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Documentary-All 6-Layout Editorial Scene Kit (60/30/10)</title>
+<title>ytall Editorial Scene Kit (60/30/10)</title>
 <style>
   :root {
     --cream: #E9E1D6;
@@ -44,7 +44,7 @@
   }
   .scene.active { display: block; }
   .eyebrow {
-    font-size: 28px;
+    font-size: 36px;
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -71,7 +71,7 @@
     display: flex;
     justify-content: space-between;
     font-family: inherit;
-    font-size: 26px;
+    font-size: 30px;
     font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -270,8 +270,8 @@
         <div style="font-size:36px; font-weight:700; margin-top:12px;">JETS GROUNDED</div>
       </div>
       <div id="st-3" style="border:4px solid #231433; padding:44px; background:#231433; color:#E9E1D6; opacity:0;">
-        <div style="font-size:84px; font-weight:800;">-₹4,000 Cr</div>
-        <div style="font-size:36px; font-weight:700; margin-top:12px;">ANNUAL LOSS</div>
+        <div style="font-size:84px; font-weight:800;">-$4.2B</div>
+        <div style="font-size:36px; font-weight:700; margin-top:12px;">ANNUAL DEFICIT</div>
       </div>
     </div>
   </section>
@@ -296,12 +296,21 @@
   const easeOut = t => 1 - Math.pow(1 - clamp(t), 3);
 
   window.sceneDuration = 6.0;
-  window.renderAt = function(sceneId, tSeconds, durSeconds) {
-    const dur = durSeconds || window.sceneDuration;
-    const t = clamp(tSeconds, 0, dur);
+  window.activeSceneId = 'map_route';
+  window.setScene = function(sceneId) {
+    window.activeSceneId = sceneId || 'map_route';
+    window.renderAt(parseFloat(document.getElementById('scrub').value) || 0);
+  };
+
+  window.renderAt = function(tSeconds) {
+    const sceneId = window.activeSceneId || 'map_route';
+    const dur = window.sceneDuration;
+    const t = clamp(Number.isFinite(tSeconds) ? tSeconds : 0, 0, dur);
     document.querySelectorAll('.scene').forEach(el => el.classList.remove('active'));
     const active = document.getElementById('scene-' + sceneId) || document.getElementById('scene-map_route');
     active.classList.add('active');
+    document.getElementById('scrub').value = String(t);
+    document.getElementById('time-readout').textContent = t.toFixed(2) + 's';
 
     if (sceneId === 'map_route') {
       const pRoute = easeOut(t / 2.2);
@@ -340,15 +349,34 @@
 
   const sel = document.getElementById('scene-select');
   const scrub = document.getElementById('scrub');
-  const readout = document.getElementById('time-readout');
-  function syncUI() {
-    const t = parseFloat(scrub.value);
-    readout.textContent = t.toFixed(2) + 's';
-    window.renderAt(sel.value, t, window.sceneDuration);
+  const playBtn = document.getElementById('play-btn');
+  let playing = false;
+  let lastNow = 0;
+
+  function stop() {
+    playing = false;
+    playBtn.textContent = 'Play';
   }
-  sel.addEventListener('change', syncUI);
-  scrub.addEventListener('input', syncUI);
-  syncUI();
+  function start() {
+    if (parseFloat(scrub.value) >= window.sceneDuration) scrub.value = '0';
+    playing = true;
+    lastNow = performance.now();
+    playBtn.textContent = 'Pause';
+  }
+  function tick(now) {
+    if (playing) {
+      const next = (parseFloat(scrub.value) || 0) + (now - lastNow) / 1000;
+      window.renderAt(next);
+      if (next >= window.sceneDuration) stop();
+    }
+    lastNow = now;
+    requestAnimationFrame(tick);
+  }
+  sel.addEventListener('change', () => window.setScene(sel.value));
+  scrub.addEventListener('input', () => { stop(); window.renderAt(parseFloat(scrub.value)); });
+  playBtn.addEventListener('click', () => playing ? stop() : start());
+  window.setScene(sel.value);
+  requestAnimationFrame(tick);
 </script>
 </body>
 </html>
