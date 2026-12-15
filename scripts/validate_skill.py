@@ -1,4 +1,4 @@
-"""Validate the ytall skill package: frontmatter, links, phase files, palette, and offline HTML assets.
+"""Validate the ytall skill package: frontmatter, links, 7 phases, 5 specialist skills, and offline HTML assets.
 Usage: python scripts/validate_skill.py [skill_root]
 """
 from pathlib import Path
@@ -23,25 +23,18 @@ def validate(root: Path):
         if not re.search(r"^description:\s*\S", fm, re.M):
             errors.append("Missing frontmatter field: description")
 
-    required_refs = (
-        "craft-grammar.md",
-        "palette-and-layout.md",
-        "engineering-and-qa.md",
-    )
-    for name in required_refs:
+    for name in ("craft-grammar.md", "palette-and-layout.md", "engineering-and-qa.md"):
         if not (root / "references" / name).is_file():
             errors.append("Missing reference: " + name)
 
-    required_phases = (
-        "01-research.md",
-        "02-story-and-shots.md",
-        "03-voice-and-timing.md",
-        "04-media-and-proof.md",
-        "05-graphics-and-3d.md",
-        "06-storyboard.md",
-        "07-mix-and-render.md",
-    )
-    for name in required_phases:
+    for name in ("scriptwriting.md", "editing.md", "audio.md", "vfx.md", "motion.md", "infographics.md"):
+        if not (root / "skills" / name).is_file():
+            errors.append("Missing specialist skill: " + name)
+
+    for name in (
+        "01-research.md", "02-story-and-shots.md", "03-voice-and-timing.md",
+        "04-media-and-proof.md", "05-graphics-and-3d.md", "06-storyboard.md", "07-mix-and-render.md",
+    ):
         if not (root / "phases" / name).is_file():
             errors.append("Missing phase: " + name)
 
@@ -74,9 +67,9 @@ def validate(root: Path):
     palette_doc = root / "references" / "palette-and-layout.md"
     if palette_doc.exists():
         content = palette_doc.read_text(encoding="utf-8")
-        for token in ("#E9E1D6", "#D2A24C", "#231433", "60%", "30%", "10%"):
-            if token.lower() not in content.lower():
-                errors.append("Palette contract missing " + token)
+        for token in ("Clean Editorial", "Dark Analytical", "Archival & Industrial", "Warm Editorial"):
+            if token not in content:
+                errors.append("Palette doc missing style profile: " + token)
 
     for asset_name in ("graphic-demo.html", "scene-kit.html"):
         asset = root / "assets" / asset_name
@@ -84,7 +77,7 @@ def validate(root: Path):
             errors.append(f"Missing assets/{asset_name}")
             continue
         html = asset.read_text(encoding="utf-8")
-        for token in ("#E9E1D6", "#D2A24C", "#231433", "window.renderAt", "window.ready"):
+        for token in ("window.renderAt", "window.ready"):
             if token.lower() not in html.lower():
                 errors.append(f"{asset_name} missing {token}")
         if re.search(r'(?:src|href)=["\']https?://', html):
@@ -105,4 +98,4 @@ if __name__ == "__main__":
         print("FAIL:", failure)
     if failures:
         sys.exit(1)
-    print("PASS: ytall frontmatter, 7 phases, references, palette, and offline HTML assets valid.")
+    print("PASS: ytall frontmatter, 7 phases, 5 specialist skills, references, and offline HTML assets valid.")

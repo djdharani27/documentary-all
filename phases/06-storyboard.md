@@ -2,26 +2,22 @@
 
 - **Subagent Role:** Editorial Director
 - **Inputs:** `brief-ledger.md`, `shots.json`, `scenes/renders/*`, `qa/*_1080p.png`, `media/inspect/*_strip.jpg`, `media/docs/*.png`, `voice/timings.json`
-- **References:** [Craft Grammar](../references/craft-grammar.md), [Palette & Layout](../references/palette-and-layout.md)
+- **Skills & References:** [Editing Skill](../skills/editing.md), [Infographics Skill](../skills/infographics.md), [Craft Grammar](../references/craft-grammar.md)
 - **Outputs:** `storyboard.html`, `storyboard.jpg`, `storyboard-review.md`
 - **Next:** [07 — Mix, Render & QA](07-mix-and-render.md)
 
 ## Execution Instructions
 
 1. **Generate Complete Visual Storyboard (`scripts/build_storyboard.py`):**
-   - Run `scripts/build_storyboard.py` **before** final video assembly/encoding.
-   - Produce both:
-     - `storyboard.html` — interactive full-timeline storyboard showing every shot (`shot_id`, timecode `start–end`, duration, role, layout archetype, transition, full narration text, cropped B-roll/doc/graphic preview frame, and SFX/music cues).
-     - `storyboard.jpg` — high-resolution visual contact sheet covering every shot in order.
+   - Run `scripts/build_storyboard.py` **before** final video assembly/encoding to generate `storyboard.html` and `storyboard.jpg` covering every shot in order.
 2. **Director's Pre-Render Audit (`storyboard-review.md`):**
    - Inspect `storyboard.jpg` (`read_file`) end-to-end and verify:
-     - Cold Open (`0:00–0:45`) alternates concrete proof and spatial context across `6–15` shots.
-     - Zero consecutive graphic shots repeat the same card/header layout.
-     - Zero corner watermarks, action mismatches, or `640×360` text collisions appear in any thumbnail.
-     - Act-3 Visual Bookend closes the opening visual thread.
-3. **Present Complete Storyboard to User:**
-   - Share clickable links to `storyboard.html` and `storyboard.jpg` (plus any flagged fixes) with the user **before** running Phase 7 final render, unless the user explicitly pre-authorized autonomous end-to-end render without pausing.
+     - **Pacing:** `8.0–15.0 cuts/min`, Cold Open (`0:00–0:45`) cuts every `2–4s` across `8–15` varied shots, and zero static holds `> 6.5s`.
+     - **No Sloppy Decks:** Zero multi-box PowerPoint cards, zero paragraph walls, and zero uncropped browser chrome on `doc_capture` shots.
+     - **Visual & Media Variety:** `25+` distinct topic-specific clips/stills (`6m+`), zero consecutive duplicate `layout_archetype` cards, varied 3D camera angles, and Act-3 Visual Bookend.
+     - **640×360 Legibility:** Zero corner watermarks or colliding labels.
+3. **Present Storyboard:** Share clickable links to `storyboard.html` and `storyboard.jpg` with the user before Phase 7 unless autonomous end-to-end render was pre-authorized.
 
 ## Handoff Gate
 
-Do not run Phase 7 final video assembly/encode until `storyboard.html`, `storyboard.jpg`, and `storyboard-review.md` are generated, visually inspected, and approved (or all flagged visual issues in Phase 4/5 are resolved and regenerated in `storyboard.jpg`).
+Do not run Phase 7 until `storyboard.html`, `storyboard.jpg`, and `storyboard-review.md` pass all pacing, anti-PowerPoint, and visual variety checks.

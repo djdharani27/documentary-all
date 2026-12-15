@@ -1,40 +1,32 @@
 # Engineering, Tooling & Acceptance Reference
 
-## 1. Local Production Toolchain
+## 1. Local + Colab Production Toolchain
 
-Use the installed, verified local pipeline (all commands must run cleanly offline once research/media are collected):
-
-- **Voice & Word Alignment (`scripts/tts_align.py`):**
-  - When no human voiceover is supplied, synthesize narration with **`edge-tts`** (explicit voice, natural clause breaks via clean sentence punctuation and timed silence segments between beats—never cram sentences edge-to-edge).
-  - Run **`faster_whisper`** (`word_timestamps=True`) on the rendered WAV/MP3 to produce exact word timestamps (`voice/timings.json`), clean `.vtt`/`.srt` cues (normalized ASCII spacing, zero unspaced em-dashes that trigger mid-word wraps), and pause intervals (`>= 0.25s`) for Stage 2/7 cut alignment.
-- **Primary-Source & Social Captures (`scripts/capture_doc.py`):**
-  - Use **Playwright** to capture authentic live web articles, press releases, PDFs, or social posts at `1920×1080` (`device_scale_factor=2`), then apply static contrast-gating or measured `getBoundingClientRect()` Gold `<mark>` highlights so highlighted text never overflows or clips.
+- **Voice Synthesis & Word Alignment (`scripts/tts_align.py`):**
+  - **Primary (Google Colab `Qwen3-TTS-12Hz-1.7B-VoiceDesign`):** Use `colab new -s tts --gpu T4`, `colab install -s tts qwen-tts soundfile`, run `Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign` (`float16`, `sdpa`, fixed seed, locked Prompt B from `audio.md`) **chunked by beat/paragraph**, download WAVs, stitch with exact beat pauses (`0.40–0.75s`), and **immediately run `colab stop -s tts`**.
+  - **Secondary / Fallback:** `--engine colab-f5` (`F5-TTS` cloning), `--engine edge-tts`, or `--audio` for human narration.
+  - **Alignment:** Run **`faster_whisper`** (`word_timestamps=True`) to produce `voice/timings.json`, clean `voice/narration.vtt`, and pause intervals (`>= 0.25s`).
+- **Chrome-Stripped Primary-Source Captures (`scripts/capture_doc.py`):**
+  - Playwright (`1920×1080`, `device_scale_factor=2`) with automatic DOM chrome removal (`nav`, `header`, `aside`, `footer`, cookie/login modals), tight element/paragraph cropping, optional contrast-gating (`--dim-context`), and DOM-measured `<mark>` highlight support.
 - **Deterministic 2D & 3D Scene Rendering (`scripts/render_scenes.py`):**
-  - Every authored HTML scene MUST expose:
-    - `window.ready` (boolean or Promise resolving after fonts, textures, and 3D meshes finish loading)
-    - `window.sceneDuration` (seconds)
-    - **`window.renderAt(seconds)`** — strict **1-argument** deterministic frame setter (freezes `Math.random`, disables wall-clock timers/CSS transitions, derives 100% of state from `seconds`).
-  - Bundle Three.js/GSAP locally inside the project (`scenes/vendor/`)—zero external network calls at capture time.
-  - **Three.js Craft:** Build recognizable multi-part silhouettes (`ExtrudeGeometry`, `LatheGeometry`, tapered cylinders/wings, `.glb` assets) with `DirectionalLight` + soft `AmbientLight` + `PCFSoftShadowMap`, never primitive `BoxGeometry` crosses. Keep top `y <= 140px` clear of HUD overlap.
+  - Every HTML scene MUST expose `window.ready`, `window.sceneDuration`, and **`window.renderAt(seconds)`** (1-arg deterministic setter, local vendored GSAP/Three.js in `scenes/vendor/`).
+  - Pass **`--colab`** (`colab new -s render --gpu T4`) to offload heavy Three.js / WebGL / Sculta / FFmpeg rendering to a free Colab T4 GPU when local rendering is slow, stopping the session automatically in `finally:`.
+  - **3D Craft (`motion.md`):** Use **Sculta** (`https://github.com/wrong-nebula/sculta`) or web-sourced CC0 `.glb`/`.gltf` assets (loaded via `GLTFLoader`) or detailed multi-part Three.js geometry with varied camera choreography and `PCFSoftShadowMap`.
 - **Media Inspection & Watermark Cropping (`scripts/inspect_media.py`):**
-  - Crop out corner watermarks/tickers with deliberate zoom/asymmetric crop (`ffmpeg` `crop`/`scale` calculated from the watermark's actual pixel box—typically `1.12–1.22×` or edge-offset crop, never blind `1.04×`), then **render a post-crop contact strip** (`5` frames across the trimmed span) and inspect visually before clearing any clip.
-- **Audio Mixing (`scripts/mix_audio.py`):**
-  - Layer sourced royalty-free/CC0 music (or deliberate quiet stretches per [Craft Grammar](craft-grammar.md)) smoothly ducked (`sidechaincompress`) under narration, real foley SFX (`pop/ding/whoosh/paper/hit`) aligned to exact intra-shot visual event timestamps, and ambient B-roll audio pockets (`-24 to -18 dB` on clips where natural sound adds proof—never strip `-an` everywhere). Normalize master mix to `-14 to -16 LUFS` (`TP <= -1.5 dB`).
-  - **Hard prohibition:** Zero `math.sin` / raw oscillator synthesized music loops or sine-chirp SFX.
-- **Pre-Render Storyboard (`scripts/build_storyboard.py`) & Post-Encode QA (`scripts/qa_mp4.py`):**
-  - Stage 6 builds `storyboard.html` + `storyboard.jpg` from rendered keyframe PNGs + cropped B-roll strips + narration cues + SFX tags **before** full video assembly.
-  - Stage 7 exports `final.mp4` (`1920×1080`, `30fps` or `25fps`, H.264 `crf 16–18`, AAC `192k+`) and runs `qa_mp4.py` to extract frames directly from the encoded `.mp4`, verify `1080p` & `640×360` readability, verify zero audio clipping/silence errors, and write `qa/report.md`.
+  - Calculate exact crop/zoom (`1.12–1.25×` or edge-offset) to remove corner watermarks/tickers, render post-crop 5-frame contact strips, and inspect visually.
+- **Multi-Cue Audio Mixing (`scripts/mix_audio.py`):**
+  - Support **multi-cue music timelines** (`--music-cues audio/music_cues.json` with act/tone segments and intentional dry stretches) or single-bed fallback, `sidechaincompress` ducking under voice, `6–13 SFX/min` via `--sfx-json`, and `-14 to -16 LUFS` (`TP <= -1.5 dB`) normalization. Zero `math.sin` synthesis.
+- **Video Assembly & Hard-Fail MP4 QA (`scripts/assemble_video.py`, `scripts/qa_mp4.py`):**
+  - `assemble_video.py` supports subtle color-grade matching (`grade`), B&W archival (`bw`), Ken Burns (`2–7%`), brisk dissolves/blurs (`<= 0.45s`), and optional `.vtt` burning (`y >= 920px`).
+  - `qa_mp4.py` extracts midpoint frames directly from `final.mp4` into `qa/final_mp4_strip.jpg` and **exits non-zero** if any quantitative gate fails.
 
 ---
 
-## 2. Quantitative Acceptance Gates (Pass/Fail)
+## 2. Quantitative Acceptance Gates (Hard Pass/Fail)
 
-Every finished documentary must pass ALL gates before delivery:
-
-1. **Duration & Depth:** Matches user target (`8–12 min` default, `>= 1,100` words unless explicitly overridden as a short piece).
-2. **Real-Media Diversity & Action Match:** Real moving footage + Ken Burns archival stills cover `24%–60%` of runtime; at least `8–12` distinct clips (`2–5m`) or `18+` distinct clips (`8m+`); **max `2×` reuse** per source clip; zero visible corner watermarks post-crop; 100% literal action match.
-3. **Layout Diversity & Contrast:** Zero consecutive graphic shots sharing the same card/header template; zero unstyled flat Cream voids; zero `getBoundingClientRect()` highlight overflows; Aubergine text on Cream/Gold everywhere.
-4. **Determinism & Phone-Size (`640×360`) Readability:** Backward seek `renderAt(T2) → renderAt(T1)` matches fresh `renderAt(T1)` pixel-for-pixel; zero colliding labels, HUD overlaps, or mid-word caption wraps.
-5. **Caption Clearance:** Sidecar `.vtt`/`.srt` by default; if burned, every chart axis, card border, and label sits above `y = 900px` with zero opaque box overlap.
-6. **Audio Integrity:** Zero `math.sin` oscillator tones; voice clear (`-14 to -18 LUFS` range), smooth music ducks/fades, real foley SFX only on visible events, B-roll ambience preserved where appropriate.
-7. **Post-Encode MP4 Check:** Final acceptance is based on frames extracted **from the final encoded `.mp4`**, recorded in `qa/report.md` alongside `storyboard.jpg` sign-off.
+1. **Pacing & Cut Density:** `cuts_per_min` between **`8.0` and `18.0`**; zero static `broll`/`still` shots `> 6.5s`; median shot duration `<= 6.0s`.
+2. **Topic-Specific Real Media:** Real `broll` + `still` + `doc_capture` cover `25%–60%` of runtime; **`>= 25` distinct clips/stills** for `6m+` films (`>= 12` for `2–5m`); **max `2×` reuse** per source; zero corner watermarks.
+3. **Anti-PowerPoint Layout & Contrast:** Zero multi-box summary slides; max `<= 6`-word callout labels; zero consecutive duplicate `layout_archetype` cards; zero uncropped browser chrome on `doc_capture`.
+4. **Determinism & Phone-Size (`640×360`) Readability:** Backward seek `renderAt(T2) → renderAt(T1)` matches fresh `renderAt(T1)`; zero colliding labels or HUD overlaps.
+5. **Audio Integrity:** Zero `math.sin` tones; `sfx_per_min >= 5.0` (target `6–13/min`); integrated loudness `-13.5 to -16.5 LUFS`, true peak `<= -1.0 dBTP`.
+6. **Post-Encode MP4 Check:** Visual inspection of `qa/final_mp4_strip.jpg` + `qa/report.md` passing with exit code `0`.

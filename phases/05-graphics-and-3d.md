@@ -1,24 +1,23 @@
-# Phase 5: Bespoke 2D, Maps & 3D Scene Engineering
+# Phase 5: Bespoke 2D, Maps & No-Slop 3D Scenes
 
 - **Subagent Role:** Motion Graphics & 3D Engineer
 - **Inputs:** `brief-ledger.md`, `shots.json`, `voice/timings.json`, `media/docs/*.png`, `research/claims.csv`
-- **References:** [Palette & Layout](../references/palette-and-layout.md), [Craft Grammar](../references/craft-grammar.md), [Engineering & QA](../references/engineering-and-qa.md)
+- **Skills & References:** [Motion & 3D Skill](../skills/motion.md), [Infographics Skill](../skills/infographics.md), [Palette & Layout](../references/palette-and-layout.md), [Engineering & QA](../references/engineering-and-qa.md)
 - **Outputs:** `graphics/2d/*.html`, `graphics/3d/*.html`, `scenes/renders/*.mp4` + `qa/*_1080p.png` + `qa/*_640x360.png`
 - **Next:** [06 — Storyboard Gate](06-storyboard.md)
 
 ## Execution Instructions
 
-1. **Deterministic Contract (1-arg `window.renderAt`):**
-   - Model scenes on the 60/30/10 layouts in `assets/scene-kit.html`. Every scene MUST expose `window.ready`, `window.sceneDuration`, and **`window.renderAt(tSeconds)`** (single numeric argument), using local vendored libraries only.
-2. **2D & Cartography Craft:**
-   - Give every Cream (`#E9E1D6`) canvas its matching surface texture (studio radial vignette, topographic contours, or graph grid). Keep 2D analytical cameras locked (`0 px/s`) while internal elements animate every `1.5–4.0s` synced to `voice/timings.json`.
-   - Use opacity-dimming (`~35%`) to shift attention on dense diagrams (`hiddenindustrialgeo` `#18/#23`), DOM `getBoundingClientRect()` sizing for any `<mark>` highlights, and `y <= 900px` safe bounds if `brief-ledger.md` requests burned captions.
-   - Vary layouts across consecutive shots (maps, 50/50 split-screens, object-as-chart silhouettes, cutaways, pictograms, 2.5D counterfactual desks, real doc captures).
-3. **3D Spatial Craft (`Three.js`):**
-   - Build recognizable multi-part geometry (`ExtrudeGeometry`, `LatheGeometry`, tapered parts, or `.glb` assets) with `DirectionalLight` + soft `AmbientLight` + `PCFSoftShadowMap` in matte Cream/Gold/Aubergine (`fern` clarity). Keep `y <= 140px` clear of HUD collisions.
+1. **Deterministic Contract & Topic Theme:**
+   - Model scenes on the topic's chosen Style Profile in `brief-ledger.md` and `assets/scene-kit.html`. Every scene MUST expose `window.ready`, `window.sceneDuration`, and **`window.renderAt(tSeconds)`**, using local vendored GSAP/Three.js only.
+2. **Anti-PowerPoint 2D & Cartography (`infographics.md` + `motion.md`):**
+   - **1 focal idea per cut**, max `1–2` short callouts (`<= 6` words each), **zero multi-box summary slides**.
+   - Use eased GSAP/SVG motion (`stroke-dashoffset`, `tabular-nums`, `~35%` opacity-dimming on prior steps) synced to `voice/timings.json`. If a graphic holds `> 6s`, evolve its state every `1.5–3.5s`.
+3. **No-Slop 3D Craft (`motion.md`):**
+   - Source hero 3D models via **Sculta** (`https://github.com/wrong-nebula/sculta`) or web-searched CC0 `.glb`/`.gltf` assets (via `/ask`), or build detailed multi-part Three.js geometry with distinct materials, 3-point/directional lighting (`PCFSoftShadowMap`), and varied camera choreography (dolly, orbit, low-angle sweep, rack-focus)—never identical flat isometric grids.
 4. **Render & Seek Check (`scripts/render_scenes.py`):**
-   - Run `scripts/render_scenes.py` to verify backward-seek determinism, export `1080p` and `640×360` keyframe PNGs, and render lossless/high-bitrate scene clips to `scenes/renders/`. Inspect the `640×360` PNGs (`read_file`) and fix any label overlap, text overflow, or unreadable micro-type before Stage 6.
+   - Run `render_scenes.py` (or `render_scenes.py --colab` to offload heavy 3D/WebGL rendering to a Colab T4 GPU), verify backward-seek determinism, export `1080p` + `640×360` PNGs, inspect `640×360` PNGs (`read_file`), and render scene `.mp4` clips to `scenes/renders/`.
 
 ## Handoff Gate
 
-Confirm every `2d` and `3d` shot in `shots.json` has a rendered `.mp4` in `scenes/renders/`, matching `1080p` and `640×360` QA PNGs, verified backward-seek determinism, and zero layout/text collisions.
+Confirm every `2d` and `3d` shot has a rendered `.mp4` in `scenes/renders/`, matching `1080p` and `640×360` QA PNGs, verified backward-seek determinism, zero boxed PowerPoint slides, and zero label collisions at `640×360`.

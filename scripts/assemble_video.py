@@ -54,17 +54,18 @@ def render_shot_clip(shot: dict, proj: Path, out_clip: Path, fps: int) -> None:
         z1 = float(kb.get("zoom_end", 1.06 if medium == "still" else 1.03))
         frames = max(1, int(round(dur * fps)))
         dz = (z1 - z0) / max(1, frames - 1)
+        pad_col = shot.get("pad_color", "#12171E")
         bw_filter = ",hue=s=0" if shot.get("bw") else ""
         vf = (
-            f"scale=3840:2160:force_original_aspect_ratio=decrease,"
-            f"pad=3840:2160:(ow-iw)/2:(oh-ih)/2:color=#E9E1D6{bw_filter},"
+            f"scale=1920:1080:force_original_aspect_ratio=decrease,"
+            f"pad=1920:1080:(ow-iw)/2:(oh-ih)/2:color={pad_col}{bw_filter},"
             f"zoompan=z='{z0:.4f}+{dz:.6f}*on':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s=1920x1080:fps={fps},"
             f"format=yuv420p"
         )
         run([
-            "ffmpeg", "-y", "-loop", "1", "-i", str(src),
-            "-t", f"{dur:.3f}", "-vf", vf, "-an",
-            "-c:v", "libx264", "-crf", "14", "-preset", "medium", str(out_clip),
+            "ffmpeg", "-y", "-i", str(src),
+            "-vf", vf, "-frames:v", str(frames), "-an",
+            "-c:v", "libx264", "-crf", "14", "-preset", "fast", str(out_clip),
         ])
         return
 
@@ -83,6 +84,15 @@ def render_shot_clip(shot: dict, proj: Path, out_clip: Path, fps: int) -> None:
     vf_parts.append("scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080")
     if shot.get("bw"):
         vf_parts.append("hue=s=0")
+    grade = shot.get("grade")
+    if grade == "cool-analytical":
+        vf_parts.append("eq=contrast=1.05:saturation=0.88,colorbalance=bs=0.04:bm=0.02")
+    elif grade == "industrial-muted":
+        vf_parts.append("eq=contrast=0.96:saturation=0.72:brightness=0.02")
+    elif grade == "warm-editorial":
+        vf_parts.append("eq=contrast=1.03:saturation=0.92,colorbalance=rs=0.03:gs=0.01")
+    elif grade == "high-contrast":
+        vf_parts.append("eq=contrast=1.12:saturation=0.90")
     vf_parts.append(f"fps={fps},format=yuv420p")
 
     cmd = [
@@ -110,7 +120,7 @@ def get_duration(path: Path) -> float:
     return float(out)
 
 
-def stitch_video(clips: list[Path], shots: list[dict], out_video: Path, fps: int = 30) -> None:
+def _stitch_small_run(clips: list[Path], shots: list[dict], out_video: Path, fps: int) -> None:
     if len(clips) == 1:
         run(["ffmpeg", "-y", "-i", str(clips[0]), "-c:v", "copy", "-an", str(out_video)])
         return
@@ -133,8 +143,15 @@ def stitch_video(clips: list[Path], shots: list[dict], out_video: Path, fps: int
         nxt = f"[s{i}]"
         out_lbl = f"[v{i}]" if i < len(clips) - 1 else "[vout]"
 
-        if ttype in ("dissolve", "blur") and tdur > 0.05 and durs[i - 1] > tdur + 0.2 and durs[i] > tdur + 0.2:
-            xfade_name = "fade" if ttype == "dissolve" else "dissolve"
+        if ttype in ("dissolve", "blur", "dip_black", "dip_white", "wipe") and tdur > 0.05 and durs[i - 1] > tdur + 0.2 and durs[i] > tdur + 0.2:
+            xfade_map = {
+                "dissolve": "fade",
+                "blur": "dissolve",
+                "dip_black": "fadeblack",
+                "dip_white": "fadewhite",
+                "wipe": "wipeleft",
+            }
+            xfade_name = xfade_map[ttype]
             start_at = max(0.0, offset - tdur)
             filter_lines.append(
                 f"{cur_label}{nxt}xfade=transition={xfade_name}:duration={tdur:.3f}:offset={start_at:.3f}{out_lbl}"
@@ -148,9 +165,38 @@ def stitch_video(clips: list[Path], shots: list[dict], out_video: Path, fps: int
     run([
         "ffmpeg", "-y", *inputs,
         "-filter_complex", ";".join(filter_lines),
-        "-map", "[vout]", "-c:v", "libx264", "-crf", "16", "-preset", "medium",
+        "-map", "[vout]", "-c:v", "libx264", "-crf", "16", "-preset", "fast",
         "-pix_fmt", "yuv420p", str(out_video),
     ])
+
+
+def stitch_video(clips: list[Path], shots: list[dict], out_video: Path, fps: int = 30) -> None:
+    """Split at hard cuts into small xfade runs, then concat losslessly to avoid 50-input FFmpeg stalls."""
+    runs: list[tuple[list[Path], list[dict]]] = [([clips[0]], [shots[0]])]
+    for c, s in zip(clips[1:], shots[1:]):
+        ttype = (s.get("transition_in") or {}).get("type", "cut")
+        if ttype == "cut" or len(runs[-1][0]) >= 6:
+            runs.append(([c], [s]))
+        else:
+            runs[-1][0].append(c)
+            runs[-1][1].append(s)
+
+    if len(runs) == 1:
+        _stitch_small_run(runs[0][0], runs[0][1], out_video, fps)
+        return
+
+    seg_dir = out_video.parent / "runs"
+    seg_dir.mkdir(parents=True, exist_ok=True)
+    seg_paths: list[Path] = []
+    for idx, (rc, rs) in enumerate(runs):
+        sp = seg_dir / f"run_{idx:03d}.mp4"
+        if not sp.is_file():
+            _stitch_small_run(rc, rs, sp, fps)
+        seg_paths.append(sp)
+
+    concat_txt = seg_dir / "concat.txt"
+    concat_txt.write_text("\n".join(f"file '{p.resolve().as_posix()}'" for p in seg_paths), encoding="utf-8")
+    run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_txt), "-c:v", "copy", "-an", str(out_video)])
 
 
 def main() -> None:
@@ -168,12 +214,11 @@ def main() -> None:
     clip_dir = proj / "build" / "shots"
     clip_dir.mkdir(parents=True, exist_ok=True)
 
-    clips: list[Path] = []
     for s in shots:
         clip_path = clip_dir / f"{s['shot_id']}.mp4"
         if not clip_path.is_file():
             render_shot_clip(s, proj, clip_path, args.fps)
-        clips.append(clip_path)
+    clips: list[Path] = [clip_dir / f"{s['shot_id']}.mp4" for s in shots]
 
     stitched = proj / "build" / "video_only.mp4"
     stitch_video(clips, shots, stitched)
