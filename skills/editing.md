@@ -13,7 +13,7 @@ Before locking `shots.json`, never settle for a generic B-roll or text-card defa
 - **Two-Speed Alternation ("Anchor & Breather"):**
   - **Compression Bursts (`0.4–2.2s`):** Rapid B-roll/photo/3D flashes for cascades, timelines, or mounting pressure (`ColdFusion`, `fern`, `CaspianReport`).
   - **Pause-Aligned Cuts (`50%–83%`):** Anchor shot boundaries to `>= 0.25s` spoken pauses from `voice/timings.json` (`Phase 3`), using **J-cuts / L-cuts** (`0.2–0.5s` audio lead/trail) across dramatic B-roll turns.
-- **Beat-to-Shot Splitting:** Split every narrative beat into **`2–5` complementary shots** (`show` → `orient` → `prove` → `contrast` → `consequence`). Never repeat the same medium or framing back-to-back without an intentional match-cut or axial punch-in.
+- **Beat-to-Shot Splitting & Shot-Size Alternation:** Split every narrative beat into **`2–5` complementary shots** (`show` → `orient` → `prove` → `contrast` → `consequence`). Tag `shot_size` (`CU | MCU | MS | FS | WS`) on every `broll`/`still`/`3d` shot and **alternate shot sizes** (target `/REA` mix: `~55% MCU, ~25% MS, ~12% CU, ~8% FS/WS`; never `> 2` consecutive shots at the same framing without an intentional axial punch-in). Never repeat the same medium or framing back-to-back.
 
 ## 3. Transition Grammar (Purpose-Driven, Never Random)
 - **Hard Cut (`55%–85%` in analytical/forensic edits):** Default between B-roll shots, graphic-to-B-roll switches, axial chart/doc punch-ins (`CaspianReport`), and photo-to-3D match cuts (`fern`).
