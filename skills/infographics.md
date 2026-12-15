@@ -18,7 +18,7 @@ Map every data point in `shots.json` (`data_shape`) to its exact visual form—n
 | **Geography / routes / chokepoints** | **Annotated Vector/Satellite Map** (highlighted region + animated curved arcs) | `hiddenindustrialgeo`, `CaspianReport`, `Wendover` |
 | **Physical mechanism / money flow** | **Object-as-Chart / Cutaway** (proportional fill, valves, or cross-section with `~35%` dimmed inactive parts) | `Micro-Econ-YT`, `hiddenindustrialgeo` |
 | **Single stark stat / chapter turn** | **Kinetic Type / Stat Over Motion** (`72–128px` `tabular-nums` over darkened/blurred B-roll or 3D) | `ColdFusion`, `fern`, `Wendover` |
-| **Filing / article / quote / table** | **Zoomed Primary Document** (`capture_doc.py --animate-html` zoom-to-line + highlighter sweep) | `fern`, `neueconomics` |
+| **Filing / article / quote / table** | **Zoomed Primary Document** (Playwright chrome-stripped capture + zoom-to-line & highlighter sweep) | `fern`, `neueconomics` |
 
 ## 3. Phone-Size (`640×360`) Legibility Test
 Every graphic MUST remain instantly readable when downscaled to `640×360`: bold strokes (`>= 2.5px`), high-contrast label pairs, `tabular-nums`, and generous negative space (`>= 45%` uncluttered canvas).

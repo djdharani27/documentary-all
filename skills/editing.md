@@ -19,6 +19,6 @@ Before locking `shots.json`, never settle for a generic B-roll or text-card defa
 - **Hard Cut (`55%–85%` in analytical/forensic edits):** Default between B-roll shots, graphic-to-B-roll switches, **axial punch-in zooms (`punch_in: 1.15–1.25`) on emphasis words**, and photo-to-3D match cuts (`fern`).
 - **Brisk Cross-Dissolve (`dissolve`, `0.3–0.45s`):** Glue heterogeneous archival/stock clips (`Wendover`, `neueconomics`) or execute **hybrid prop bridges**.
 - **Short Directional / Cross Blur (`blur`, `0.3–0.4s`):** Bridge busy textured B-roll cleanly back onto a clean editorial canvas (`hiddenindustrialgeo`).
-- **Kinetic Transitions (`slide`, `whip_pan`, `zoom`, `wipe`, `flash`):** Supported in `timeline.py` (`FADES`) for high-energy chapter/compression bursts (`Micro-Econ-YT`, `neueconomics`, `fern`).
-- **Speed Ramps (`speed: 1.15–1.4` or `0.75`) & J/L-Cuts (`0.2–0.5s`):** Use subtle speed ramps in `assemble_video.py` on establishing B-roll, and J/L-cut audio leads across dramatic turns.
+- **Kinetic Transitions (`slide`, `whip_pan`, `zoom`, `wipe`, `flash`):** Use FFmpeg `xfade` kinetic transitions for high-energy chapter/compression bursts (`Micro-Econ-YT`, `neueconomics`, `fern`).
+- **Speed Ramps (`speed: 1.15–1.4` or `0.75`) & J/L-Cuts (`0.2–0.5s`):** Use subtle speed ramps (`setpts`) on establishing B-roll, and J/L-cut audio leads across dramatic turns.
 - **Dip to Black/White (`dip_black`/`dip_white`, `0.3–0.6s`):** Reserve strictly for major chapter pivots or emotional silences (`ColdFusion`).

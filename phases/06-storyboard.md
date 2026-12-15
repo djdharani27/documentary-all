@@ -9,8 +9,8 @@
 ## Execution Instructions
 
 1. **Generate Complete Visual Storyboard & Pre-Render Retention Map:**
-   - Run `python scripts/retention_map.py --shots shots.json --script script.md --out retention-map.json --strict` to verify hook cut density (`>= 2` shots in `0–5s`), pattern interrupts (`<= 15s` max gap), midpoint re-hook (`40%–60%`), and `[LOOP: OPEN]` → `[LOOP: PAYOFF]` pairing before any final render.
-   - Run `scripts/build_storyboard.py` **before** final video assembly/encoding to generate `storyboard.html` and `storyboard.jpg` covering every shot in order.
+   - Build `retention-map.json` **before** final render verifying: `>= 2` visual cuts in `0–5s`, `6–12` varied shots in `0–45s`, pattern-interrupt gap `<= 15s`, an active reversal/re-hook inside the `40%–60%` midpoint window, and every `[LOOP: OPEN]` paired with `[LOOP: PAYOFF]`.
+   - Generate an interactive offline `storyboard.html` and full contact sheet `storyboard.jpg` covering every shot in order before final video assembly.
 2. **Director's Pre-Render Audit (`storyboard-review.md`):**
    - Inspect `storyboard.jpg` (`read_file`) end-to-end and verify:
      - **Pacing:** `8.0–15.0 cuts/min`, Cold Open (`0:00–0:45`) cuts every `2–4s` across `8–15` varied shots, and zero static holds `> 6.5s`.

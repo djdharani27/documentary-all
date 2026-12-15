@@ -9,14 +9,14 @@
 ## Execution Instructions
 
 1. **Deterministic Contract & Topic Theme:**
-   - Model scenes on the topic's chosen Style Profile in `brief-ledger.md` and `assets/scene-kit.html`. Every scene MUST expose `window.ready`, `window.sceneDuration`, and **`window.renderAt(tSeconds)`**, using local vendored GSAP/Three.js only.
+   - Design bespoke scenes modeled on the topic's chosen Style Profile in `brief-ledger.md` and `palette-and-layout.md`—no locked boilerplate template. Every HTML/JS scene MUST expose `window.ready`, `window.sceneDuration`, and **`window.renderAt(tSeconds)`** (single numeric argument, zero wall-clock `requestAnimationFrame`/`setInterval` drift).
 2. **Anti-PowerPoint 2D & Cartography (`infographics.md` + `motion.md`):**
    - **1 focal idea per cut**, max `1–2` short callouts (`<= 6` words each), **zero multi-box summary slides**.
    - Use eased GSAP/SVG motion (`power2.out`/`expo.out`, `stroke-dashoffset`, `tabular-nums`, `~35%` opacity-dimming on prior steps) synced to `voice/timings.json`. Stage an internal visual change every **`0.5–1.5s`** (`/REA` cadence) so no graphic sits frozen.
 3. **No-Slop 3D Craft (`motion.md`):**
    - Source hero 3D models via **Sculta** (`https://github.com/wrong-nebula/sculta`) or web-searched CC0 `.glb`/`.gltf` assets (via `/ask`), or build detailed multi-part Three.js geometry with distinct materials, 3-point/directional lighting (`PCFSoftShadowMap`), and varied camera choreography (dolly, orbit, low-angle sweep, rack-focus)—never identical flat isometric grids.
-4. **Render & Seek Check (`scripts/render_scenes.py`):**
-   - Run `render_scenes.py` (or `render_scenes.py --colab` to offload heavy 3D/WebGL rendering to a Colab T4 GPU), verify backward-seek determinism, export `1080p` + `640×360` PNGs, inspect `640×360` PNGs (`read_file`), and render scene `.mp4` clips to `scenes/renders/`.
+4. **Render & Backward-Seek Determinism Check:**
+   - Render scenes with Playwright/Chromium (or offload heavy WebGL to a Colab T4 GPU), verify backward seek `renderAt(T2) → renderAt(T1)` matches fresh `renderAt(T1)`, export `1080p` + `640×360` PNGs, inspect `640×360` PNGs (`read_file`), and encode `.mp4` clips to `scenes/renders/`.
 
 ## Handoff Gate
 

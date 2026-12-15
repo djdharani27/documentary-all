@@ -6,7 +6,7 @@ Every phase reads and writes deterministic machine-checked files inside the proj
 - **`ideas.md`:** Markdown with `>= 5` distinct angles (`Angle Title`, `Hook Premise`, `Viewer Pain Point`, `What Competitors Missed`, full specific `Source URLs`).
 - **`research/sources.csv`:** `source_id,title,url,publisher,published_date,retrieved_date,source_type,reliability,notes` (full URLs only; zero bare domain roots).
 - **`research/claims.csv`:** `claim_id,claim_text,date_scope,units,source_id,locator,status,visual_lead` (`verified | disputed | gap`).
-- **`script.md`:** Spoken narration with inline `[VISUAL: medium | on-screen intent | why]`, `[LOOP: OPEN|PAYOFF|RE-OPEN]`, and `[PAUSE: Xs]` tags (stripped automatically by `tts_align.py` and `captions.py`).
+- **`script.md`:** Spoken narration with inline `[VISUAL: medium | on-screen intent | why]`, `[LOOP: OPEN|PAYOFF|RE-OPEN]`, and `[PAUSE: Xs]` tags (stripped automatically before TTS synthesis and caption diff checks).
 
 ## 2. Phase 3–4 Contracts (`plan.json` & `shots.json`)
 Each shot object in `shots.json` uses `[start_s, end_s)` half-open intervals:
@@ -35,8 +35,8 @@ Each shot object in `shots.json` uses `[start_s, end_s)` half-open intervals:
 - **`media/licenses.csv`:** `asset_id,local_path,source_url,creator,license_basis,allowed_use,attribution,retrieval_date,evidence_path,crop_and_trim_notes`.
 
 ## 3. Phase 6–7 Contracts
-- **`retention-map.json`:** Emitted by `scripts/retention_map.py`; tracks `first_5s_shots`, `cold_open_45s_shots`, `pattern_interrupt_count`, `max_interrupt_gap_s`, `midpoint_shots`, and `loop_opens_and_reopens` / `loop_payoffs`.
+- **`retention-map.json`:** Pre-render audit tracking `first_5s_shots`, `cold_open_45s_shots`, `pattern_interrupt_count`, `max_interrupt_gap_s`, `midpoint_shots`, and `loop_opens_and_reopens` / `loop_payoffs`.
 - **`audio/sfx_cues.json`:** JSON array of `{shot_id, offset_s, path, gain_db}` (never unanchored `time_s` for shot-linked events).
 - **`audio/music_cues.json`:** JSON array of `{path, start_s, end_s, gain_db, fade_in_s, fade_out_s}` (distinct stem paths across acts when using multi-cue bed).
-- **`qa/qa_routing.json`:** Emitted by `scripts/qa_mp4.py`; records `status` (`PASS | FAIL`), `route_back_to` (list of failing phases), measured MP4 metrics, and failure reasons.
+- **`qa/qa_routing.json`:** Post-encode MP4 QA output recording `status` (`PASS | FAIL`), `route_back_to` (list of failing phases), measured MP4 metrics, and failure reasons.
 - **`packaging.md`:** Final YouTube title options (`3` curiosity-gap titles), thumbnail visual brief + target text (`<= 4` words), and chapter timestamps.

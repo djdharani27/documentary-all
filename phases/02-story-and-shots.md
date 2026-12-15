@@ -13,7 +13,7 @@
    - Apply the **30 Rules** and **6-Phase Master Scriptwriting Workflow** (`scriptwriting.md`), targeting **`1,200–1,800` spoken words** (`155–165 WPM`) for an `8–12 min` documentary, while reserving **`19%–53%` unvoiced visual/SFX breathing space** (`/REA` range) via `[PAUSE: Xs]` markers before/after key reveals.
    - **First-5s Hook Engineering:** Sentence 1 (`0–5s`, `<= 15` words) MUST state concrete stakes + an immediate open loop naming the subject—zero 10s market/scene-setting intros or banned AI phrases.
    - **Concrete Facts & Comparisons:** Replace every vague quantifier (*"hundreds of"*, *"large chunks"*, *"dozens"*) with exact names, dates, and figures from `research/claims.csv` plus a tangible comparison.
-   - **Per-Line Visual Intent Tags:** Every spoken line/beat MUST declare `[VISUAL: medium | what must be on screen | why it proves this line]` and `[LOOP: OPEN|PAYOFF|RE-OPEN]` inline so visuals are never guessed later. (`scripts/tts_align.py` strips `[...]` tags before TTS.)
+   - **Per-Line Visual Intent Tags:** Every spoken line/beat MUST declare `[VISUAL: medium | what must be on screen | why it proves this line]` and `[LOOP: OPEN|PAYOFF|RE-OPEN]` inline so visuals are never guessed later (strip `[...]` tags before TTS synthesis).
    - Run the **15-Point Retention Audit & `>= 90/100` Rubric** before locking `script.md`.
 3. **Shot-by-Shot Direction (`shots.json`) via `editing.md` + `/ask`:**
    - Split every beat into **`2–5` complementary shots** (`show / prove / explain / orient / contrast / consequence`). Target **`8–15 cuts/min`** overall (`48–90+` shots for a `6–8m` film). Never hold a static `broll`/`still` shot `> 6.5s`.
