@@ -1,0 +1,154 @@
+[
+  {
+    "shot_id": "A01",
+    "act": "At the depot",
+    "title": "The last parcel",
+    "role": "show",
+    "medium": "3d",
+    "target_duration_s": 4.2,
+    "narration_text": "Your parcel gets here at five fifty-nine.",
+    "purpose": "The train is in reach. The package is still inside.",
+    "visual_spec": "Wide loading bay. Keep the yellow parcel in the foreground and the train in the gap between doors.",
+    "movement": "Push in toward its destination tag.",
+    "sound": "A belt rattle leads into distant wheel noise.",
+    "sketch_path": "art/A01.svg",
+    "transition_in": {
+      "type": "cut"
+    },
+    "claim_ids": [],
+    "evidence_kind": "Fictional timetable · illustrative model"
+  },
+  {
+    "shot_id": "A02",
+    "act": "At the depot",
+    "title": "One minute early",
+    "role": "orient",
+    "medium": "2d",
+    "target_duration_s": 3.5,
+    "narration_text": "The train leaves at six.",
+    "purpose": "Set up a prediction the viewer can test.",
+    "visual_spec": "Insert the platform clock over the track. Let the departure time enter beside it.",
+    "movement": "Hold through the quiet beat before departure.",
+    "sound": "Drop the belt under a single clock tick.",
+    "sketch_path": "art/A02.svg",
+    "transition_in": {
+      "type": "cut"
+    },
+    "claim_ids": [],
+    "evidence_kind": "Fictional timetable · illustrative model"
+  },
+  {
+    "shot_id": "A03",
+    "act": "At the depot",
+    "title": "Left behind",
+    "role": "contrast",
+    "medium": "3d",
+    "target_duration_s": 3.7,
+    "narration_text": "And there it goes. Without your parcel.",
+    "purpose": "The deadline on the ticket and the one that matters differ.",
+    "visual_spec": "Return to the same loading bay. The box stays put while the train clears the frame.",
+    "movement": "Hold on the empty rails after the last carriage.",
+    "sound": "Pass the train left to right. Leave the belt running.",
+    "sketch_path": "art/A03.svg",
+    "transition_in": {
+      "type": "cut"
+    },
+    "claim_ids": [],
+    "evidence_kind": "Fictional timetable · illustrative model"
+  },
+  {
+    "shot_id": "B01",
+    "act": "Inside the line",
+    "title": "Two stops",
+    "role": "explain",
+    "medium": "2d",
+    "target_duration_s": 6.1,
+    "narration_text": "It still needs a minute at the scanner, and another minute to reach the platform.",
+    "purpose": "Establish two consecutive tasks.",
+    "visual_spec": "Open the warehouse roof. Follow the yellow carton from scanner to platform across two marked stretches.",
+    "movement": "Trace the first stretch, then the second. Keep both visible.",
+    "sound": "A scanner beep, followed by a wheel turning twice.",
+    "sketch_path": "art/B01.svg",
+    "transition_in": {
+      "type": "cut"
+    },
+    "claim_ids": [],
+    "evidence_kind": "Fictional timetable · illustrative model"
+  },
+  {
+    "shot_id": "B02",
+    "act": "Inside the line",
+    "title": "Doors close",
+    "role": "prove",
+    "medium": "3d",
+    "target_duration_s": 4.9,
+    "narration_text": "And on this line, loading stops one minute before departure.",
+    "purpose": "Reveal the earlier deadline in this fictional schedule.",
+    "visual_spec": "Push into the closing door. Keep the loading cutoff large and the train departure quiet.",
+    "movement": "The moving edge of the door stops level with the cutoff.",
+    "sound": "Close metal doors on the word ‘stops’. Let the score fall away.",
+    "sketch_path": "art/B02.svg",
+    "transition_in": {
+      "type": "cut"
+    },
+    "claim_ids": [],
+    "evidence_kind": "Fictional timetable · illustrative model"
+  },
+  {
+    "shot_id": "B03",
+    "act": "Inside the line",
+    "title": "Count backwards",
+    "role": "explain",
+    "medium": "2d",
+    "target_duration_s": 6.3,
+    "narration_text": "So count back two minutes from five fifty-nine. The parcel has to arrive by five fifty-seven.",
+    "purpose": "Let viewers solve the latest arrival themselves.",
+    "visual_spec": "A horizontal timeline holds the departure fixed. Mark the cutoff, then show the two minutes of handling in reverse.",
+    "movement": "Settle on the earlier arrival and leave the scale visible.",
+    "sound": "Reverse the rhythm of the scan and wheel sounds, then pause.",
+    "sketch_path": "art/B03.svg",
+    "transition_in": {
+      "type": "cut"
+    },
+    "claim_ids": [],
+    "evidence_kind": "Fictional timetable · illustrative model"
+  },
+  {
+    "shot_id": "C01",
+    "act": "Second chance",
+    "title": "Change one thing",
+    "role": "contrast",
+    "medium": "3d",
+    "target_duration_s": 4.3,
+    "narration_text": "Send the same parcel two minutes earlier.",
+    "purpose": "Run the same test with one change.",
+    "visual_spec": "Match the first shot at the earlier time. This time the carton is at the far end of the belt as loading closes.",
+    "movement": "Track with the box into the open carriage.",
+    "sound": "Repeat the original belt sound and let the scanner answer it.",
+    "sketch_path": "art/C01.svg",
+    "transition_in": {
+      "type": "cut"
+    },
+    "claim_ids": [],
+    "evidence_kind": "Fictional timetable · illustrative model"
+  },
+  {
+    "shot_id": "C02",
+    "act": "Second chance",
+    "title": "On board",
+    "role": "payoff",
+    "medium": "3d",
+    "target_duration_s": 5,
+    "narration_text": "Same train. Same departure. This time, your parcel is on board.",
+    "purpose": "Resolve the opening image.",
+    "visual_spec": "Frame the yellow parcel inside the departing train through the open end of the loading bay.",
+    "movement": "Hold the departure composition after the sentence ends.",
+    "sound": "Wheels take over from the voice. End on the natural sound.",
+    "sketch_path": "art/C02.svg",
+    "transition_in": {
+      "type": "cut"
+    },
+    "claim_ids": [],
+    "evidence_kind": "Fictional timetable · illustrative model"
+  }
+]
