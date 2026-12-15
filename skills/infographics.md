@@ -8,14 +8,17 @@
 - **Minimalist Text Budget:** Max **`1–2` short callout labels (`<= 6` words each)** per graphic shot. Let the voiceover carry the full sentence—never duplicate the script as paragraph text on screen.
 - **No Unnecessary Headers/Footers:** Omit scene headlines whenever the map, cutaway, or chart speaks directly. Keep source tags discreet (`24–28px`, corner-aligned, `<= 4` words).
 
-## 2. Match Visual Form to the Information (Never Force One Template)
-Choose the visual form per shot based on what the information actually needs (combining with `editing.md` + `/ask` when needed):
-1. **Annotated Vector/Satellite Map (`hiddenindustrialgeo`, `CaspianReport`, `Wendover`):** Geographic choke points, route collapses, hubs, or territory shifts—animated route arcs + focal region highlight.
-2. **Object-as-Chart / Cutaway (`Micro-Econ-YT`, `hiddenindustrialgeo`):** Proportional fill, cross-section, or mechanical diagram of the actual subject (fuselage, hull, engine, balance sheet pipe) instead of generic bar charts.
-3. **Fleet / Unit Pictogram Array (`Wendover`, `hiddenindustrialgeo`):** Grid of `25–100` domain silhouettes progressively tinting to make ratios (`36 / 58`, `1 in 165`) visceral at a glance.
-4. **Clean Single-Axis Curve / Counterfactual (`CaspianReport`, `Micro-Econ-YT`):** 1–2 bold curves with direct end-labels (no distant legend boxes), shock marker, and shaded gap area.
-5. **Kinetic Type / Stat Over Footage (`ColdFusion`, `fern`, `Wendover`):** Bold hero stat (`$10B`, `0.6%`) or `2–4` word chapter title composited **directly over** darkened/blurred B-roll or 3D—not on an empty beige card.
-6. **Zoomed Primary Document (`fern`, `neueconomics`):** Tightly cropped real filing/article with dimmed context and animated marker sweep.
+## 2. Deterministic Data-to-Visual Mapping (Never Plain Text)
+Map every data point in `shots.json` (`data_shape`) to its exact visual form—never render raw text/bullet cards:
+
+| Data Shape | Required Visual Form | Reference Channels |
+|---|---|---|
+| **Time series / trend / counterfactual** | **Clean Single-Axis Curve** (animated `stroke-dashoffset`, shock marker, shaded gap, direct end-labels) | `CaspianReport`, `Micro-Econ-YT` |
+| **Ratio / share / fleet / headcount** | **Pictogram / Unit Array** (`25–100` domain silhouettes tinting progressively) | `Wendover`, `hiddenindustrialgeo` |
+| **Geography / routes / chokepoints** | **Annotated Vector/Satellite Map** (highlighted region + animated curved arcs) | `hiddenindustrialgeo`, `CaspianReport`, `Wendover` |
+| **Physical mechanism / money flow** | **Object-as-Chart / Cutaway** (proportional fill, valves, or cross-section with `~35%` dimmed inactive parts) | `Micro-Econ-YT`, `hiddenindustrialgeo` |
+| **Single stark stat / chapter turn** | **Kinetic Type / Stat Over Motion** (`72–128px` `tabular-nums` over darkened/blurred B-roll or 3D) | `ColdFusion`, `fern`, `Wendover` |
+| **Filing / article / quote / table** | **Zoomed Primary Document** (`capture_doc.py --animate-html` zoom-to-line + highlighter sweep) | `fern`, `neueconomics` |
 
 ## 3. Phone-Size (`640×360`) Legibility Test
 Every graphic MUST remain instantly readable when downscaled to `640×360`: bold strokes (`>= 2.5px`), high-contrast label pairs, `tabular-nums`, and generous negative space (`>= 45%` uncluttered canvas).

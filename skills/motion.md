@@ -6,8 +6,8 @@
 Every HTML/JS scene MUST expose `window.ready`, `window.sceneDuration`, and **`window.renderAt(tSeconds)`** (single numeric argument, zero wall-clock `setInterval`/`requestAnimationFrame` drift, zero external CDN calls—vendor GSAP/Three.js locally in `scenes/vendor/`).
 
 ## 2. 2D Motion Choreography (GSAP + SVG)
-- **Eased Physics, Never Linear Slides:** Use `power2.out` / `power3.out` / `expo.out` curves for entrances, `stroke-dashoffset` for SVG route arcs and chart curves, and `tabular-nums` for rolling counters.
-- **Internal Beat Cadence (`1.5–3.5s`):** Any analytical shot held `> 6s` MUST evolve internally every `1.5–3.5s` synced to `voice/timings.json` (progressive reveal, `~35%` opacity-dimming of completed steps, camera push-in, or state flip).
+- **Eased Physics, Never Linear Motion:** Use `power2.out` / `power3.out` / `expo.out` (`1 - (1 - t)^3`) for all UI/chart/type entrances and exits, `stroke-dashoffset` for SVG route arcs and chart curves, and `tabular-nums` for rolling counters. Linear interpolation is banned except for continuous slow camera drifts.
+- **REA Intra-Shot Cadence (`0.5s–1.5s`, zero frozen holds):** `/REA` channels average a visual change every `0.48–0.50s` inside active motion shots. Every 2D/3D shot—regardless of length—MUST stage micro-beats every `0.5–1.5s` synced to `voice/timings.json` (staggered label pops, curve draw, `~35%` opacity-dimming of prior steps, camera drift, or highlight sweep). Never animate once at `t=0..0.8s` and freeze for the rest of the shot.
 - **2.5D Parallax & Camera Motion:** Give maps, charts, and document desks subtle depth separation (foreground callout vs. midground subject vs. background grid/contour) rather than flat 2D slides.
 
 ## 3. High-Craft 3D Modeling (`Three.js` + Sculta + Web-Sourced `.glb`)
