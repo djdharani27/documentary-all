@@ -1,19 +1,19 @@
 # Audit & Upstream Repair Procedure (`review`)
 
-When auditing an existing film (`final.mp4`), storyboard, or failed QA run, trace every symptom back to its owning phase instead of patching only the surface.
+When auditing an existing film (`final.mp4`), storyboard, or failed QA run, inspect the actual rendered video frames and audio streams directly—never trust a summary `PASS` file without verifying the pixels and waveform.
 
 ## 1. Inspect the Export First
-1. Run `python scripts/qa_mp4.py` directly on `build/candidate.mp4` (or `final.mp4`) to measure `av_drift_s`, `actual_cpm`, `max_static_hold_s`, `silence_pct`, `channels`, `lufs`, `true_peak_dbtp`, and `sfx_per_min`, extract `qa/final_mp4_strip.jpg`, and write `qa/qa_routing.json` + `qa/report.md`.
-2. Compare measured metrics against the `/REA` benchmarks in [Craft Grammar](craft-grammar.md) and the `narrative_mode` targets in `brief-ledger.md`.
+1. Run `ffprobe`, `ebur128`, `silencedetect`, `cropdetect`, and `select='gt(scene,0.12)'` directly on `build/candidate.mp4` (or `final.mp4`), extract `qa/final_mp4_strip.jpg` covering every shot, and populate `qa/visual_audit.json`, `qa/qa_routing.json`, and `qa/report.md`.
+2. Compare measured metrics (`av_drift_s`, `actual_cpm`, `channels`, `lufs`, `true_peak_dbtp`, `unvoiced_ratio`, `light_register_ratio`) against ColdFusion benchmarks in [Craft Grammar](craft-grammar.md).
 
 ## 2. Route Failures Back to the Owning Phase
 
 | Symptom / Failed Gate | Owning Phase | Upstream Repair |
 |---|---|---|
-| Bare domain URLs, missing `ideas.md`, weak angle, no title/thumb lock | **Phase 1** ([01-research.md](../phases/01-research.md)) | Re-run concrete search queries (`youtube`, `reddit`, `news`, `filings`) and populate `ideas.md`, `brief-ledger.md`, and `research/sources.csv`. |
-| Weak opening, vague figures, missing `[VISUAL]` / `[LOOP]` / `[ARCHIVAL_CLIP]` tags, word-budget overrun | **Phase 2** ([02-story-and-shots.md](../phases/02-story-and-shots.md)) | Rewrite opening to match `narrative_mode`, fix `target_words` budget, inject concrete comparisons, and refresh `storyboard-plan.html`. |
-| Uniform cut durations, mispronounced words, broken Whisper alignment | **Phase 3** ([03-voice-and-timing.md](../phases/03-voice-and-timing.md)) | Re-synthesize honoring `[PAUSE: Xs]` and `[ARCHIVAL_CLIP]`, crossfade chunk joins, run ground-truth alignment, and snap cuts to pauses. |
-| Unverified B-roll (`<7.0`), `trim=0`, bot-blocked doc PNGs, duplicates | **Phase 4** ([04-media-and-proof.md](../phases/04-media-and-proof.md)) | Re-scout with intent queries + 3-frame VLM score + stylized `plate`/`2d` fallback; use PDF/archive fallback for blocked docs. |
-| Flat text slides, frozen `> 3.5s` anchors, mismatched 3D materials, clipped alpha overlays | **Phase 5** ([05-graphics-and-3d.md](../phases/05-graphics-and-3d.md)) | Map data via `infographics.md`, stage `1.0–3.5s` anchor progression, normalize 3D materials, pre-pad `window.sceneDuration`, and re-render with `render_scene.py`. |
-| Missing midpoint re-hook, missing Act-3 bookend, >15s dead hold | **Phase 6** ([06-storyboard.md](../phases/06-storyboard.md)) | Rebuild `retention-map.json` and `storyboard.html` / `storyboard.jpg`, splitting dead holds before rendering. |
-| A/V sync drift (`> 0.15s`), mono audio, unbound SFX, LUFS/TP out of bounds | **Phase 7** ([07-mix-and-render.md](../phases/07-mix-and-render.md)) | Re-run `assemble_video.py` with `xfade` pre-padding, re-bind `sfx_cues.json` via `shot_id`, duck music under both narrator & archival lead, and re-mix stereo (`-ac 2`). |
+| Bare domain URLs, weak ColdFusion angle, missing title/thumbnail lock | **Phase 1** ([01-research.md](../phases/01-research.md)) | Re-run searches, fix `research/sources.csv` to full specific URLs, extract tactile analogies and archival audio leads. |
+| Generic 10s filler intro, vague quantifiers, numbers disagree with `claims.csv` | **Phase 2** ([02-story-and-shots.md](../phases/02-story-and-shots.md)) | Rewrite around ColdFusion's 6-stage arc, enforce exact claim numbers + analogies, add `[ARCHIVAL_CLIP]` silences, re-scout cuts via `/ask`. |
+| Chunk seams, mispronounced names, uniform `~5.4s` cuts, missing archival captions | **Phase 3** ([03-voice-and-timing.md](../phases/03-voice-and-timing.md)) | Re-synthesize with `15–30 ms` chunk crossfades, align against `script.md` words, snap cuts to breaths & archival clips. |
+| Off-topic stock (`wrong logo`), pillarbox bars, raw navbars, bare URLs in `licenses.csv` | **Phase 4** ([04-media-and-proof.md](../phases/04-media-and-proof.md)) | Reject mismatched B-roll, generate cohesive `2.5D` plates (`image-generator`), strip DOM chrome properly (or use PDF render fallback). |
+| Identical `.pill` slides, toy `BoxGeometry` 3D, missing map coastlines, dark monotony | **Phase 5** ([05-graphics-and-3d.md](../phases/05-graphics-and-3d.md)) | Rebuild using Natural Earth GeoJSON maps, light-canvas `shot_272` blueprints, real-axes charts, or `.glb` 3D; re-check `640×360`. |
+| Missing user approval or unbalanced storyboard flow | **Phase 6** ([06-storyboard.md](../phases/06-storyboard.md)) | Regenerate visual `storyboard.html` + `storyboard.jpg` with real frame previews and obtain explicit user approval before rendering. |
+| A/V sync drift (`> 0.15s`), mono audio, single looped music MP3, unbound `time_s` SFX | **Phase 7** ([07-mix-and-render.md](../phases/07-mix-and-render.md)) | Re-mix stereo (`-ac 2`) with distinct act stems + `shot_id` SFX, pre-pad outgoing `xfade` clips, re-encode, and complete `qa/visual_audit.json`. |

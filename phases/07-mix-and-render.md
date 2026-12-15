@@ -1,31 +1,42 @@
-# Phase 7: Soundscape Mix, Sync-Safe Assembly & Hard-Fail MP4 QA
+# Phase 7: Full Scene Encode, ColdFusion Stereo Mix, Sync-Safe Render & Visual QA
 
 - **Subagent Role:** Post-Production & QA Engineer
-- **Inputs:** Approved `shots.json`, `storyboard-review.md`, `voice/narration.wav`, `voice/narration.vtt`, `scenes/renders/*`, `media/*`
-- **Skills & References:** [Audio Skill](../skills/audio.md), [VFX Skill](../skills/vfx.md), [Craft Grammar](../references/craft-grammar.md), [Engineering & QA](../references/engineering-and-qa.md), [Contracts](../references/contracts.md)
-- **Outputs:** `audio/master_mix.wav`, `final.mp4`, `qa/final_mp4_strip.jpg`, `qa/report.md`, `qa/qa_routing.json`, `packaging.md`
+- **Inputs:** Approved `brief-ledger.md` (`storyboard_approved: true`), `shots.json`, `scenes/*.html`, `voice/narration.wav`, `voice/narration.vtt`, `media/*`
+- **Skills & References:** [Audio Skill](../skills/audio.md), [VFX Skill](../skills/vfx.md), [Engineering & QA](../references/engineering-and-qa.md), [Review Procedure](../references/review.md), [Contracts](../references/contracts.md)
+- **Outputs:** `scenes/renders/*`, `audio/master_mix.wav`, `audio/music_cues.json`, `audio/sfx_cues.json`, `build/candidate.mp4`, `qa/final_mp4_strip.jpg`, `qa/visual_audit.json`, `qa/qa_routing.json`, `qa/report.md`, `final.mp4`, `packaging.md`
 - **Next:** Delivery
 
 ## Execution Instructions
 
-1. **Source Multi-Cue Music & Motivated Soundscape (`audio.md`):**
-   - Follow the `brief-ledger.md` music strategy (*Dynamic Multi-Cue Bed*, *Cinematic Score + Diegetic Drops*, or *Sparse Editorial Cues + Dry Stretches*).
-   - Layer **motivated sound design** (`3–8/min` typical; hard floor `>= 2.0/min`):
-     - **Diegetic / Environmental Foley:** Mechanical clicks, radio static, ship/aircraft/room ambience, tension drones (`shot_id` + `offset_s`).
-     - **Editorial UI / Transition Accents:** Subtle `whoosh`, `pop`, `marker_sweep`, `sub_hit` bound to exact visual arrivals (`shot_id` + `offset_s`). Zero `math.sin` oscillator tones.
-2. **Mix Stereo Audio (`audio/master_mix.wav`):**
-   - Combine: (a) `voice/narration.wav`, (b) foreground `archival_lead` clip audio at `0 dB` speech parity, (c) `broll` ambient pockets (`-24 to -18 dB`), (d) distinct music files/stems across acts (`audio/music_cues.json`) ducked `-18 to -24 dB` under **both** narrator and `archival_lead` speech (`sidechaincompress` + intentional `< -35 dB` dry drop-outs before major reveals), and (e) `shot_id`-bound SFX (`audio/sfx_cues.json`).
-   - Normalize **stereo** (`-ac 2`) master to **`-14.5 ± 1.0 LUFS`** (`-13.5 to -16.5` accepted, **`TP <= -1.5 dBTP`**).
-3. **Sync-Safe Video Assembly (`python scripts/assemble_video.py`):**
-   - **Pre-Padded `xfade` Rule:** Whenever `transition` is an overlap transition (`dissolve`, `blur`, `slide`, `whip_pan`, `zoom`, `wipe`, `fade`), `assemble_video.py` extends the outgoing clip by `transition_dur_s` (using extra tail frames from `source_clip` or `scenes/renders/*`) so total video duration **exactly equals `shots[-1].end_s`** and never drifts out of sync with `audio/master_mix.wav`.
-   - Composite `overlay_alpha: true` scenes directly over `broll`/`archival`/`plate` base layers with subtle background darkening/blur (`ColdFusion`/`Wendover`/`Micro-Econ-YT` style).
-   - Apply watermark crops, color-grade matching, default eased push-ins (`1.0→1.07`) on stills, `2.5D` parallax on plates, `speed`/`punch_in` accents, persistent `overlay_badge` tags, and optional `.ass`/`.vtt` burn (`MarginV >= 56`). Encode `1920×1080` H.264 `crf 16–18`, stereo AAC `256k`.
-4. **Hard-Fail Post-Encode MP4 QA & Stage Routing (`python scripts/qa_mp4.py`):**
-   - Run directly on `build/candidate.mp4` (`ffprobe`, `ebur128`, `silencedetect`, A/V duration-drift check `|video_dur - audio_dur| <= 0.15s`, `select='gt(scene,0.12)'` + `shots.json` cadence check, `relevance_score >= 7.0`, stereo `channels == 2`, `sfx_per_min >= 2.0`, LUFS/TP bounds) to emit `qa/final_mp4_strip.jpg`, `qa/qa_routing.json`, and `qa/report.md`.
-   - **Never export `final.mp4` on FAIL:** Route back to `route_back_to` and fix upstream before promoting `build/candidate.mp4` to `final.mp4`.
-5. **Finalize Packaging (`packaging.md`) & Thumbnail Render:**
-   - Finalize 3 curiosity-gap YouTube titles (refining the Phase 1 lock), a `1280×720` thumbnail visual brief (`<= 4` words matching the Style Profile) + rendered `thumbnail.png` if requested, and chapter timestamps from `shots.json`.
+1. **Approval Pre-Check:**
+   - Abort immediately if `brief-ledger.md` does not record `storyboard_approved: true` (unless pre-authorized).
+
+2. **Full Frame Render of Approved Scenes (`scenes/renders/*`):**
+   - Render every approved HTML/JS/3D scene via Playwright (`1920×1080`, `30 fps`, pre-padded by `post_transition_pad_s` for any outgoing `xfade` overlap). Encode opaque scenes as H.264 `.mp4` (`crf 16`) and `overlay_alpha: true` scenes as RGBA ProRes 4444 `.mov`.
+
+3. **Scout Music/SFX via `/ask` & Mix ColdFusion Stereo Soundscape (`audio/master_mix.wav`):**
+   - Use `/ask` (`mode: scout`) or verified CC0/royalty-free sources to gather **distinct multi-act electronic/chillstep & atmospheric stems** (`~100 BPM`, never reusing 1 MP3 across all cues) plus clean micro-SFX (`whoosh`, `pop`, `ding`, `paper`, `shutter`, `low_hit`, radio static, ambient drones—zero `math.sin` tones).
+   - Mix in **stereo (`-ac 2`)**:
+     - Narrator VO (`voice/narration.wav`),
+     - Foreground `archival_lead` audio at `0 dB` speech parity,
+     - B-roll environmental ambience (`-24 to -18 dB`),
+     - Distinct per-act music cues (`audio/music_cues.json`) ducked `-18 to -24 dB` under both narrator and archival speech (`sidechaincompress`), with **intentional silence drop-outs (`< -35 dB`)** before major climax turns,
+     - Event-bound SFX (`audio/sfx_cues.json`, bound strictly via `shot_id` + `offset_s`, never unanchored `time_s`).
+   - Normalize `audio/master_mix.wav` to **`-15.5 ± 1.5 LUFS`** (`-13.5 to -18.5` accepted; **`TP <= -1.5 dBTP`**).
+
+4. **Sync-Safe Video Assembly (`build/candidate.mp4`):**
+   - Assemble in cut-bounded batches via FFmpeg:
+     - **Mandatory `xfade` Pre-Padding:** Extend every clip with an outgoing overlap transition (`dissolve`, `fade`, `dip_black`, `blur`, `wipe`) by `transition_dur_s` so total video duration **exactly matches `audio/master_mix.wav`** (`|video_dur - audio_dur| <= 0.15s`).
+     - Composite `overlay_alpha: true` scenes cleanly over darkened/graded B-roll, apply `2.5D` parallax on `plate_25d` and Ken Burns (`1.0→1.07`) on stills, add subtle filmic grain/vignette + configurable bottom-left corner watermark, and encode `1920×1080` H.264 `crf 16–18`, stereo AAC `256k`, `48000 Hz`.
+
+5. **Hard-Fail Technical + Visual Audit QA (`qa/visual_audit.json` + `qa/qa_routing.json`):**
+   - Run `ffprobe`, `ebur128`, `silencedetect`, `cropdetect` (black-bar check), and `select='gt(scene,0.12)'` directly on `build/candidate.mp4`; extract **`qa/final_mp4_strip.jpg`** covering every shot.
+   - **Honest Per-Shot Visual Audit (`qa/visual_audit.json`):** Inspect `qa/final_mp4_strip.jpg` via `read_file` and record explicit boolean checks for **every shot**: `chrome_free`, `no_watermark`, `no_pillarbox`, `subject_matches_narration`, `not_powerpoint_card`, `numbers_match_claims`.
+   - **Never promote to `final.mp4` on FAIL:** If any technical check or any shot in `qa/visual_audit.json` fails, trace back via [Review Procedure](../references/review.md) and fix upstream first.
+
+6. **Finalize Packaging (`packaging.md`):**
+   - Write 3 ColdFusion curiosity/crisis YouTube titles, final `1280×720` thumbnail brief (`<= 4` words) + optional rendered `thumbnail.png`, and chapter timestamps from `shots.json`.
 
 ## Handoff Gate
 
-Deliver `final.mp4`, `voice/narration.vtt`, `storyboard.html`, `packaging.md`, and `qa/report.md` ONLY after `qa_mp4.py` reports `PASS` (including `|video_dur - audio_dur| <= 0.15s`) and visual inspection of `qa/final_mp4_strip.jpg` confirms zero defects.
+Deliver `final.mp4`, `voice/narration.vtt`, `storyboard.html`, `packaging.md`, `qa/visual_audit.json`, and `qa/report.md` ONLY after every technical and visual gate passes with `|video_dur - audio_dur| <= 0.15s` and `channels == 2`.

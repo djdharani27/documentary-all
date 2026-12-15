@@ -1,58 +1,44 @@
-# Topic-Adaptive Visual Styles, Typography & Layout System
+# ColdFusion Visual Registers, Typography & Layout System (`palette-and-layout`)
 
-Never lock every documentary into one fixed color palette. In Phase 1 (`brief-ledger.md`), select the **Style Profile** that best fits the topic's tone and visual evidence, modeled directly on the 7 `/REA` reference channels:
+Never lock an entire ColdFusion documentary into repetitive dark cards or one copied CSS `.pill` grid template. ColdFusion creates visual rhythm by alternating across **three coordinated canvas registers** matched to what each shot needs:
 
-## 1. Four `/REA`-Modeled Style Profiles (Choose by Topic)
+## 1. Three Coordinated ColdFusion Visual Registers
 
-| Profile | Modeled On | Ground (60%) | Subject / Data (30%) | Accent / Contrast (10%) | Best For |
-|---|---|---|---|---|---|
-| **1. Clean Editorial & Forensic 3D** | `hiddenindustrialgeo`, `fern` | Cool Off-White `#EEF1F4` / `#F5F6F8` | Slate `#2C3A47`, Muted Teal `#3B7A8C` | Coral/Red `#D94E41` or Warm Amber `#D2A24C` | Aviation, engineering, forensic timelines, supply chains |
-| **2. Dark Analytical** | `CaspianReport`, `Wendover` | Deep Charcoal/Navy `#12171E` / `#18202B` | Cool Steel `#8FA3B8`, Satellite Relief | Cyan `#38BDF8` / Signal Red `#E5484D` | Geopolitics, macroeconomics, flight/shipping networks |
-| **3. Archival & Industrial** | `ColdFusion`, `neueconomics` | Deep Ink `#101216` or Desaturated Concrete `#DCE0E2` | Archival B&W / Sepia, Steel Blue `#4A6572` | Amber Alert `#E08E36` / Highlighter `#F4D03F` | Corporate collapses, disasters, heavy industry, history |
-| **4. Warm Editorial** | `Micro-Econ-YT` | Warm Paper `#E9E1D6` | Deep Ink `#231433` | Ochre Gold `#D2A24C` | Policy, legal/economic history, institutional case studies |
+| Register | When to Use | Ground (60%) | Ink / Subject (30%) | Accent / Highlight (10%) |
+|---|---|---|---|---|
+| **1. Light Technical Blueprint (`shot_272` style)** | Mechanical cutaways, system architecture, root-cause diagrams, clean data charts, vector maps | Clean White / Warm Paper `#F7F8FA` / `#FAF7F2` | Crisp Dark Ink `#1A232E`, Technical Slate `#4A5A6A` | Muted Steel Blue `#3B7A8C` (nominal) + Coral/Salmon `#D94E41` / `#E06B6B` (fault/alert) |
+| **2. Warm Archival & Newsprint (`Le Monde` style)** | Primary filings, newspaper headlines, SEC exhibits, historical stills & `2.5D` plates | Warm Newsprint `#EFEAE0` / `#E6DFD1` + subtle 2–4% paper grain | Charcoal Ink `#181A1F`, Archival Sepia/B&W | Amber Highlighter `#F4D03F` / `#E89C31` |
+| **3. Dark Spatial & Chapter Canvas** | Space/night/crisis 3D reconstructions, atmospheric overlays (`overlay_alpha: true`), and chapter title cards | Deep Obsidian/Charcoal `#0D1015` (radial luminance falloff + subtle grain) | Crisp White `#F3F5F8`, Cool Silver `#9AA8B8` | Amber Glow `#E08E36` / Signal Coral `#D94E41` |
 
-### Contrast & Polarity Rules
-- Maintain `>= 7:1` contrast for all primary labels and chart axes.
-- Express **Baseline vs. Active Focus vs. Failure** through **opacity (`35%` vs `100%`), stroke weight, and single accent fills**—never rainbow neon gradients or 4-color PowerPoint legends.
-- Preserve authentic documentary footage and primary-source screenshot colors when they carry evidentiary value; apply subtle matching grade/vignette so cuts feel unified.
-
----
-
-## 2. Semantic Canvas Surfaces & Camera Rules
-
-Never render a flat, unstyled rectangle. Match the surface treatment to the profile:
-1. **Studio Radial Vignette:** Subtle center-to-edge luminance falloff for mechanical cutaways, pictograms, and 3D stages.
-2. **Topographic Contour Field:** Faint `2.5%–4%` opacity contour lines for geography, supply chains, and spatial comparisons.
-3. **Architectural Graph Grid / Dark Telemetry Grid:** Faint `24–32px` grid on light or dark ground for primary-source clippings, policy extracts, and curves.
+### Light-First Balance & Polarity Rules
+- **Light-First Discipline:** At least **35%–55%** of non-archival graphic/diagram frames should use bright **Light Blueprint** or **Warm Archival** surfaces paired with bright daylight footage—never turn a 20-minute film into a monotonous dark-mode deck.
+- **Zero Cookie-Cutter Boilerplate:** Vary layout geometry (`diagram_cutaway`, `tilted_newsprint`, `geo_map`, `single_axis_chart`, `alpha_overlay_over_broll`, `chapter_card`, `spatial_3d`). **Never** stamp out 10 identical `#EEF1F4` grid cards with `.pill` tags.
+- **Color-Matched Footage:** Grade archival & generated plates gently toward cool-filmic (`ColdFusion` space/tech) or warm-archival (`historical/corporate`) tones with `2%–4%` subtle vignette/grain so cuts feel unified.
 
 ---
 
-## 3. Typography & Anti-PowerPoint Text Budget
+## 2. Typography & Anti-PowerPoint Text Budget
 
-Use at most two font families:
-- **Primary UI / Data Sans:** `"Inter", "Segoe UI", system-ui, sans-serif` (weights `500`, `700`, `800`) with `font-variant-numeric: tabular-nums` on all counters and axes.
-- **Editorial Serif (quotes / archival headlines only):** `"Georgia", "Times New Roman", serif`.
-- **Motion Language:** All entrances/exits use eased curves (`power2.out` / `cubic-bezier(0.22, 1, 0.36, 1)`), never linear slides; stage micro-changes every `0.5–1.5s`.
+Use clean editorial typography (`tabular-nums` on all numbers/telemetry):
+- **Primary Sans (Diagrams, Telemetry, UI):** `"Inter", "Segoe UI", system-ui, sans-serif` (weights `500`, `700`, `800`).
+- **Chapter Display (`THE MISSION`, `AFTERMATH`):** Condensed uppercase bold/italic sans (`"Oswald", "Barlow Condensed", "Arial Narrow", sans-serif`) with wide tracking.
+- **Editorial Serif (Newspaper headlines & quotes only):** `"Georgia", "Times New Roman", serif`.
 
-- **1 Focal Idea Per Cut:** Max `1–2` short callout labels (`<= 6` words each) per graphic shot. **Zero multi-box summary slides** or paragraph walls duplicating narration.
-- **Composite Type & Vectors Over Motion:** For hero stats (`$10B`, `0.6%`), handwritten checklists, route lines, or chapter titles, prefer compositing crisp transparent-background HTML/SVG (`overlay_alpha: true`) directly over darkened/blurred B-roll or 3D renders (`ColdFusion`, `Wendover`, `Micro-Econ-YT`, `fern`) rather than isolated opaque text cards.
-- **Moody Chapter Title Cards (`cinematic` mode):** Full-screen dark radial/archival canvas (`ColdFusion` style: `THE MISSION`, `HOUSTON, WE HAVE A PROBLEM`, `RE-ENTRY`) with subtle grain, `2–4` uppercase tracked words (`56–84 px`), and a `0.4–0.6s` `fade`/`dissolve` entry.
-
-| Element | 1080p Size | Placement & Rule |
+| Element | 1080p Size | ColdFusion Placement & Rule |
 |---|---|---|
-| **Hero Stat / Chapter Display** | `72–128 px` bold | Isolated numbers or `2–4` word chapter turns |
-| **Chart Axes / Direct Labels** | `36–52 px` | Place directly beside curves/bars; zero distant legend boxes |
-| **In-Diagram Micro-Pills** | `26–34 px` bold | Compact `2–5` word tags; must stay crisp at `640×360` |
-| **Persistent Corner Tag / Citation** | `24–28 px` | Discreet corner badge (`<= 4` words, e.g. `DGCA · OCT 2026`) |
-| **Burned Captions (only if requested)** | `42–50 px` | Strictly confined to `y = 920–1040 px`; keep graphics `<= y = 900 px` |
+| **Chapter Title Card** | `64–96 px` condensed italic | Centered on dark radial/grain canvas (`2–4` words max) |
+| **Hero Stat / Telemetry** | `64–120 px` bold `tabular-nums` | Composite directly over darkened/blurred B-roll (`overlay_alpha: true`) or clean blueprint |
+| **Blueprint Callout Labels** | `26–36 px` crisp ink | Connected via thin leader lines (`1.5–2px`) directly to the part (`<= 5` words) |
+| **Telemetry Corner Note** | `22–26 px` mono/sans | Discreet `NOT TO SCALE`, `GET: 137:35`, or source tag in corner |
+| **Archival Captions** | `40–48 px` italic white | Bottom-safe (`y = 920–1030 px`) with soft dark shadow for grainy archival speech |
 
 ---
 
-## 4. Six Card-Free Editorial Visual Archetypes
+## 3. Six ColdFusion Visual Archetypes (Zero Boxed Decks)
 
-1. **Annotated Vector / Satellite Map:** Focal region highlighted in profile accent, animated curved route arcs, compact direct labels.
-2. **50/50 Split-Screen Proof:** Left panel shows clean icon/role focus; right panel runs live cropped B-roll demonstrating that exact action.
-3. **Object-as-Chart / Cutaway:** Iconic domain silhouette (fuselage, hull, turbine, ledger) with proportional fill, particle flow, or `~35%` dimmed inactive parts.
-4. **Pictogram / Fleet Array:** Uniform grid of `25–100` domain icons (`1 icon = N units`) progressively tinting to make ratios visceral.
-5. **Clean Single-Axis Curve / Counterfactual:** Bold baseline curve → shock marker → dashed projection → shaded gap area, with direct end-labels.
-6. **Zoomed Primary Document & Matte 3D Reconstruction:** Chrome-stripped, contrast-gated real webpage/PDF with DOM-measured `<mark>` sweep, paired with Sculta / `.glb` / multi-part Three.js spatial scenes.
+1. **Light-Canvas Technical Cutaway (`shot_272`):** White/warm-paper engineering line-art with color-coded subsystems (blue normal vs. coral fault), thin leader arrows, and progressive step reveals.
+2. **Tilted / Highlighted Newsprint & Filing (`archival_doc`):** Chrome-stripped article or PDF court exhibit with subtle drop shadow, slow `2.5D` pan/zoom, surrounding context dimmed to `~32%`, and animated amber highlighter sweep.
+3. **Real-Border Vector Map (`geo_map`):** Built from Natural Earth GeoJSON + `d3-geo` (real coastlines/borders, region highlight, curved flight/shipping paths—never dots on a blank grid).
+4. **Real-Axis Chart (`single_axis_chart`):** Proper labeled X/Y axes, tick marks, `tabular-nums`, progressive `stroke-dashoffset` curve, shock marker, and direct end-labels.
+5. **Alpha Overlay Over Motion (`overlay_alpha: true`):** Handwritten math notes, trajectory vectors, or stark numbers composited transparently directly over darkened/blurred archival video or `2.5D` plates.
+6. **Unified 3D Spatial Cutaway & Condensed Chapter Cards:** Verified `.glb` 3D scenes with 3-point rim lighting and shadows (no toy `BoxGeometry` primitives), alternated with dark condensed chapter cards (`THE IMPOSSIBLE CHALLENGE`) at major act pivots.

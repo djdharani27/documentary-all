@@ -1,25 +1,20 @@
-# Specialist Skill: Visual Infographics & Data Storytelling (`infographics`)
+# Specialist Skill: ColdFusion Light-Canvas Blueprints & Infographics (`infographics`)
 
-**Role:** Information Designer. Replace "boxed PowerPoint dashboards" with crisp, `/REA`-grade visual metaphors where **every frame communicates one clear idea in `< 2` seconds**.
+**Role:** Technical Information Designer. Replace generic dark dashboards and CSS `.pill` boxes with **ColdFusion's crisp light-canvas blueprints (`shot_272` style)**, tilted newsprint exhibits, real-border vector maps, and honest data charts.
 
-## 1. Anti-PowerPoint Rules (Hard Bans)
-- **Zero Multi-Box Summary Slides:** Never stack 3–4 bordered cards with headers, bullet paragraphs, and source footers onto one 16:9 frame.
-- **1 Focal Idea Per Cut (or Progressive Reveal):** Each graphic shot visualizes **one** relationship (a route, a ratio, a curve, a physical mechanism, or a single stark number). If the script covers 3 points, cut across 3 focused visuals or animate 1 evolving canvas progressively (`~35%` opacity dimming on prior steps).
-- **Minimalist Text Budget:** Max **`1–2` short callout labels (`<= 6` words each)** per graphic shot. Let the voiceover carry the full sentence—never duplicate narration as paragraph text on screen.
-- **No Unnecessary Headers/Footers:** Omit scene headlines whenever the map, cutaway, or chart speaks directly. Keep source tags discreet (`24–28px`, corner-aligned, `<= 4` words).
+## 1. Anti-Slop Hard Bans
+- **Zero `.pill` Bullet Cards or Boilerplate Decks:** Never stamp out identical `#EEF1F4` grid templates with stacked `.pill` bars or 3–4 bordered summary boxes. Design each visual freshly around the specific object or mechanism.
+- **1 Clear Idea Per Reveal:** Each diagram explains one system, failure point, map route, or quantitative turn. Max `<= 5` words per callout label; let the narrator carry full sentences.
+- **Exact Number Parity:** Every number on screen MUST match `research/claims.csv` and `script.md` verbatim.
+- **640×360 Phone Legibility:** Strokes `>= 2px`, crisp `>= 7:1` ink-on-paper contrast, `tabular-nums`, generous negative space (`>= 40%`).
 
-## 2. Deterministic Data-to-Visual Mapping (`data_shape` in `shots.json`)
-Map every data shot in `shots.json` via its `data_shape` and `layout_archetype`—never render raw bullet cards:
+## 2. ColdFusion's 6 Graphic Archetypes
 
-| `data_shape` | `layout_archetype` | Visual Form (Opaque or `overlay_alpha: true` over B-roll) | Reference Channels |
-|---|---|---|---|
-| `time_series` | `single_curve` | **Clean Single-Axis Curve** (`stroke-dashoffset`, shock marker, shaded gap, direct end-labels; optionally `overlay_alpha: true` over archival video) | `CaspianReport`, `Micro-Econ-YT` |
-| `ratio` | `pictogram` | **Pictogram / Unit Array** (`25–100` domain silhouettes tinting progressively) | `Wendover`, `hiddenindustrialgeo` |
-| `geography` | `annotated_map` | **Annotated Vector/Satellite Map** (highlighted region + animated curved arcs) | `hiddenindustrialgeo`, `CaspianReport`, `Wendover` |
-| `mechanism` | `object_chart` | **Object-as-Chart / Cutaway** (proportional fill, valves, or cross-section with `~35%` dimmed inactive parts) | `Micro-Econ-YT`, `hiddenindustrialgeo`, `ColdFusion` |
-| `hero_stat` | `kinetic_stat` | **Kinetic Type / Stat Over Motion** (`72–128px` `tabular-nums` with `overlay_alpha: true` over darkened/blurred B-roll or 3D) | `ColdFusion`, `fern`, `Wendover` |
-| `document` | `zoomed_doc` | **Zoomed Primary Document** (Playwright/PDF capture + zoom-to-line & highlighter sweep) | `fern`, `neueconomics` |
-| `narrative` | `chapter_card` | **Moody Chapter Title Card** (`2–4` uppercase tracked words on radial dark/vignette ground for act turns) | `ColdFusion` |
-
-## 3. Phone-Size (`640×360`) Legibility Test
-Every graphic MUST remain instantly readable when downscaled to `640×360`: bold strokes (`>= 2.5px`), high-contrast label pairs (`>= 7:1`), `tabular-nums`, and generous negative space (`>= 45%` uncluttered canvas).
+| Visual Need | Archetype | ColdFusion Craft Spec |
+|---|---|---|
+| **How a machine/company/system failed** | `blueprint_cutaway` (`shot_272`) | Clean white/warm-paper ground (`#F7F8FA` / `#FAF7F2`), dark ink technical line-art (`#1A232E`), nominal subsystems in muted steel blue (`#3B7A8C`), failed/critical part in coral/salmon (`#D94E41` / `#E06B6B`), thin leader arrows revealing progressively in spoken order. |
+| **Historical turning point / press / filing** | `tilted_newsprint` (`Le Monde` style) | Chrome-stripped article or court/SEC scan on warm archival ground with subtle paper grain, gentle tilt + soft drop shadow, `~32%` dimmed context, and animated amber marker sweep (`#F4D03F`). |
+| **Geography, routes, facilities** | `geo_map` | Built with vendored Natural Earth TopoJSON + `d3-geo` (real borders, coastlines, terrain relief, highlighted focal region, animated curved paths)—never dots on an empty grid. |
+| **Trends, collapses, financial arcs** | `single_axis_chart` | Proper labeled X/Y axes, tick marks, `tabular-nums`, progressive `stroke-dashoffset` draw, shock marker, and direct end-labels—never a lone curve floating in blank space. |
+| **Telemetry / stark stat over footage** | `alpha_stat` (`overlay_alpha: true`) | Crisp typography, trajectory vectors, or handwritten math notes composited transparently over darkened/blurred archival video (`GET: 137:35`, `NOT TO SCALE`). |
+| **Act / chapter pivot** | `chapter_card` | Condensed uppercase italic white display type (`THE IMPOSSIBLE CHALLENGE`, `RE-ENTRY`) centered over subtle dark radial grain (`2–4` words). |

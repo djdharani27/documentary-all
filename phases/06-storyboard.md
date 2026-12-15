@@ -1,29 +1,35 @@
-# Phase 6: Pre-Render Complete Visual Storyboard Gate
+# Phase 6: Complete Visual Storyboard & Mandatory User Approval Gate
 
 - **Subagent Role:** Editorial Director
-- **Inputs:** `brief-ledger.md`, `shots.json`, `scenes/renders/*`, `qa/*_1080p.png`, `media/inspect/*_strip.jpg`, `media/docs/*.png`, `voice/timings.json`
-- **Skills & References:** [Editing Skill](../skills/editing.md), [Infographics Skill](../skills/infographics.md), [Craft Grammar](../references/craft-grammar.md)
+- **Inputs:** `brief-ledger.md`, `script.md`, `shots.json`, `voice/timings.json`, `qa/*_1080p.png`, `media/inspect/*_strip.jpg`, `media/plates/*`, `media/docs/*.png`
+- **Skills & References:** [Editing Skill](../skills/editing.md), [Infographics Skill](../skills/infographics.md), [Craft Grammar](../references/craft-grammar.md), [Ask Protocol](../references/ask.md)
 - **Outputs:** `storyboard.html`, `storyboard.jpg`, `retention-map.json`, `storyboard-review.md`
-- **Next:** [07 — Mix, Render & QA](07-mix-and-render.md)
+- **Next:** **WAIT FOR USER APPROVAL** → then [07 — Mix, Render & QA](07-mix-and-render.md)
 
 ## Execution Instructions
 
-1. **Generate Full Visual Storyboard & Pre-Render Retention Map:**
-   - Build `retention-map.json` verifying:
-     - Opening engagement matches `narrative_mode` (`>= 2` visual changes or atmospheric hook beats in `0–5s`, `6–15` varied shots in `0–45s`),
-     - Pattern-interrupt gap `<= 15s` (or evolving anchor change every `<= 3.5s`),
-     - Active reversal/re-hook inside the `40%–60%` midpoint window,
-     - **Act-3 climax acceleration & Visual Bookend payoff** in the final `15%`,
-     - Every `[LOOP: OPEN]` paired with `[LOOP: PAYOFF]`.
-   - Run `python scripts/build_storyboard.py --mode full` to generate the interactive offline `storyboard.html` and full contact sheet `storyboard.jpg` displaying **actual rendered frames** for every shot in order before final assembly.
-2. **Director's Pre-Render Audit (`storyboard-review.md`):**
-   - Inspect `storyboard.jpg` (`read_file`) end-to-end and verify:
-     - **Two-Speed Pacing:** Matches `narrative_mode` shot density (`6.5–18.0` shots/min), Cold Open hits smoothly, zero unmoving static holds `> 6.5s` (unless marked `silent_beat` / `archival_lead` testimony), and evolving anchors progress visually every `<= 3.5s`.
-     - **No Sloppy Decks:** Zero multi-box PowerPoint cards, zero paragraph walls, and zero uncropped browser chrome on `doc_capture` shots.
-     - **Visual Variety & Cohesion:** Unified color/grade across real footage, plates, 2D overlays, and 3D; varied shot sizes & 3D camera angles; Act-3 Visual Bookend lands clearly.
-     - **640×360 Legibility:** Zero corner watermarks or colliding labels.
-3. **Present Storyboard:** Share clickable links to `storyboard.html` and `storyboard.jpg` with the user before Phase 7 unless autonomous end-to-end render was pre-authorized.
+1. **Build Pre-Render Retention Map (`retention-map.json`):**
+   - Verify:
+     - `0–20s` Hook + Stinger delivers an immediate paradox/shock + proof cuts,
+     - ColdFusion two-speed pacing (`12–15` shots/min overall, `15–19/min` in Crisis/Climax bursts, `8–11/min` in explanation/emotional valleys),
+     - Light-vs-dark visual balance (`>= 35%` light-canvas diagrams, warm newsprint, or bright daylight archival footage—no monotonous dark stretches),
+     - Every `[LOOP: OPEN]` paired with `[LOOP: PAYOFF]`, midpoint turn active, and silence/waiting crosscut before the climax.
+
+2. **Generate Complete Visual Storyboard (`storyboard.html` + `storyboard.jpg`):**
+   - Build a clean, offline, interactive **`storyboard.html`** and full contact sheet **`storyboard.jpg`** covering **100% of shots in order**, grouped by ColdFusion's 6 stages / chapters, showing for every shot:
+     - **Real visual frame preview** (the actual inspected archival trim, generated `plate_25d`, chrome-stripped newsprint crop, light-canvas diagram PNG, 3D keyframe, or chapter card),
+     - Shot ID, timecode `[start_s – end_s]`, duration, `visual_register`, `shot_size`, and `transition`,
+     - Exact narration line OR foreground `[ARCHIVAL_CLIP]` transcript,
+     - Music cue / silence drop-out & sound-design note.
+
+3. **Independent Director & `/ask` Review (`storyboard-review.md`):**
+   - Inspect `storyboard.jpg` end-to-end (`read_file`), and optionally pass the opening, hardest blueprint, and climax sequence to `/ask` (`mode: creative`) for an unaided editorial read.
+   - Verify zero mismatched stock logos/faces, zero raw browser navbars, zero black pillarbox bars, zero toy 3D primitives, zero PowerPoint pill-lists, and verbatim number parity with `research/claims.csv`.
+
+4. **MANDATORY HARD STOP FOR USER APPROVAL:**
+   - Give the user clickable `file://` links to `storyboard.html`, `storyboard.jpg`, `script.md`, and `storyboard-review.md`, plus a brief summary of runtime, visual mix, and audio/music plan.
+   - **STOP HERE and wait for the user's explicit approval** (setting `storyboard_approved: true` in `brief-ledger.md`) **before** starting Phase 7 full video rendering—unless the user explicitly waived storyboard approval in their prompt.
 
 ## Handoff Gate
 
-Do not run Phase 7 until `storyboard.html`, `storyboard.jpg`, `retention-map.json`, and `storyboard-review.md` pass all pacing, anti-PowerPoint, legibility, and narrative-arc checks.
+`storyboard.html`, `storyboard.jpg`, `retention-map.json`, and `storyboard-review.md` are complete and inspected, AND `brief-ledger.md` records `storyboard_approved: true` from the user before Phase 7 begins.

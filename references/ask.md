@@ -1,29 +1,25 @@
-# Independent checks with /ask
+# Independent Checks, Research & Craft Learning with `/ask`
 
-Use the installed `ask` skill if available. The workspace copy can be a sibling directory named `ask`. Follow its mode templates. It supplies a fresh viewpoint and research leads. The producing agent owns the decision, reopens evidence, watches the repair and records the result.
+Use the installed `ask` skill (`ask` / sibling `ask` directory) as your active collaborator throughout production—not only when stuck, but to **learn real editing/audio/VFX techniques**, **verify facts**, **scout authentic ColdFusion archival clips & sound**, and **review the storyboard/cut with fresh eyes**.
 
-## Dispatch when a decision could change
+## Dispatch When a Decision Could Change
 
-| Trigger | Mode | Return the following |
+| Trigger | Mode | What to Request & Verify |
 |---|---|---|
-| Consequential claim, conflicting figures, date or contested causal link | `verify` | Exact record, date, locator, units, one short supporting extract, strongest counterevidence and uncertainty |
-| Missing or doubtful source, action, sound, permission or model | `scout` | Item page, creator, time range, action in frame, usable resolution, terms and evidence file. Inspect the candidate |
-| Repetitive treatment, weak opening, illegible reveal or independent editorial read | `creative` | Four different solutions with first frame, change, reveal word, last frame, sound and cost. Include a simpler direction that loses no information |
-| Broken renderer, sync drift, dependency or delivery check | `unstick` | Smallest reproduction, likely cause, tested fix and regression check on this system |
+| Consequential figure, quote, date, technical mechanism, or causal link | `verify` | Exact primary record, date, locator, units, supporting extract, counterevidence, and uncertainty. Cross-check every claim into `research/claims.csv`. |
+| Missing archival video/radio clip, human portrait, `.glb` 3D model, or electronic music/SFX cue | `scout` | Specific item page URL, creator, exact timecode range, frame contents, usable resolution (`>= 720p`), license/fair-use basis, and local inspection (`read_file`). |
+| Hook rewrite, tactile analogy, light-canvas blueprint design, waiting crosscut, or match-dissolve idea | `creative` | Ask how ColdFusion would stage the beat without PowerPoint boxes or stock filler: 3–4 concrete treatments with first frame, visual change, reveal line, last frame, and sound design. |
+| Broken Playwright DOM strip, TTS alignment mismatch, Three.js GLB lighting, or FFmpeg `xfade` sync bug | `unstick` | Smallest reproduction, root cause, tested fix, and verification check on this system. |
 
-Supply a clean question, audience, constraints, request for a concrete answer and minimum necessary evidence. Group related beats. For independent review give the viewer the **actual board or playback before the director's explanation**. Use `creative` for the editorial read and `verify` for claims. Request the three returns the skill supports — verified or ready output, leads and gaps. A search summary is a lead. Check every supporting record or asset yourself.
+## Fresh-Eyes Editorial Review (Before Locking Phase 6 Storyboard)
+When separate agents or `/ask` (`mode: creative`) are available, pass the **Cold Open (`0:00–0:45`), hardest Light Blueprint explanation, and Climax Wait sequence** *without* explaining your intent first. Ask:
+1. Where does attention drop or confusion appear first?
+2. Which visual fails to prove the spoken line or looks like generic stock/PowerPoint?
+3. Does the pacing breathe naturally between crisis bursts and explanation valleys?
 
-When separate agents are available and permitted, give a fresh reviewer the opening, hardest beat and closing sequence. Ask for the earliest confusing instant, what they expected next, what changed and the answer they understood. Compare their unaided read to the intended answer. A technical pass cannot resolve a misunderstanding.
+## Decide and Repair
 
-## Decide and repair
-
-1. Log the exact failure and upstream owner in `qa/decisions.md`. Include a timestamp, file or record, the expected result and the observation. Preserve the last usable version.
-2. Test the smallest change in a short section with the surrounding cut and actual sound. Compare both versions for factual support, comprehension, emotional effect, time and feasibility. Keep the stronger one. State the evidence for that choice.
-3. If an approach fails twice for the same reason, change the approach. Replace an unavailable clip with a sourced diagram, an unreadable 3D view with a sectional drawing, or a fragile transition with a motivated cut. Keep the requested meaning.
-4. Rebuild from the changed dependency. Recheck the affected section, neighbors, ending and delivery. Record the result or the unresolved risk. Never alter a pass threshold, invent a sign-off or hide missing evidence to make a report green.
-
-When `/ask` or one of its providers is unavailable, run direct `search_web` / `agent-reach` / `ego-browser` queries across all 4 Phase-1 patterns (top videos & hooks, Reddit/YouTube comment pain points, last-30-days news, and missed primary filings). If ALL search tools are unavailable or blocked, **stop and report loudly**—never silently invent ideas, angles, or URLs. State what ran and what did not. Label a self-review as such. Do not send private details, voice samples or project files to another service without authorization. Respect access barriers. Escalate only a real decision, permission or unresolvable dependency.
-
-**Example of a useful request**
-
-> Review this 14-second comparison without the outline. What exactly is being counted at 00:08? Which visible detail establishes the unit? Name the first misleading frame and give two repairs, one using only the available footage. Flag anything you could not inspect.
+1. Log every failure and upstream owner in `qa/decisions.md` (timestamp, file, expected vs observed).
+2. Fix upstream at the owning phase rather than hiding defects in `qa/report.md`.
+3. If an approach fails twice for the same reason (e.g., `403` website block or missing `.glb` model), switch cleanly to the sanctioned fallback (high-DPI official PDF render, light-canvas `2D` cutaway, or generated `2.5D` plate).
+4. Never alter a threshold, invent a URL, or mark `qa/visual_audit.json` green without actually inspecting the rendered frames. If all external search tools are unavailable and no sources were supplied, **stop and report the blocker loudly**.

@@ -1,39 +1,39 @@
-# Phase 2: Story, Shot Architecture & Pre-Production Plan Board
+# Phase 2: ColdFusion 6-Stage Story, Script & Shot Architecture
 
-- **Subagent Role:** Documentary Director & Editor
+- **Subagent Role:** Documentary Writer & Editorial Director
 - **Inputs:** `ideas.md`, `brief-ledger.md`, `research/findings.md`, `research/claims.csv`
-- **Skills & References:** [Scriptwriting Skill](../skills/scriptwriting.md), [Editing Skill](../skills/editing.md), [Infographics Skill](../skills/infographics.md), [Craft Grammar](../references/craft-grammar.md), [Palette & Layout](../references/palette-and-layout.md), [Contracts](../references/contracts.md)
-- **Outputs:** `story-architecture.md`, `script.md`, `shots.json`, `retention-map.json`, `storyboard-plan.html`
+- **Skills & References:** [Scriptwriting](../skills/scriptwriting.md), [Editing](../skills/editing.md), [Infographics](../skills/infographics.md), [Craft Grammar](../references/craft-grammar.md), [Ask Protocol](../references/ask.md), [Contracts](../references/contracts.md)
+- **Outputs:** `story-architecture.md`, `script.md`, `shots.json`, `retention-map.json`
 - **Next:** [03 — Voice & Timing](03-voice-and-timing.md)
 
 ## Execution Instructions
 
-1. **Discover the Visual & Narrative Spine (`story-architecture.md`):**
-   - Identify one recurring physical or human anchor (vessel, spacecraft, fleet, route, facility, engineer, balance sheet) that evolves across Acts 1–3 and returns in an **Act-3 Visual Bookend**.
-   - Map the act structure using strict `But... / Therefore...` causal links, an explicit **Open-Loop Ledger** (`OPEN` → `PAYOFF` → `RE-OPEN` every `45–75s`, plus a midpoint re-hook), and—in `cinematic` or `hybrid` mode—**earned silence/archival moments** where testimony, radio, or visuals carry the beat without narration.
-2. **Write High-Retention Narration (`script.md`) via `scriptwriting.md`:**
-   - Calculate spoken word budget from `brief-ledger.md` using the real duration formula:
-     - `target_words = target_minutes × speech_wpm × (1 − unvoiced_ratio)`
-     - Example for an `8–12 min` film: at `150–165 WPM` speech rate and `20%–35%` unvoiced breathing space (`analytical`/`hybrid`), target **`950–1,400` spoken words**. For `cinematic` mode (`ColdFusion`/`fern` style with `35%–50%` unvoiced archival/visual breathing room), target **`750–1,150` spoken words**.
-   - **Opening Engineering (Match `narrative_mode` & Thumbnail Promise):**
-     - `analytical` default: Sentence 1 (`0–5s`, `<= 15` words) states concrete stakes + immediate open loop, paying off the working title/thumbnail.
-     - `cinematic` / `scene_contrast` (`ColdFusion`, `Micro-Econ-YT`, `neueconomics`): Choose either a curiosity triad/paradox OR a vivid `15–35s` scene-setter (*Premise → Expectation*) that lands a sharp *Contradiction* turn by `<= 35s`. Zero banned AI fluff (`"Welcome back"`, `"In today's rapidly evolving world"`).
-   - **Concrete Facts & Comparisons:** Replace vague quantifiers (*"hundreds of"*, *"large chunks"*) with exact names, dates, and figures from `research/claims.csv` paired with a tangible comparison.
-   - **Inline Direction Tags:** Declare per beat/line:
-     - `[VISUAL: medium | what must be on screen | why it proves/enhances this line]`
-     - `[LOOP: OPEN|PAYOFF|RE-OPEN]` on loop boundaries
-     - `[PAUSE: Xs]` for breath/reveal holds
-     - `[ARCHIVAL_CLIP: duration_s | source/speaker | transcript]` whenever an archival video/radio/testimony clip takes the audio foreground (`narrator pauses`).
+1. **Map ColdFusion's 6-Stage Spine (`story-architecture.md`):**
+   - Structure the film across ColdFusion's 6 signature stages:
+     1. **Stop-Scroll Hook + Stinger (`0:00–0:20`):** Instant paradox, riddle, or shocking consequence backed by rapid proof cuts → brief channel title/stinger beat.
+     2. **Setup & Human Stakes:** Era/origin → light-canvas system blueprint → humanize the key people before trouble hits → ironic complacency right before the crack.
+     3. **Escalation & Trigger:** Foreshadowing clue → trigger event → **foreground archival broadcast/news proof** → cascading failure.
+     4. **The Turn (Compounding Obstacles):** Tightening chain of impossible constraints where each attempted fix creates a worse crisis.
+     5. **Climax & Forensic Payoff:** Razor-thin final test preceded by **silence / waiting crosscut** → relief or collapse → light-canvas root-cause diagram → deeper systemic takeaway.
+     6. **Reflective Outro:** Calm takeaway reframing the opening + configurable channel sign-off.
+   - Maintain an **Open-Loop Ledger** (`OPEN` → `PAYOFF` → `RE-OPEN`) and mark exact `[ARCHIVAL_CLIP]` windows where the narrator stops speaking so real broadcasts/radio/testimony lead.
+
+2. **Write Narration (`script.md`) via `scriptwriting.md`:**
+   - **Word & Breathing-Space Formula:**
+     - `target_words = target_minutes × 150 × (1 − 0.40)`
+     - Reserve **`35%–48%` unvoiced space** for archival broadcasts, music swells, and silence waits (`~1,080–1,980` spoken words for `12–22 min`; scale proportionally if the brief specifies `5–8 min`, e.g., `~450–720` words).
+   - **ColdFusion Voice & Analogies:** Warm, unhurried, grounded storytelling (*"Contrary to popular belief..."*, *"Little did anyone know..."*, *"Unbeknownst to..."*). Translate every abstract technical/financial number from `research/claims.csv` into **exact figures + tactile physical analogies**. Zero vague quantifiers (*"hundreds of"*, *"dozens of"*, *"large chunks"*).
+   - **Inline Direction Tags:** Tag every beat with `[VISUAL: visual_register | what must be shown | why]`, `[LOOP: OPEN|PAYOFF|RE-OPEN]`, `[PAUSE: Xs]`, and `[ARCHIVAL_CLIP: duration_s | source/speaker | transcript]`.
    - Run the **15-Point Retention Audit & `>= 90/100` Rubric** before locking `script.md`.
-3. **Shot-by-Shot Direction (`shots.json`) via `editing.md` + `/ask`:**
-   - Split every narrative beat into **`2–5` complementary shots** (`show / orient / prove / contrast / consequence / tension`).
-   - Use **two-speed rhythm**: quick `1.5–4s` montages/compression bursts alternating with **`7–25s` evolving analytical anchors or atmospheric holds** (where internal state or camera evolves every `1.0–3.5s`, or a `cinematic` testimony/silent beat breathes deliberately). Target `6.5–18.0` shots/min depending on `narrative_mode` (`hiddenindustrialgeo` ~`8/min`, `Wendover`/`Micro-Econ-YT` ~`10/min`, `ColdFusion`/`fern` ~`13–14/min`, `CaspianReport` ~`16–19/min`).
-   - Do **not** artificially ban consecutive shots of the same `medium` (`broll → broll` montages and `2d → 2d` sequences are natural); instead, vary `shot_size` (`CU | MCU | MS | FS | WS`) or subject focus across cuts.
-   - For every Cold Open beat, major turn, or abstract line, invoke **`/ask` (`mode: creative`)** per `editing.md` before locking `shots.json`.
-   - Use the **single unified schema** in [Contracts](../references/contracts.md) (populate `shot_id`, `beat_id`, `act`, `role`, `medium`, `shot_size`, `layout_archetype`, `data_shape`, `overlay_alpha`, `audio_mode`, `narration_text`, `visual_intent`, `transition`, `transition_dur_s`, `target_duration_s`).
-4. **Generate Pre-Production Plan Board (`storyboard-plan.html`):**
-   - Run `python scripts/build_storyboard.py --mode plan` to produce `storyboard-plan.html` (showing every beat, spoken line, archival audio cue, visual intent, medium, and layout archetype **before** spending time sourcing/rendering). Inspect and fix structural gaps now.
+
+3. **Learn & Scout Creative Editing Treatments via `/ask` (`mode: creative`):**
+   - Before locking `shots.json`, use `/ask` (`mode: creative`) on the Hook, hardest technical explanation, Escalation turn, and Climax wait sequence to brainstorm distinct ColdFusion visual treatments (e.g., light-canvas cutaway transitions, prop-to-3D match-dissolves, waiting crosscuts, newsprint reveals)—never fall back on generic stock or identical boxed text slides.
+
+4. **Build Two-Speed Shot Plan (`shots.json`) via `editing.md`:**
+   - **Two-Speed Rhythm:** Target **`12–15` shots/min** overall (median `2.5–4.0s`): burst to **`15–19` shots/min** (`1.2–2.5s` cuts) during hooks/crisis cascades, and slow to **`8–11` shots/min** (`4–12s` evolving diagrams/3D or `archival_lead`/`silent_beat` testimony) during technical explanations and emotional tension.
+   - **Light-First Alternation:** Balance dark spatial/chapter shots with bright daylight archival footage, warm newsprint scans, and light-canvas technical diagrams so the film never turns into a monotonous dark screen.
+   - Populate `shots.json` using the unified schema in [Contracts](../references/contracts.md) (leave `source_clip` empty until Phase 4/5).
 
 ## Handoff Gate
 
-Run `python scripts/validate_project.py --phase 2` to confirm `script.md` word count obeys the `target_words` duration formula, every consequential claim maps to `research/claims.csv`, `shots.json` matches [Contracts](../references/contracts.md) with zero consecutive duplicate `layout_archetype` static cards and zero unmotivated `> 6.5s` static holds, `retention-map.json` verifies open-loop closure + midpoint re-hook, and `storyboard-plan.html` exists.
+Verify `script.md` obeys the `target_words` formula with zero vague quantifiers, every number matches `research/claims.csv` verbatim, `shots.json` hits ColdFusion's two-speed pacing + light-first alternation, and `retention-map.json` closes every open loop.
