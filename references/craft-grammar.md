@@ -1,46 +1,33 @@
-# 7-Channel Documentary Craft Grammar
+# Borrow a technique for a specific problem
 
-Derived from direct frame, transcript, and audio inspection of `@hiddenindustrialgeo` (`QRR_RPbJCbU`, `8:37`), `@neueconomics` (`HyUjsfhX4-Y`, `9:13`), `@Micro-Econ-YT` (`0Gk61ginOqo`, `19:26`), `@fern-tv` (`aVA7aXOH1pk`, `6:11`), `@CaspianReport` (`OTWDzMjgsEY`, `15:35`), `@ColdFusion` (`5OLtteIwwNs`, `23:33`), and `@Wendoverproductions` (`c0pS3Zx7Fc8`, `11:53`).
+These observations cover seven individual uploads. Inspect the sequence in `REA/media/<id>.mp4` if available. Use the corresponding `REA/analyses/<channel>/rea/breakdown.json` to locate candidate boundaries, then check the moving pictures, spoken words and sound. For Micro Econ use `Micro-Econ-YT`. The popularity snapshots in `REA/ranking-a.json` and `ranking-b.json` contain no audience-retention curve.
 
-**Core finding:** Across all 7 channels, visual inspection confirmed **0% AI-generated video** and **0% boxed PowerPoint slide decks**. Retention comes from real evidence, tight causal writing, bespoke visual metaphors, and deliberate audio-visual rhythm.
+## Choose at the sequence level
 
----
+| Viewer problem | Reference moment | Direction to test | What would fail |
+|---|---|---|---|
+| I cannot see how this part works | [Hidden Industrial Geography · 02:26](https://www.youtube.com/watch?v=QRR_RPbJCbU&t=146s) through 02:45 | Start on the real object, match its contour to a cutaway, add the hidden layers in spoken order. Return to the opening location after explaining it | A decorative model rotates while the mechanism stays invisible |
+| I have lost track of who owns what | [Neu Economics · 00:11](https://www.youtube.com/watch?v=HyUjsfhX4-Y&t=11s) through 01:15 | Follow one ship across a change in economic meaning, a document, a map and an arrival. Keep its orientation and identity recognizable | Every cut resets the subject |
+| One big number sounds impressive. Is it? | [Micro Econ · 00:33](https://www.youtube.com/watch?v=0Gk61ginOqo&t=33s) through 01:06 | Let size set an expectation. Test it against throughput and then ownership. Label the unit before changing the comparison | Two impressive totals with different periods share an axis |
+| Which view is recorded and which is reconstructed? | [fern · 00:07](https://www.youtube.com/watch?v=aVA7aXOH1pk&t=7s) through 00:48 | Match a wide spatial reconstruction to a documented angle, then return to the source. Show uncertainty where the evidence runs out | Plausible staging implies an undocumented event |
+| Does an average hide a distribution? | [CaspianReport · 00:15](https://www.youtube.com/watch?v=OTWDzMjgsEY&t=15s) through 00:45, then 15:08 | Move from ranking to regional map to highlighted evidence. Revisit that map once the viewer can read it differently | A map supplies atmosphere but changes no inference |
+| Why should I care what happened next? | [ColdFusion · 04:50](https://www.youtube.com/watch?v=5OLtteIwwNs&t=290s) through 05:31 and 19:20–19:49 | Establish an ordinary sound before its meaning changes. Give testimony room. Crosscut a consequential wait between the people and the outcome | Score or whooshes tell the audience what to feel before the evidence arrives |
+| How do I move from one system to another? | [Wendover · 03:43](https://www.youtube.com/watch?v=c0pS3Zx7Fc8&t=223s) through 04:21 | Trace a familiar parcel. A delivery deadline opens the next logistics question. Cut on its handoff | A new chapter title replaces the causal bridge |
 
-## 1. Narrative & Hook Architecture
+Pick one organizing idea. For example, follow the parcel throughout, borrow the cutaway for its bottleneck, use the matched comparison for capacity and leave real sound alone for the missed departure. Keep one scale convention, world, voice and point of view. A new technique earns its place by answering a different question.
 
-- **Default Target Scale:** Aim for **8–12 minutes (`1,200–1,800` spoken words)** unless the user asks for a shorter or longer runtime. Shorten only if verified evidence cannot sustain it—never pad with filler.
-- **Cold Open (`0:00–0:45`, `8–15` varied shots):** Start directly on the story's concrete anomaly, date/place, physical object, or sharp disproportion—omit channel/sponsor bumpers. Alternate **physical footage → orienting map/3D → turn/paradox** every `2–4s`.
-- **Causal Spine (`But / Therefore` + Nested Open Loops):** Connect every act and paragraph with *"But..."* (reversal) or *"Therefore..."* (consequence) rather than flat *"And then..."* chronology. Open a sharper unresolved question every **`45–75s`** before closing the previous loop.
-- **Scale Translation & Act-3 Bookend:** Ground every large number in tangible reality, and return to the opening map, prop, or 3D space in Act 3 with its meaning transformed by the evidence.
+## Read the measurements critically
 
----
+| Source | Detected shots | Approx. cuts/min | Median shot | Middle half of shot lengths |
+|---|---:|---:|---:|---:|
+| Hidden Industrial Geography | 69 | 7.9 | 5.47 s | 3.85–9.77 s |
+| Neu Economics | 99 | 10.6 | 4.60 s | 3.20–7.33 s |
+| Micro Econ | 187 | 9.6 | 4.50 s | 2.07–8.03 s |
+| fern | 87 | 13.9 | 3.16 s | 2.00–5.80 s |
+| CaspianReport | 298 | 19.0 | 2.23 s | 1.59–3.44 s |
+| ColdFusion | 313 | 13.2 | 3.13 s | 1.63–5.30 s |
+| Wendover | 118 | 9.8 | 4.70 s | 2.98–7.51 s |
 
-## 2. Two-Speed Rhythm & Hard Pacing Limits
+Calculated from detected shot durations, exclusive quartiles and `(shots − 1) × 60 / seconds`. Detection can split motion or merge a sequence. Compare the **distribution** and the reason for each hold. An evolving explanation can sustain a long shot. Equally long inserts can feel static at any average.
 
-- **Overall Cut Density (`8.0–15.0 cuts/min`, median `3.0–5.5s`):** Never allow a film to sag into `3–4 cuts/min`.
-- **Max Static Hold (`<= 6.5s`):** Raw `broll` or `still` clips MUST NOT sit static for more than `6.5s`.
-- **Pause-Aligned Cutting (`50%–83%`):** Anchor shot boundaries to `>= 0.25s` spoken pauses from `voice/timings.json`, using J/L-cuts (`0.2–0.5s`) across dramatic B-roll turns.
-- **Two-Speed Alternation ("Anchor & Breather"):**
-  1. **Analytical Anchors (`10–35s`):** Hold one clean map, diagram, or 2.5D chart steady **only** while internal elements evolve every **`1.5–3.5s`** (`~35%` opacity-dimming on prior steps, progressive curves, camera pushes).
-  2. **Compression & Escalation Bursts (`0.4–2.5s`):** Compress multi-year recaps or cascades into rapid B-roll/photo/3D flashes (`ColdFusion`, `fern`, `CaspianReport`).
-
----
-
-## 3. Topic-Specific Visual Evidence & Transition Grammar
-
-- **Real Visuals (`30%–60%` of runtime, `25+` distinct clips/stills for 6–10m):** Source **topic-specific** archival footage, real entity photos, news clips, and high-res stills (e.g., actual aircraft/ships/places/people)—never pad primary proof shots with generic stock. Cap reuse at `<= 2×`.
-- **Chrome-Stripped Primary-Source Captures:** Strip navbars/ads/sidebars, crop tightly to masthead + decisive quote, wash surrounding text to `~30–35%` opacity (`fern`), or sweep a crisp marker highlight (`neueconomics`, `CaspianReport`).
-- **Transition Grammar:**
-  - **Hard cuts (`55%–85%`):** Default within B-roll, graphic-to-B-roll, axial punch-ins, and photo-to-3D match cuts.
-  - **Brisk cross-dissolves (`0.3–0.45s`):** Glue archival/stock clips and execute **hybrid prop bridges** (2D cutout stays opaque while background dissolves into live B-roll).
-  - **Short directional/cross blur (`0.3–0.4s`):** Bridge busy textured B-roll cleanly onto a calm graphic canvas.
-  - **White/black dips (`0.3–0.6s`):** Mark major conceptual pivots or chapter titles.
-
----
-
-## 4. Sound Design, Pauses & Caption Policy
-
-- **Dynamic Breathing Room (`25%–50%`):** Micro-pauses (`0.35–0.85s`) at turns and rare `1.5–3.5s` raw-footage or black pauses at emotional peaks.
-- **Tone-Matched Music Architecture:** Either a **dynamic multi-cue bed** shifting energy across acts (ducked `-18 to -24 dB` under voice, with `1–3` brief `< -35 dB` dry drop-outs before key reveals), OR **sparse editorial cues + `< -35 dB` dry stretches** (`Wendover`, `Micro-Econ-YT`, `neueconomics`).
-- **High-Density Foley SFX (`6–13/min`):** Place real foley/UI accents (`whoosh`, `pop`, `ding`, `paper`, `shutter`, `sub_hit`, `riser`) on **every** visible graphic reveal, map move, highlight sweep, and chapter turn. Preserve subtle **environmental B-roll audio (`-24 to -18 dB`)**.
-- **Captions Policy:** Deliver **`.vtt`/`.srt` sidecar subtitles** by default; burn captions only if explicitly requested (`y >= 920px`).
+The automated reports explicitly lack visual model review. Their guesses about generated footage, lens, narrator, SFX and music cannot establish provenance or useful quotas. Six caption tracks cover seven films. Check audio directly when a transcript is missing. The examples suggest hypotheses to test on the channel's own audience. View counts alone cannot isolate the effect of editing.

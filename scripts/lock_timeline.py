@@ -28,6 +28,13 @@ def conform(plan, timings, voice_length, fps=DEFAULT_FPS):
             if "offset_s" in s:
                 raise ValueError(f"{sid}: offset_s only applies to cut_word")
             t = number(s["cut_s"], f"{sid} cut_s")
+            # Snap unanchored cut_s to nearest >=0.25s spoken pause within +-0.45s so cuts avoid mid-word chops
+            pauses = timings.get("pauses", [])
+            if pauses and i > 0:
+                nearest = min(pauses, key=lambda p: abs(((p["start"] + p["end"]) * 0.5) - t))
+                mid_p = (nearest["start"] + nearest["end"]) * 0.5
+                if abs(mid_p - t) <= 0.45:
+                    t = mid_p
         elif i == 0:
             t = 0
         else:

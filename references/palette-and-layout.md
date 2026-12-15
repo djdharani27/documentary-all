@@ -29,7 +29,10 @@ Never render a flat, unstyled rectangle. Match the surface treatment to the prof
 
 ## 3. Typography & Anti-PowerPoint Text Budget
 
-Use at most two font families (clean geometric sans with bold/medium weights + optional serif solely for quoted editorial headlines). Enable `tabular-nums` for all counters and axes.
+Use at most two font families:
+- **Primary UI / Data Sans:** `"Inter", "Segoe UI", system-ui, sans-serif` (weights `500`, `700`, `800`) with `font-variant-numeric: tabular-nums` on all counters and axes.
+- **Editorial Serif (quotes / archival headlines only):** `"Georgia", "Times New Roman", serif`.
+- **Motion Language:** All entrances/exits use eased curves (`power2.out` / `cubic-bezier(0.22, 1, 0.36, 1)`), never linear slides; stage micro-changes every `0.5–1.5s`.
 
 - **1 Focal Idea Per Cut:** Max `1–2` short callout labels (`<= 6` words each) per graphic shot. **Zero multi-box summary slides** or paragraph walls duplicating narration.
 - **Composite Type Over Motion:** For hero stats (`$10B`, `0.6%`) or chapter titles, prefer compositing bold type directly over darkened/blurred B-roll or 3D renders (`ColdFusion`, `Wendover`, `fern`) rather than isolated text cards.

@@ -12,7 +12,7 @@
    - Model scenes on the topic's chosen Style Profile in `brief-ledger.md` and `assets/scene-kit.html`. Every scene MUST expose `window.ready`, `window.sceneDuration`, and **`window.renderAt(tSeconds)`**, using local vendored GSAP/Three.js only.
 2. **Anti-PowerPoint 2D & Cartography (`infographics.md` + `motion.md`):**
    - **1 focal idea per cut**, max `1–2` short callouts (`<= 6` words each), **zero multi-box summary slides**.
-   - Use eased GSAP/SVG motion (`stroke-dashoffset`, `tabular-nums`, `~35%` opacity-dimming on prior steps) synced to `voice/timings.json`. If a graphic holds `> 6s`, evolve its state every `1.5–3.5s`.
+   - Use eased GSAP/SVG motion (`power2.out`/`expo.out`, `stroke-dashoffset`, `tabular-nums`, `~35%` opacity-dimming on prior steps) synced to `voice/timings.json`. Stage an internal visual change every **`0.5–1.5s`** (`/REA` cadence) so no graphic sits frozen.
 3. **No-Slop 3D Craft (`motion.md`):**
    - Source hero 3D models via **Sculta** (`https://github.com/wrong-nebula/sculta`) or web-searched CC0 `.glb`/`.gltf` assets (via `/ask`), or build detailed multi-part Three.js geometry with distinct materials, 3-point/directional lighting (`PCFSoftShadowMap`), and varied camera choreography (dolly, orbit, low-angle sweep, rack-focus)—never identical flat isometric grids.
 4. **Render & Seek Check (`scripts/render_scenes.py`):**

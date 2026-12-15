@@ -35,6 +35,35 @@ def clean_caption_text(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
+def normalize_for_tts(text: str) -> str:
+    """Normalize currency symbols, percentages, and dense numbers for natural TTS pronunciation."""
+    text = re.sub(r"₹\s*([0-9,]+(?:\.[0-9]+)?)\s*(?:Cr|crore)\b", r"\1 crore rupees", text, flags=re.I)
+    text = re.sub(r"₹\s*([0-9,]+(?:\.[0-9]+)?)", r"\1 rupees", text)
+    text = re.sub(r"\$\s*([0-9,]+(?:\.[0-9]+)?)\s*B\b", r"\1 billion dollars", text)
+    text = re.sub(r"\$\s*([0-9,]+(?:\.[0-9]+)?)\s*M\b", r"\1 million dollars", text)
+    text = re.sub(r"([0-9]+(?:\.[0-9]+)?)\s*%", r"\1 per cent", text)
+    return text
+
+
+def strip_script_tags(raw: str, default_pause_ms: int = 500) -> tuple[list[str], list[int]]:
+    """Strip [VISUAL: ...], [LOOP: ...], and [PAUSE: Xs] tags from script.md; return clean paragraphs and per-gap ms."""
+    blocks = [b.strip() for b in re.split(r"\n\s*\n", raw) if b.strip()]
+    paragraphs: list[str] = []
+    gaps_ms: list[int] = []
+    for block in blocks:
+        pause_match = re.findall(r"\[PAUSE:\s*([0-9]+(?:\.[0-9]+)?)\s*s?\]", block, re.I)
+        cleaned = re.sub(r"\[(?:VISUAL|LOOP|PAUSE):[^\]]*\]", "", block, flags=re.I)
+        cleaned = normalize_for_tts(re.sub(r"\s+", " ", cleaned).strip())
+        if cleaned:
+            if paragraphs:
+                gap = int(round(float(pause_match[-1]) * 1000)) if pause_match else default_pause_ms
+                gaps_ms.append(gap)
+            paragraphs.append(cleaned)
+        elif pause_match and paragraphs and gaps_ms:
+            gaps_ms[-1] = int(round(float(pause_match[-1]) * 1000))
+    return paragraphs, gaps_ms
+
+
 def transcribe_ref_audio(ref_audio: Path, model_size: str = "base") -> str:
     """Auto-transcribe reference audio via faster_whisper when --ref-text is omitted."""
     from faster_whisper import WhisperModel
@@ -298,7 +327,7 @@ def main():
             )
     elif args.script:
         raw = Path(args.script).read_text(encoding="utf-8-sig")
-        paragraphs = [p.strip() for p in re.split(r"\n\s*\n", raw) if p.strip()]
+        paragraphs, auto_gaps = strip_script_tags(raw, args.pause_ms)
         if not paragraphs:
             ap.error("Script is empty")
         if args.pauses:
@@ -307,6 +336,8 @@ def main():
                     or any(type(n) is not int or n < 0 for n in gaps)):
                 ap.error("Give one non-negative integer gap in ms between each pair of paragraphs")
             args.pause_ms = gaps
+        elif len(auto_gaps) == len(paragraphs) - 1 and any(g != args.pause_ms for g in auto_gaps):
+            args.pause_ms = auto_gaps
         if args.engine == "colab-qwen3":
             aw = Path(args.anchor_wav) if args.anchor_wav else None
             synth_colab_qwen3(paragraphs, args.instruct or DEFAULT_QWEN_INSTRUCT, args.pause_ms, out_dir / "_tmp", out_wav, args.colab_session, args.seed, aw, args.anchor_text)

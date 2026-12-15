@@ -11,8 +11,19 @@ from typing import Any
 
 GRAPHICS = {"2d", "3d"}
 MEDIA = GRAPHICS | {"still", "doc_capture", "broll"}
-FADES = {"dissolve": "fade", "blur": "hblur", "dip_black": "fadeblack",
-         "dip_white": "fadewhite", "wipe": "wipeleft"}
+FADES = {
+    "dissolve": "fade",
+    "blur": "hblur",
+    "dip_black": "fadeblack",
+    "dip_white": "fadewhite",
+    "flash": "fadewhite",
+    "wipe": "wipeleft",
+    "slide": "slideleft",
+    "slide_right": "slideright",
+    "whip_pan": "smoothleft",
+    "whip_right": "smoothright",
+    "zoom": "zoomin",
+}
 DEFAULT_FPS = 30
 AUDIO_RATE = 48000
 LOUDNESS = (-16.0, -14.0)

@@ -5,9 +5,9 @@
 ## 1. Authentic Primary-Source Document VFX (`capture_doc.py`)
 Never drop an uncropped full-browser screenshot (`navbars`, `sidebars`, `cookie banners`, `ads`) onto the timeline:
 1. **DOM Chrome Stripping:** Automatically hide `header`, `nav`, `aside`, `footer`, `.ad`, `[role="banner"]`, `[role="navigation"]`, and cookie/login modals before capture, and crop tightly to the article/filing masthead + target paragraph.
-2. **Two `/REA`-Proven Visual Treatments:**
+2. **Two `/REA`-Proven Visual Treatments (Never Static Flat Screenshots):**
    - **Static Contrast-Gating (`fern`):** Wash surrounding paragraphs/images to `~30%–35%` opacity so the decisive sentence commands 100% attention.
-   - **Zoomed Highlight Sweep (`neueconomics`, `CaspianReport`):** Composite the tight crop onto a subtle textured desk/grid canvas (optionally in gentle 2.5D tilt) and animate a smooth marker sweep behind the exact `getBoundingClientRect()` line.
+   - **Animated Zoom-to-Line + Highlight Sweep (`neueconomics`, `CaspianReport`, `ColdFusion`):** Run `capture_doc.py --highlight-text "..." --animate-html scenes/doc_*.html --callout "..."` to export `<out>.meta.json` (`highlight_box`) and a deterministic `window.renderAt(t)` scene that composites the crop on a dark/textured grid, eases a zoom/pan onto the exact key line, sweeps the marker highlight, and pops a `<= 6`-word callout. Never drop an un-animated flat screenshot onto the timeline.
 
 ## 2. B-Roll & Archival Cohesion
 - **Color-Grade Matching:** Apply subtle contrast/saturation/temperature alignment in `assemble_video.py` so heterogeneous stock/archival clips match the chosen topic style profile (e.g., slightly desaturated cool analytical for `Micro-Econ-YT`/`neueconomics`, crisp neutral for `hiddenindustrialgeo`, high-contrast archival B&W for historical flashbacks).

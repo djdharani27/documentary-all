@@ -8,9 +8,12 @@
 
 ## Execution Instructions
 
-1. **Scout Topic-Specific Footage & Stills (`/ask` `mode: scout`):**
-   - Source at least **`12+` distinct clips/stills** (`2–5m`) or **`25+` distinct clips/stills** (`6m+`). Cap reuse of any single source file at **`<= 2` shots**.
-   - **Prohibit Generic Filler on Proof Shots:** Source actual named entities (specific airlines/ships/facilities/people/news clips/Wikimedia photos)—never pad proof shots with generic stock. Verify literal action match.
+1. **Scout Topic-Specific Footage & Stills (`scripts/scout_media.py` + `/ask` `mode: scout`):**
+   - Run `python scripts/scout_media.py --shots shots.json --project-dir . --threshold 7.0` to build search queries from each line's **`visual_intent`** (never the bare topic word), query **Pexels, Pixabay, Wikimedia Commons, Internet Archive, and YouTube CC** independently (one source failure never blocks the rest), and cache results in `.media_cache/`.
+   - **Vision Relevance Gate:** Sample 3 frames (`sample_candidate_frames`) from each candidate, score relevance (`0–10`) against `visual_intent`, and reject anything `< 7.0`.
+   - **Best 2–4s Segment Selection:** Use `pick_best_segment()` to select the strongest 2–4s window (never default `trim=0` intro slates).
+   - **No-Match Fallback:** If no candidate passes `>= 7.0`, convert the shot to an animated `2d` infographic or evidence card—**never pad with generic stock filler**.
+   - Source at least **`12+` distinct clips/stills** (`2–5m`) or **`25+` distinct clips/stills** (`6m+`). Cap reuse of any single source file at **`<= 2` shots** (zero back-to-back repeats).
 2. **Capture Chrome-Stripped Primary Documents (`scripts/capture_doc.py`):**
    - For `doc_capture` shots, run `capture_doc.py` with `--clean-chrome` and `--selector` to strip navbars/sidebars/ads and crop tightly to the masthead + target paragraph. Apply static contrast-gating (`--dim-context`) or DOM-measured `<mark>` highlights per `vfx.md`.
 3. **Mandatory Post-Crop Visual Inspection (`scripts/inspect_media.py`):**
