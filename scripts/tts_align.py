@@ -35,6 +35,16 @@ def clean_caption_text(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
+def normalize_for_tts(text: str) -> str:
+    """Normalize currency symbols, percentages, and dense numbers for natural TTS pronunciation."""
+    text = re.sub(r"₹\s*([0-9,]+(?:\.[0-9]+)?)\s*(?:Cr|crore)\b", r"\1 crore rupees", text, flags=re.I)
+    text = re.sub(r"₹\s*([0-9,]+(?:\.[0-9]+)?)", r"\1 rupees", text)
+    text = re.sub(r"\$\s*([0-9,]+(?:\.[0-9]+)?)\s*B\b", r"\1 billion dollars", text)
+    text = re.sub(r"\$\s*([0-9,]+(?:\.[0-9]+)?)\s*M\b", r"\1 million dollars", text)
+    text = re.sub(r"([0-9]+(?:\.[0-9]+)?)\s*%", r"\1 per cent", text)
+    return text
+
+
 def strip_script_tags(raw: str, default_pause_ms: int = 500) -> tuple[list[str], list[int]]:
     """Strip [VISUAL: ...], [LOOP: ...], and [PAUSE: Xs] tags from script.md; return clean paragraphs and per-gap ms."""
     blocks = [b.strip() for b in re.split(r"\n\s*\n", raw) if b.strip()]
@@ -43,7 +53,7 @@ def strip_script_tags(raw: str, default_pause_ms: int = 500) -> tuple[list[str],
     for block in blocks:
         pause_match = re.findall(r"\[PAUSE:\s*([0-9]+(?:\.[0-9]+)?)\s*s?\]", block, re.I)
         cleaned = re.sub(r"\[(?:VISUAL|LOOP|PAUSE):[^\]]*\]", "", block, flags=re.I)
-        cleaned = re.sub(r"\s+", " ", cleaned).strip()
+        cleaned = normalize_for_tts(re.sub(r"\s+", " ", cleaned).strip())
         if cleaned:
             if paragraphs:
                 gap = int(round(float(pause_match[-1]) * 1000)) if pause_match else default_pause_ms
