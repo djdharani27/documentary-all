@@ -17,8 +17,8 @@ Use local tools and free/attributed sources first. Preserve original projects wh
 
 | Stage | Outcome |
 |---|---|
-| 1 · [Research & Pre-Prod](phases/01-research.md) | ColdFusion angle, series/style bible, title/thumbnail concept, verified evidence & asset checklist |
-| 2 · [Write & Shot Plan](phases/02-story-and-shots.md) | 6-stage script, word-synced callouts, two-speed shot plan (motion, VFX, audio per shot) & `/ask` treatments |
+| 1 · [Research & Pre-Prod](phases/01-research.md) | Paradox angle, checked number sheet (`claims.csv`), series bible, title/cover A/B & asset checklist |
+| 2 · [Write & Shot Plan](phases/02-story-and-shots.md) | ColdFusion / viral case-study script (`0` unverified gaps), primer, counter-view & full `shots.json` |
 | 3 · [Voice, Score & Sync](phases/03-voice-and-timing.md) | Warm baritone VO (+ EQ/breath polish), archival gaps, melodic stems, J/L-cut timing & word timestamps |
 | 4 · [Acquire HD Proof](phases/04-media-and-proof.md) | `>= 720p` post-crop archival/AI video clips, chrome-stripped docs, `2.5D` plates & verified `.glb` models |
 | 5 · [Design, VFX & Preview](phases/05-graphics-and-3d.md) | Shaded blueprints, animated highlights, bloom/grain/particles, safe zones & storyboard preview stills |

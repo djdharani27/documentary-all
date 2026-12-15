@@ -8,22 +8,22 @@
 
 ## Execution Instructions
 
-1. **Map ColdFusion's 6-Stage Spine (`story-architecture.md`):**
-   - Structure the film across ColdFusion's 6 signature stages:
-     1. **Stop-Scroll Hook + Stinger (`0:00–0:20`):** Instant paradox, riddle, or shocking consequence backed by rapid proof cuts → brief channel title/stinger beat.
-     2. **Setup & Human Stakes:** Era/origin → light-canvas system blueprint → humanize the key people before trouble hits → ironic complacency right before the crack.
-     3. **Escalation & Trigger:** Foreshadowing clue → trigger event → **foreground archival broadcast/news proof** → cascading failure.
-     4. **The Turn (Compounding Obstacles):** Tightening chain of impossible constraints where each attempted fix creates a worse crisis.
-     5. **Climax & Forensic Payoff:** Razor-thin final test preceded by **silence / waiting crosscut** → relief or collapse → light-canvas root-cause diagram → deeper systemic takeaway.
-     6. **Reflective Outro:** Calm takeaway reframing the opening + configurable channel sign-off.
+1. **Map Story Spine & Retention Arc (`story-architecture.md`):**
+   - Choose the arc matched to `script_mode` in `brief-ledger.md` (`coldfusion` default, or `viral_case_study` case-study playbook):
+     1. **Stop-Scroll Hook + Stinger / Stakes (`0:00–0:20` / `0:30`):** Instant dated event + hard numbers (`<= 30s`), paradox/reversal/size-shock/flashback/cold-open alarm backed by rapid proof cuts → optional **"Question Stack"** (`3–5` rising questions ending on personal/national stakes) + stinger beat (or optional `[SPONSOR]` slot only if requested).
+     2. **Mental-Model Primer + Setup:** Install one intuitive **everyday analogy + tiny worked round-number example** (testable by a smart 16-year-old) → light-canvas system blueprint → humanize real people/ordinary character scenario before trouble hits.
+     3. **Escalation & Trigger:** Named mechanism (`"three-part trap"` / numbered stages) + "Why" Ladder down to root incentives → foreground archival broadcast/news proof → cascading failure (**max `120` spoken words without a number, question, or turn**; new open loop/twist every `<= 250` words).
+     4. **The Turn (Compounding Obstacles):** Tightening chain of impossible constraints where each fix creates a worse crisis.
+     5. **Climax, Counter-View & Forensic Payoff:** Razor-thin final test preceded by **silence / waiting crosscut** → dedicated **Devil's Advocate Counter-View** (strongest opposing argument with verified sources) → light-canvas root-cause diagram + `"what it means for you"` impact/opportunity lens.
+     6. **Reflective Outro / Verdict:** Pay off every open loop, leave contested questions fairly to the viewer (`"you decide"`), add one comment-prompt question, and close calmly.
    - Maintain an **Open-Loop Ledger** (`OPEN` → `PAYOFF` → `RE-OPEN`) and mark exact `[ARCHIVAL_CLIP]` windows where the narrator stops speaking so real broadcasts/radio/testimony lead.
 
 2. **Write Narration (`script.md`) via `scriptwriting.md`:**
    - **Word & Breathing-Space Formula:**
-     - `target_words = target_minutes × 150 × (1 − 0.40)`
-     - Reserve **`35%–48%` unvoiced space** for archival broadcasts, music swells, and silence waits (`~1,080–1,980` spoken words for `12–22 min`; scale proportionally if the brief specifies `5–8 min`, e.g., `~450–720` words).
-   - **ColdFusion Voice & Analogies:** Warm, unhurried, grounded storytelling (*"Contrary to popular belief..."*, *"Little did anyone know..."*, *"Unbeknownst to..."*). Translate every abstract technical/financial number from `research/claims.csv` into **exact figures + tactile physical analogies**. Zero vague quantifiers (*"hundreds of"*, *"dozens of"*, *"large chunks"*).
-   - **Inline Direction Tags:** Tag every beat with `[VISUAL: visual_register | what must be shown | why]`, `[LOOP: OPEN|PAYOFF|RE-OPEN]`, `[PAUSE: Xs]`, and `[ARCHIVAL_CLIP: duration_s | source/speaker | transcript]`.
+     - If `script_mode: coldfusion` (default): `target_words = target_minutes × 150 × (1 − 0.40)` (~`90` spoken WPM, reserving **`35%–48%` unvoiced space** for archival broadcasts, music swells, and silence waits; e.g., `1,080–1,980` words for `12–22 min`).
+     - If `script_mode: viral_case_study`: scale for high-tempo spoken case study (`2,500–3,800` words for `17–23 min`; shorter `12–15 word` spoken sentences, explicit `"Do you realize"` scale comparisons, and named sources inline in speech) while still honoring `[ARCHIVAL_CLIP]` pauses.
+   - **Verified Numbers, Arithmetic & Fairness:** Check every worked sum against `research/claims.csv`. Zero vague quantifiers, zero `[VERIFY]` items left in final locked speech (omit or verify first), zero fabricated quotes (`<= 20` words verbatim with `[ARCHIVAL_CLIP]`), and fair attribution of contested claims (`"critics say"`, `"the company denies"`).
+   - **Inline Direction Tags:** Tag every beat with `[VISUAL: visual_register | what must be shown | why]` / `[GRAPHIC: ...]`, `[LOOP: OPEN|PAYOFF|RE-OPEN]`, `[PAUSE: Xs]`, and `[ARCHIVAL_CLIP: duration_s | source/speaker | transcript]`.
    - Run the **15-Point Retention Audit & `>= 90/100` Rubric** before locking `script.md`.
 
 3. **Learn & Scout Creative Editing Treatments via `/ask` (`mode: creative`):**
