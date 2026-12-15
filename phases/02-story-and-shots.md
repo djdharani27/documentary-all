@@ -29,10 +29,11 @@
 3. **Learn & Scout Creative Editing Treatments via `/ask` (`mode: creative`):**
    - Before locking `shots.json`, use `/ask` (`mode: creative`) on the Hook, hardest technical explanation, Escalation turn, and Climax wait sequence to brainstorm distinct ColdFusion visual treatments (e.g., light-canvas cutaway transitions, prop-to-3D match-dissolves, waiting crosscuts, newsprint reveals)—never fall back on generic stock or identical boxed text slides.
 
-4. **Build Two-Speed Shot Plan (`shots.json`) via `editing.md`:**
-   - **Two-Speed Rhythm:** Target **`12–15` shots/min** overall (median `2.5–4.0s`): burst to **`15–19` shots/min** (`1.2–2.5s` cuts) during hooks/crisis cascades, and slow to **`8–11` shots/min** (`4–12s` evolving diagrams/3D or `archival_lead`/`silent_beat` testimony) during technical explanations and emotional tension.
+4. **Build Two-Speed Shot Plan (`shots.json`) with Full Per-Shot Motion, VFX & Audio Plan:**
+   - **Two-Speed Rhythm:** Target **`12–15` shots/min** overall (`15–19/min` in hooks/crisis bursts; `8–11/min` in explanation/emotional valleys). Break any `> 4.5s` graphic/blueprint explanation into **internal camera shifts** (wide system → close-up punch-in) or visual changes every **`1.0–2.0s`**.
    - **Light-First Alternation:** Balance dark spatial/chapter shots with bright daylight archival footage, warm newsprint scans, and light-canvas technical diagrams so the film never turns into a monotonous dark screen.
-   - Populate `shots.json` using the unified schema in [Contracts](../references/contracts.md) (leave `source_clip` empty until Phase 4/5).
+   - **Word-Synced On-Screen Text Plan:** Tag `emphasis_words` and `hook_text` (`0–3s` bold hook visual callout) in `shots.json` so animated underlines, circles, arrows, and counters fire on the exact millisecond from `timings.json`.
+   - **Per-Shot Motion, VFX & Audio Plan:** Populate `camera_move`, `motion_beats`, `vfx_stack` (grain, bloom, particles, light_leak, micro_shake, speed_ramp, highlight_sweep), and `audio_plan` (J/L-cut lead/trail, riser, impact, ambient bed) in `shots.json` per [Contracts](../references/contracts.md).
 
 ## Handoff Gate
 

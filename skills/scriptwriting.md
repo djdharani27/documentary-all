@@ -19,8 +19,8 @@ Every sentence must advance at least one of these—if it does none, cut it:
 ## 2. ColdFusion's 6-Stage Arc & Rules
 
 ### Stage 1: Stop-Scroll Hook + Stinger (`0:00–0:20`)
-1. **Open with an instant paradox, riddle, or shocking consequence (`0:00–0:03`):** Never start with *"In today's rapidly evolving world"*, *"Welcome back"*, or 10 seconds of generic market background. Dive straight into the strangest contradiction or high-stakes moment, back it with 3–5 rapid proof cuts (`0:03–0:16`), and drop cleanly into a brief channel stinger (`0:16–0:20`).
-2. **Pay off the Title & Thumbnail Promise early:** Ensure the viewer knows within `<= 20s` why they clicked.
+1. **Open with an instant paradox, visual shock, and bold `0–3s` hook callout (`0:00–0:03`):** Never start with *"In today's rapidly evolving world"*, *"Welcome back"*, or generic background. Dive straight into the strangest contradiction or named human failure, pair it with `3–5` rapid proof cuts (`0:03–0:16`) + synced `hook_text`/`emphasis_words`, and drop cleanly into a brief stinger (`0:16–0:20`). In compact tests (`20–60s` shorts/vertical), fuse Hook + Body + Payoff + optional loop-back ending tightly into short, punchy lines (`<= 12–15` words per sentence).
+2. **Pay off the Title & Thumbnail Promise early:** Ensure the viewer knows within `<= 20s` (`<= 3s` in Shorts) why they clicked.
 
 ### Stages 2–4: Setup, Escalation & The Turn
 3. **Humanize before disaster strikes:** Introduce the people, ambition, and era so the viewer cares before things break. Show ironic complacency right before the crack appears.

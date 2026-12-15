@@ -4,7 +4,7 @@ Every phase reads and writes deterministic machine-checked files inside the proj
 
 ## 1. Phase 1–2 Contracts
 - **`ideas.md`:** Markdown with `>= 5` distinct ColdFusion angles (`Angle Title`, `ColdFusion Working Title`, `Hook Paradox`, `Human/Sensory Core`, `What Competitors Missed`, full specific `Source URLs`).
-- **`brief-ledger.md`:** Must record `topic`, `central_question`, `audience`, `target_minutes` (`12–22 min` default), `working_title`, `thumbnail_concept` (`<= 4` words), `brand_name` / `watermark_text` (optional configurable brand slot), `voice_profile` (`warm_reflective`), `voice_ref` (optional), `caption_mode`, and **`storyboard_approved: false`** (flipped to `true` only after Phase 6 user approval).
+- **`brief-ledger.md`:** Must record `topic`, `central_question`, `audience`, `target_minutes` (`12–22 min` default), `aspect_ratio` (`16:9` default or `9:16` if requested), `working_title`, `title_ab_variants` (`2–3` test titles), `thumbnail_concept` (`<= 4` words) + `thumbnail_b_concept`, `series_visual_bible` (fonts, color palette, character/host motif, LUT/grain feel), `posting_schedule`, `asset_checklist`, `brand_name` / `watermark_text` (optional configurable brand slot placed inside safe zones), `voice_profile` (`warm_reflective`), `voice_ref` (optional), `caption_mode` (`archival_only` for `16:9`, `word_synced` optional for `9:16`), and **`storyboard_approved: false`** (flipped to `true` only after Phase 6 user approval).
 - **`research/sources.csv`:** `source_id,title,url,publisher,published_date,retrieved_date,source_type,reliability,notes` (**full specific item URLs only**—zero bare domain roots).
 - **`research/claims.csv`:** `claim_id,claim_text,date_scope,units,source_id,locator,status,visual_lead` (`verified | disputed | gap`).
 - **`script.md`:** Spoken narration with inline `[VISUAL: visual_register | what must be shown | why]`, `[LOOP: OPEN|PAYOFF|RE-OPEN]`, `[PAUSE: Xs]`, and `[ARCHIVAL_CLIP: duration_s | source/speaker | transcript]` tags (stripped before TTS synthesis).
@@ -30,6 +30,15 @@ Every phase reads and writes deterministic machine-checked files inside the proj
   "trim_start_s": 2.4,
   "speed": 1.0,
   "punch_in": 1.0,
+  "camera_move": "push_in | pan_right | handheld_micro_shake | orbit_3d | speed_ramp",
+  "motion_beats": [
+    {"at_s": 0.0, "action": "show_unit_a"},
+    {"at_s": 1.8, "action": "highlight_fault_and_counter"}
+  ],
+  "vfx_stack": ["cool_lut", "grain_2pct", "bloom", "light_leak"],
+  "audio_plan": {"cut_type": "j_cut | l_cut | hard", "music_stem": "stem_tension.mp3", "sfx": ["whoosh_soft", "sub_hit"]},
+  "hook_text": "125 MILLION DOLLAR MISTAKE",
+  "emphasis_words": ["never converted", "60 miles too low"],
   "overlay_badge": "GET: 137:35",
   "relevance_score": 8.5,
   "transition": "cut | dissolve | fade | dip_black | blur | wipe | slide | whip_pan | zoom | flash",
@@ -54,6 +63,8 @@ Every phase reads and writes deterministic machine-checked files inside the proj
       "chrome_free": true,
       "no_watermark": true,
       "no_pillarbox": true,
+      "hd_source_ok": true,
+      "safe_zone_ok": true,
       "subject_matches_narration": true,
       "not_powerpoint_card": true,
       "numbers_match_claims": true,
@@ -62,4 +73,5 @@ Every phase reads and writes deterministic machine-checked files inside the proj
   ]
   ```
 - **`qa/qa_routing.json`:** Post-encode MP4 QA output recording `status` (`PASS | FAIL`), `route_back_to`, measured metrics (`video_dur_s`, `audio_dur_s`, `av_drift_s`, `lufs`, `true_peak_dbtp`, `channels`, `sfx_per_min`, `actual_cpm`, `visual_audit_passed`), and failure reasons.
-- **`packaging.md`:** 3 ColdFusion titles, `1280×720` thumbnail visual brief (`<= 4` words) + optional `thumbnail.png`, and chapter timestamps.
+- **`packaging.md`:** 3 ColdFusion A/B titles, `1280×720` `thumbnail.png` + `thumbnail_b.png` visual brief (`<= 4` words), SEO description + hashtags/tags, pinned comment question, posting time, cross-post plan, and chapter timestamps.
+- **`iteration-log.md`:** Stage 9 post-publish log in [Phase 8](../phases/08-publish-and-iterate.md) tracking `0–3s` / `0–30s` retention, swipe-away/CTR, saves/shares/comments, A/B cover/hook winners, and concrete Keep/Fix rules fed back into Phase 1.

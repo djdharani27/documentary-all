@@ -6,11 +6,11 @@
 - Every HTML/JS scene MUST expose `window.ready = true`, `window.sceneDuration` (`duration_s + post_transition_pad_s`), and **`window.renderAt(tSeconds)`** (zero `requestAnimationFrame`/`setInterval` drift, zero external CDN dependencies—vendor GSAP, D3, TopoJSON, Natural Earth, and Three.js locally in the project's `scenes/vendor/`).
 - Verify backward-seek determinism (`renderAt(T2) → renderAt(T1)` matches fresh `renderAt(T1)`).
 
-## 2. ColdFusion 2D & `2.5D` Motion Language
-- **Smooth, Unhurried Physics (`79%` smooth motion):** Use eased curves (`power2.out`, `power3.out`, `cubic-bezier(0.22, 1, 0.36, 1)`), progressive `stroke-dashoffset` line-art drawing (`shot_272`), subtle `1.0 → 1.07` camera drifts, and `tabular-nums` counters.
-- **No Dead Frozen Diagrams:** In `6–20s` `blueprint_cutaway` or `geo_map` holds, stage clean internal progression every `1.5–3.5s` (subsystem highlight, pointer arrow reveal, dimmed prior zone, slow camera pan) synced to `voice/timings.json`.
-- **Transparent Alpha Overlays (`overlay_alpha: true`):** Render `alpha_stat`, vector diagrams, or handwritten math notes with `background: transparent` so they composite cleanly over archival video or `2.5D` plates (including `0.4–0.9s` match-dissolves like `shot_156`).
-- **`2.5D` Parallax on Plates & Newsprint:** Give generated editorial plates (`media/plates/*`), archival stills, and tilted newsprint scans gentle layered parallax or slow eased Ken Burns motion—never dead static slides.
+## 2. ColdFusion 2D, `2.5D` & AI Motion Language
+- **Rich Motion Density (`79%` smooth motion, `21%` punch/shake):** Use eased camera choreography (`push_in`, `pan`, `punch_in`, `speed_ramp`), progressive `stroke-dashoffset` line-art (`shot_272`), subtle micro-shake on launches/impacts, animated dust/signal/thruster particles, surface gradients, and rolling `tabular-nums` counters.
+- **No Dead Frozen Diagrams (`1.0–2.0s` Motion Beats):** Every `blueprint_cutaway`, `geo_map`, or chart MUST drive audible-word-synced visual state changes (`motion_beats`) every `1.0–2.0s` (`voice/timings.json`)—never static single-plane vector drawings sitting untouched for 5–7s.
+- **Transparent Alpha Overlays (`overlay_alpha: true`):** Render `alpha_stat`, `hook_text`, callout underlines, or handwritten math notes with `background: transparent` so they composite cleanly over archival video or moving plates (including `0.4–0.9s` match-dissolves like `shot_156`).
+- **Real Video or Multi-Layer `2.5D` Depth on Plates (Zero Flat Ken Burns Stills):** Prefer moving AI video (`Flow`, `Runway`, `Kling`, `Veo` when available) for historical/dramatic scenes; when animating `image-generator` plates or newsprint scans, build foreground/background parallax layers + DoF blur + dust particles—never a flat slow JPEG zoom.
 
 ## 3. Clean `.glb`-Only 3D Craft (Zero Toy Primitives)
 - **Strict Ban on Toy Geometry:** Never construct aircraft, ships, buildings, or vehicles out of raw Three.js `BoxGeometry`, `CylinderGeometry`, and `SphereGeometry` primitives (`S21.html` slop).

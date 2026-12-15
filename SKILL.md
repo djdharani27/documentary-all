@@ -17,13 +17,14 @@ Use local tools and free/attributed sources first. Preserve original projects wh
 
 | Stage | Outcome |
 |---|---|
-| 1 · [Research](phases/01-research.md) | ColdFusion-angle hook, title/thumbnail concept, verified primary evidence, human/archival leads & analogies |
-| 2 · [Write & Plan](phases/02-story-and-shots.md) | 6-stage ColdFusion script, 35–48% unvoiced breathing space, two-speed shot plan & `/ask` creative treatments |
-| 3 · [Direct the Voice](phases/03-voice-and-timing.md) | Warm calm baritone narration, silence gaps for archival broadcasts, ground-truth word alignment & frame-locked shots |
-| 4 · [Acquire Proof](phases/04-media-and-proof.md) | Inspected archival footage/photos, chrome-stripped newsprint scans, generated `2.5D` plates & verified `.glb` assets |
-| 5 · [Design & Preview](phases/05-graphics-and-3d.md) | Original light-canvas blueprints, real-border vector maps, dark chapter cards, 3D cutaways & storyboard preview stills |
-| 6 · [Storyboard & Approval](phases/06-storyboard.md) | Complete visual `storyboard.html` + `storyboard.jpg` + audio map — **HARD STOP FOR USER APPROVAL** |
-| 7 · [Mix, Render & QA](phases/07-mix-and-render.md) | Full motion renders, stereo electronic score + archival mix, sync-safe encode, visual audit & `final.mp4` |
+| 1 · [Research & Pre-Prod](phases/01-research.md) | ColdFusion angle, series/style bible, title/thumbnail concept, verified evidence & asset checklist |
+| 2 · [Write & Shot Plan](phases/02-story-and-shots.md) | 6-stage script, word-synced callouts, two-speed shot plan (motion, VFX, audio per shot) & `/ask` treatments |
+| 3 · [Voice, Score & Sync](phases/03-voice-and-timing.md) | Warm baritone VO (+ EQ/breath polish), archival gaps, melodic stems, J/L-cut timing & word timestamps |
+| 4 · [Acquire HD Proof](phases/04-media-and-proof.md) | `>= 720p` post-crop archival/AI video clips, chrome-stripped docs, `2.5D` plates & verified `.glb` models |
+| 5 · [Design, VFX & Preview](phases/05-graphics-and-3d.md) | Shaded blueprints, animated highlights, bloom/grain/particles, safe zones & storyboard preview stills |
+| 6 · [Storyboard & Approval](phases/06-storyboard.md) | Complete visual `storyboard.html` + `storyboard.jpg` + audio/VFX map — **HARD STOP FOR USER APPROVAL** |
+| 7 · [Mix, Render & QA](phases/07-mix-and-render.md) | Full motion/VFX renders, beat-matched stereo mix, sync-safe high-bitrate encode & visual audit |
+| 8 · [Publish & Iterate](phases/08-publish-and-iterate.md) | Rendered thumbnail, A/B hook/cover tests, chapters, retention diagnostics & feedback loop into Phase 1 |
 
 ## Work creatively with `/ask` & strict craft verification
 

@@ -10,9 +10,10 @@ Never settle for generic B-roll or repetitive text cards. For the Hook, major st
 ## 2. ColdFusion's Two-Speed Pacing Formula
 - **Overall Cadence:** **`12–15` shots/min** (median shot `2.5–4.0s`, middle half `1.6–5.3s`).
 - **Crisis & Opening Bursts (`15–19` shots/min, median `~2.1s`):** Use crisp `1.0–2.5s` cuts across archival photos, headlines, and physical close-ups (`shot_073` finger on switch → `shot_077` cutaway) when stakes spike.
-- **Technical & Emotional Valleys (`8–11` shots/min, median `~3.5s`):** Give complex blueprints, maps, human testimony, and climax waits `7–25s` to land—**provided** evolving `light_blueprint`/`spatial_3d` scenes update their internal state every `1.5–3.5s` (progressive callouts, highlighted zones, subtle camera drift) or hold deliberately on `archival_lead`/`silent_beat` testimony.
-- **No Dead Static Filler:** Unmoving `broll`/`still` shots without `archival_lead`/`silent_beat` purpose MUST NOT exceed `6.5s`.
-- **Light-First Visual Balance:** Never chain `> 3` consecutive dark shots outside a dedicated dark space/climax sequence. Alternate bright daylight archival footage, warm newsprint, and crisp light-canvas blueprints.
+- **Technical & Emotional Valleys (`8–11` shots/min, median `~3.5s`):** Give complex blueprints, maps, and testimony room to land—**provided** any diagram/blueprint `> 4.5s` is split into distinct camera beats or drives visible internal `motion_beats` every `1.0–2.0s` (progressive callouts, highlighted zones, rolling numbers, camera punch-in), never left static on one wide view.
+- **No Dead Static Filler & Pacing Trim Audit:** Unmoving `broll`/`still` shots without `archival_lead`/`silent_beat` purpose MUST NOT exceed `6.5s`; trim trailing dead silence at tail ends of sentences (`> 0.35s` unless deliberate pause).
+- **Cut to Music Beats & Bridge with J/L-Cuts:** Snap cuts to the nearest music transient/downbeat (`~101 BPM`) when within `0.15s` of breath boundaries, and overlap audio (`0.2–0.5s` J/L-cuts) across cuts so visuals and sound breathe together.
+- **Light-First Visual Balance & Safe Zones:** Never chain `> 3` consecutive dark shots outside a dedicated dark space/climax sequence. Alternate bright daylight archival footage, warm newsprint, and crisp light-canvas blueprints, and verify all graphics/titles/badges sit strictly inside safe zones (`10%` margins in `16:9`, `15–20%` bottom/right in `9:16`).
 - **Framing & Medium Flow:** Chaining `archival_footage → archival_footage` or `light_blueprint → light_blueprint` is natural when building a montage or mechanism—simply vary `shot_size` (`ECU | CU | MCU | MS | FS | WS`) or visual focus across cuts (`~79%` smooth pan/zoom, `~21%` urgent handheld/punch-in).
 
 ## 3. ColdFusion Transition Grammar

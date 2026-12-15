@@ -17,12 +17,12 @@
    - **Hard Rule:** If search tools are unavailable AND the user supplied no primary sources, **stop and report the blocker loudly**—never fabricate URLs or invent angles.
    - Write **`ideas.md`** with **`>= 5` distinct ColdFusion angles** (*Disaster / Crisis*, *Hidden Depth*, *Human Agency / Shock Feat*, *Systemic Collapse*, *Forgotten Origin*), each with `Angle Title`, `ColdFusion Working Title`, `Hook Paradox`, `Human/Sensory Core`, `What Competitors Missed`, and **full specific URLs** (never bare domain roots). Pick the strongest angle.
 
-2. **Lock `brief-ledger.md` (with Title, Thumbnail & Brand Config):**
-   - Selected angle, topic, central question, audience, requested runtime (`12–22 min` ColdFusion default unless the user specifies a shorter/longer runtime).
-   - **Title & Thumbnail Lock:** Pick 1 ColdFusion-style title (*"The X Disaster is Deeper Than You Think"*, *"Why X is in Serious Crisis"*, *"How a X Year Old..."*, *"Inside the Collapse of..."*) + 1 high-contrast thumbnail visual concept (`<= 4` words, dramatic face/object contrast) so the opening pays off the click immediately.
-   - **Visual Identity:** ColdFusion **Dual-Polarity** (Light-first paper/white technical blueprints + warm archival newsprint + dark spatial/chapter cards).
-   - **Audio Profile:** Warm calm grounded baritone (`warm_reflective`) + atmospheric electronic/chillstep multi-cue score (`~100 BPM`) + foreground `archival_lead` audio clips + micro-SFX.
-   - **Brand Slot:** Optional channel name / watermark / sign-off name from brief (default clean/customizable—never copy `"ColdFusion TV"` or `"Dagogo"` unless asked).
+2. **Lock `brief-ledger.md` (with Series Bible, Title/Thumbnail & Asset Checklist):**
+   - Selected angle, topic, central question, audience, requested runtime (`12–22 min` ColdFusion default; if brief requests a `30–60s` teaser/Short, lock aspect `16:9` or `9:16` explicitly here).
+   - **Series & Visual Bible:** Lock fonts, 3-register color tokens, lower-third/callout style, subtle LUT grade target, and optional channel brand/watermark slot (`watermark_text` — never copy `"ColdFusion TV"` or `"Dagogo"` unless asked).
+   - **Title & Thumbnail Lock (+ A/B Alt):** Pick 1 primary ColdFusion title + 1 alt A/B title, and 1 high-contrast thumbnail visual concept (`<= 4` words, dramatic face/object contrast) so the opening pays off the click immediately.
+   - **Audio Profile:** Warm calm grounded baritone (`warm_reflective`) + melodic electronic/chillstep multi-cue score (`~100 BPM`, never flat ambient drone wallpaper) + foreground `archival_lead` audio clips + layered risers/impacts/foley.
+   - **Pre-Production Asset Checklist:** List required archival clips, AI video/plate shots, primary documents, `.glb` models, music stems, and SFX categories before moving forward.
    - **Approval Gate:** `storyboard_approved: false` (must become `true` from user at Phase 6 before Phase 7).
 
 3. **Primary-Source Verification via `/ask` (`mode: verify`):**

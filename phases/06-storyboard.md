@@ -10,9 +10,11 @@
 
 1. **Build Pre-Render Retention Map (`retention-map.json`):**
    - Verify:
-     - `0–20s` Hook + Stinger delivers an immediate paradox/shock + proof cuts,
+     - `0–3s` **Hook Text + Motion Payoff** and `0–20s` Hook + Stinger delivers an immediate paradox/shock + proof cuts,
+     - **Zero dead static holds** (`> 4.5s` diagrams without `motion_beats` every `1.0–2.0s` or `> 6.5s` static stills without AI/3D/2.5D motion),
      - ColdFusion two-speed pacing (`12–15` shots/min overall, `15–19/min` in Crisis/Climax bursts, `8–11/min` in explanation/emotional valleys),
      - Light-vs-dark visual balance (`>= 35%` light-canvas diagrams, warm newsprint, or bright daylight archival footage—no monotonous dark stretches),
+     - Safe zones respected (`>= 10%` bottom/side margins in `16:9`, `15–20%` bottom/right in `9:16`) and every source clip verified `>= 720p` post-crop (`hd_source_ok`),
      - Every `[LOOP: OPEN]` paired with `[LOOP: PAYOFF]`, midpoint turn active, and silence/waiting crosscut before the climax.
 
 2. **Generate Complete Visual Storyboard (`storyboard.html` + `storyboard.jpg`):**

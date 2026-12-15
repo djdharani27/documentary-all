@@ -29,15 +29,15 @@ Use clean editorial typography (`tabular-nums` on all numbers/telemetry):
 | **Chapter Title Card** | `64–96 px` condensed italic | Centered on dark radial/grain canvas (`2–4` words max) |
 | **Hero Stat / Telemetry** | `64–120 px` bold `tabular-nums` | Composite directly over darkened/blurred B-roll (`overlay_alpha: true`) or clean blueprint |
 | **Blueprint Callout Labels** | `26–36 px` crisp ink | Connected via thin leader lines (`1.5–2px`) directly to the part (`<= 5` words) |
-| **Telemetry Corner Note** | `22–26 px` mono/sans | Discreet `NOT TO SCALE`, `GET: 137:35`, or source tag in corner |
-| **Archival Captions** | `40–48 px` italic white | Bottom-safe (`y = 920–1030 px`) with soft dark shadow for grainy archival speech |
+| **Telemetry Corner Note** | `22–26 px` mono/sans | Discreet `NOT TO SCALE`, `GET: 137:35`, or watermark inside safe zone (`16:9`: `x: 96–1824, y: 86–972`; `9:16`: bottom `>= 20%` clear) |
+| **Archival & Hook Captions** | `40–48 px` italic / bold | Bottom-safe (`16:9`: `y = 860–960 px`, zero overlap with channel badge; `9:16`: middle-lower band above bottom 20% & clear of right 15% edge) |
 
 ---
 
 ## 3. Six ColdFusion Visual Archetypes (Zero Boxed Decks)
 
-1. **Light-Canvas Technical Cutaway (`shot_272`):** White/warm-paper engineering line-art with color-coded subsystems (blue normal vs. coral fault), thin leader arrows, and progressive step reveals.
-2. **Tilted / Highlighted Newsprint & Filing (`archival_doc`):** Chrome-stripped article or PDF court exhibit with subtle drop shadow, slow `2.5D` pan/zoom, surrounding context dimmed to `~32%`, and animated amber highlighter sweep.
+1. **Light-Canvas Technical Cutaway (`shot_272`):** White/warm-paper engineering line-art with radial/gradient surface shading, animated signal/thrust particles, color-coded subsystems (blue normal vs. coral fault), rolling `tabular-nums` counters, and word-synced callouts.
+2. **Tilted / Highlighted Newsprint & Filing (`archival_doc`):** Clean unhighlighted article or PDF court exhibit on warm textured paper with subtle tilt + soft drop shadow, slow `2.5D` pan/zoom, soft DoF blur on surrounding context (`~32%` dimmed), and **live animated** amber highlighter sweep.
 3. **Real-Border Vector Map (`geo_map`):** Built from Natural Earth GeoJSON + `d3-geo` (real coastlines/borders, region highlight, curved flight/shipping paths—never dots on a blank grid).
 4. **Real-Axis Chart (`single_axis_chart`):** Proper labeled X/Y axes, tick marks, `tabular-nums`, progressive `stroke-dashoffset` curve, shock marker, and direct end-labels.
 5. **Alpha Overlay Over Motion (`overlay_alpha: true`):** Handwritten math notes, trajectory vectors, or stark numbers composited transparently directly over darkened/blurred archival video or `2.5D` plates.

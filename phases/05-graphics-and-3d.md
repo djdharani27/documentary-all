@@ -8,12 +8,13 @@
 
 ## Execution Instructions
 
-1. **Design Every Scene Originally (Zero Template Slop):**
-   - **Never copy-paste one shared CSS card/`pill` template across the film.** Design each scene cleanly for its exact information need using ColdFusion's **3 coordinated visual registers** ([Palette & Layout](../references/palette-and-layout.md)):
-     - **Light-Canvas Technical Blueprint (`shot_272` style):** Clean white/warm-paper ground (`#F7F8FA` / `#FAF7F2`), crisp dark ink technical line-art (`#1A232E`), muted blue (`#3B7A8C`) & coral/pink (`#D94E41` / `#E06B6B`) failure fills, thin leader arrows, progressive pointer reveals, `NOT TO SCALE` / telemetry annotations.
-     - **Tilted/Highlighted Newsprint & Filings:** Composite chrome-stripped `.png` + `.meta.json` `<mark>` box on a warm paper/archival surface with gentle `2.5D` drift and amber `#F4D03F` marker sweep (`Le Monde` style).
-     - **Dark Chapter Cards & Spatial 3D:** Condensed uppercase italic white display type (`THE MISSION`, `THE IMPOSSIBLE CHALLENGE`, `AFTERMATH`) on subtle grain/dark ground, or unified-material `.glb` 3D scenes with `PCFSoftShadowMap` + 3-point lighting + varied camera sweeps.
-   - **Real Maps & Real Charts (Offline Libraries):** Download/vendor `d3`, `topojson-client`, Natural Earth country TopoJSON, `gsap`, and `three.min.js` + `GLTFLoader` locally inside the **project's** `scenes/vendor/` directory so maps always show real coastlines/borders and charts always show real axes, ticks, and `tabular-nums` (never 4 dots on a blank grid or bare Bezier lines).
+1. **Design Every Scene Originally with Depth, Motion & VFX Polish (Zero Flat Templates):**
+   - **Never copy-paste one shared CSS card/`pill` template across the film.** Design each scene cleanly using ColdFusion's **3 coordinated visual registers** ([Palette & Layout](../references/palette-and-layout.md)):
+     - **Shaded Light-Canvas Blueprints (`shot_272` style):** Clean white/warm-paper ground (`#F7F8FA` / `#FAF7F2`), crisp dark ink technical line-art (`#1A232E`), layered panel shading/depth, muted blue (`#3B7A8C`) & coral (`#D94E41` / `#E06B6B`) failure fills, **animated particle flow / thruster pulses**, **rolling `tabular-nums` counters**, and **word-synced callouts (circles, underlines, leader arrows)** timed to `emphasis_words` in `voice/timings.json`.
+     - **Live-Animated Tilted Newsprint (`Le Monde` style):** Composite clean cropped document `.png` + `.meta.json` `<mark>` coordinates on warm textured paper with subtle **depth-of-field tilt blur** (sharp on target line, soft edges), **animated amber `#F4D03F` highlighter sweep**, and animated red underline/circle callouts.
+     - **Dark Chapter Cards, Atmospheric VFX & Spatial 3D:** Condensed uppercase italic white display type on dark radial grain with **subtle bloom/glow**, **dust/ember particles**, **light leaks** on transitions, **camera micro-shake / axial punch-in zooms** on crisis impacts, or unified-material `.glb` 3D scenes with `PCFSoftShadowMap` + 3-point lighting + varied camera sweeps.
+   - **Safe Zones (`10%` Title/HUD, Bottom `15–20%` Clear):** Keep all watermarks, corner badges, lower thirds, and callouts inside `x: 96–1824 px`, `y: 86–900 px` (`16:9`)—never `3%` from screen edges.
+   - **Real Maps & Real Charts (Offline Libraries):** Vendor `d3`, `topojson-client`, Natural Earth country TopoJSON, `gsap`, and `three.min.js` + `GLTFLoader` locally in `scenes/vendor/`.
    - **Exact Number Parity:** Every number rendered inside any HTML/SVG scene MUST match `research/claims.csv` and `script.md` verbatim.
 
 2. **Deterministic Contract & Pre-Padding:**
