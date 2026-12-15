@@ -122,12 +122,53 @@ def differences(script, words):
             for op, a, b, j, k in matcher.get_opcodes() if op != "equal"]
 
 
+def _ass_time(sec: float) -> str:
+    cs = int(round(max(0.0, sec) * 100))
+    h, cs = divmod(cs, 360000)
+    m, cs = divmod(cs, 6000)
+    s, cs = divmod(cs, 100)
+    return f"{h}:{m:02d}:{s:02d}.{cs:02d}"
+
+
+def highlight_keywords_ass(text: str) -> str:
+    """Highlight numbers, percentages, currencies, and acronyms in amber (#F4D03F -> BGR &H003FD0F4&) for ASS."""
+    def _repl(m):
+        return r"{\c&H003FD0F4&}" + m.group(0) + r"{\c&H00FFFFFF&}"
+    return re.sub(r"(?:[$₹€£]?\d+(?:[.,]\d+)?%?|\b[A-Z]{2,6}\b)", _repl, text).replace("\n", r"\N")
+
+
+def draft_ass(words, duration: float) -> str:
+    """Generate styled 1080p ASS captions with safe margins (MarginV=60 -> y<=1020px) and keyword highlighting."""
+    vtt_text = draft(words, duration)
+    cues = parse_vtt(vtt_text)
+    header = "\n".join([
+        "[Script Info]",
+        "ScriptType: v4.00+",
+        "PlayResX: 1920",
+        "PlayResY: 1080",
+        "",
+        "[V4+ Styles]",
+        "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
+        "Style: Default,Inter,50,&H00FFFFFF,&H003FD0F4,&H0012171E,&H9612171E,-1,0,0,0,100,100,0,0,1,3,1,2,120,120,64,1",
+        "",
+        "[Events]",
+        "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
+    ])
+    lines = [header]
+    for c in cues:
+        lines.append(f"Dialogue: 0,{_ass_time(c['start'])},{_ass_time(c['end'])},Default,,0,0,0,,{highlight_keywords_ass(c['text'])}")
+    return "\n".join(lines) + "\n"
+
+
 def generate(folder: Path, script: Path | None = None):
     data = read_json(folder / "timings.json")
     words = data["words"]
     (folder / "draft.vtt").write_text(draft(words, data["duration"]), encoding="utf-8")
+    (folder / "draft.ass").write_text(draft_ass(words, data["duration"]), encoding="utf-8")
     if script is not None:
-        write_json(folder / "check-words.json", differences(script.read_text(encoding="utf-8-sig"), words))
+        raw_script = script.read_text(encoding="utf-8-sig")
+        clean_script = re.sub(r"\[(?:VISUAL|LOOP|PAUSE):[^\]]*\]", "", raw_script, flags=re.I)
+        write_json(folder / "check-words.json", differences(clean_script, words))
 
 
 if __name__ == "__main__":

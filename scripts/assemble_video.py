@@ -90,6 +90,14 @@ def prepare(proj, s, size):
             raise ValueError(f"{sid}: insufficient footage including {tail} outgoing handle frames. "
                              "Choose another trim or a cut")
         args += ["-ss", str(start)]
+        speed = number(s.get("speed", 1.0), sid)
+        if speed <= 0 or speed > 4.0:
+            raise ValueError(f"{sid}: speed must be in (0, 4.0]")
+        if speed != 1.0:
+            filters.append(f"setpts=PTS/{speed:.4f}")
+        punch = number(s.get("punch_in", 1.0), sid)
+        if punch > 1.0:
+            filters.append(f"crop=iw/{punch:.3f}:ih/{punch:.3f}:(iw-ow)/2:(ih-oh)/2")
         kb = s.get("ken_burns") or {}
         if kb:
             z0 = number(kb.get("zoom_start", 1.0), sid)
@@ -150,9 +158,13 @@ def encode(proj, cut, audio, dest, size, preview, burn=None):
                 "-i", "pipe:0", "-i", str(audio), "-map", "0:v:0", "-map", "1:a:0"]
     if burn:
         # Use a simple local name to avoid Windows drive and subtitle filter escaping issues.
-        (dest.parent / "captions.vtt").write_bytes(burn.read_bytes())
-        cmd += ["-vf", "subtitles=captions.vtt:force_style='FontName=Arial,FontSize=20,"
-                "Outline=1.5,Shadow=0,Alignment=2,MarginV=22'"]
+        if burn.suffix.lower() == ".ass":
+            (dest.parent / "captions.ass").write_bytes(burn.read_bytes())
+            cmd += ["-vf", "ass=captions.ass"]
+        else:
+            (dest.parent / "captions.vtt").write_bytes(burn.read_bytes())
+            cmd += ["-vf", "subtitles=captions.vtt:force_style='FontName=Inter,FontSize=22,"
+                    "Bold=1,Outline=2,Shadow=1,Alignment=2,MarginV=56'"]
     cmd += ["-c:v", "libx264", "-preset", "veryfast" if preview else "medium",
             "-crf", "21" if preview else "16", "-pix_fmt", "yuv420p", "-color_range", "tv",
             "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",

@@ -17,8 +17,9 @@
    - *(Secondary options: `--engine colab-f5` for `F5-TTS` voice cloning, or `--engine edge-tts` fallback.)*
 2. **Word-Level Forced Alignment & Pause Detection:**
    - Run **`faster_whisper`** (`word_timestamps=True`) via `scripts/tts_align.py` to generate `voice/timings.json` (word list + pauses `>= 0.25s`) and clean `voice/narration.vtt`.
-3. **Lock Shot Boundaries to Spoken Pauses:**
-   - Update `shots.json` with exact `start_s`, `end_s`, and `duration_s` anchored to speech pauses (`50%–83%` of cuts inside `>= 0.25s` pauses).
+3. **Lock Shot Boundaries to Spoken Words & Pauses (`scripts/lock_timeline.py`):**
+   - Run `python scripts/lock_timeline.py --project-dir . --words-only` to export `voice/words.tsv`, assign **`cut_word`** (for cut-on-emphasis / reveal words) or pause-snapped **`cut_s`** in `plan.json` (never uniform fixed intervals like `5.41s`!), and run `python scripts/lock_timeline.py --project-dir .` so `shots.json` locks `start_s`/`end_s`/`duration_s` to the real speech clock (`50%–83%` of cuts inside `>= 0.25s` pauses).
+   - Generate both `voice/draft.vtt` and styled keyword-highlighted `voice/draft.ass` (`MarginV=64` safe margin) via `scripts/captions.py`.
 
 ## Handoff Gate
 
