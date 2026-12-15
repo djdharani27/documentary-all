@@ -1,33 +1,36 @@
 # Specialist Skill: Documentary Audio & Sound Design (`audio`)
 
-**Role:** Sound Designer & Re-Recording Mixer. Match the exact acoustic authority of the 7 `/REA` reference channels—never a single flat looped track with sparse clicks.
+**Role:** Sound Designer & Re-Recording Mixer. Match the acoustic authority of the 7 `/REA` reference channels—whether dry analytical clarity (`Wendover`, `Micro-Econ-YT`), intense multi-layer soundscapes (`fern`, `CaspianReport`), or cinematic narrative depth (`ColdFusion`).
 
-## 1. Voiceover Pipeline (Google Colab `Qwen3-TTS-12Hz-1.7B-VoiceDesign` Primary)
-Default narration uses **`Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign`** on a free Colab T4 GPU with the locked **Prompt B** narrator profile:
+## 1. Genre-Matched Voiceover Pipeline (Google Colab `Qwen3-TTS` / `F5-TTS` / Human VO)
+Never force one narrator voice onto every documentary. Select the profile in `brief-ledger.md` matching `narrative_mode`:
 
-> *"A charismatic male documentary narrator in his early thirties with a distinctly authentic General Australian accent, warm slightly textured baritone, natural non-rhotic pronunciation, Australian vowel shifts and relaxed connected speech. An exceptionally engaging investigative storyteller with quiet confidence, intellectual curiosity, subtle dry wit and understated suspense. Speak as though sharing a fascinating discovery with an intelligent friend. Use dynamic conversational pacing around 160 words per minute, varied pitch, natural breathing, selective emphasis and purposeful micro-pauses. Accelerate through background information, slow down before revelations, express subtle disbelief at contradictions and let important facts land with calm authority. Every thought should naturally invite the next. Maintain emotional restraint, genuine curiosity and an intimate human presence throughout. Never sound like a salesman, advertisement, motivational speaker, dramatic movie trailer or scripted newsreader. No sugary enthusiasm, forced excitement or repetitive AI cadence."*
+- **`warm_reflective` (`ColdFusion` / `neueconomics` style — `cinematic` mode):** Warm, unhurried baritone (`~135–150 WPM`), reflective intimacy, longer pre-reveal silences (`1.5–4.0s`), soft connected phrasing, calm gravity.
+- **`crisp_analytical` (`Wendover` / `Micro-Econ-YT` / `hiddenindustrialgeo` style — `analytical` mode):** Brisk, articulate investigative storyteller (`~160–175 WPM`), clear micro-pauses, sharp emphasis on causal turns (`But`, `Therefore`, `Except`).
+- **`measured_forensic` (`fern` / `CaspianReport` style — `hybrid` / forensic mode):** Deadpan, understated, clinical authority (`~140–155 WPM`), zero theatrical excitement, letting facts and sound design carry suspense.
 
-1. Start session: `colab new -s tts --gpu T4` and `colab install -s tts qwen-tts soundfile`.
-2. **Chunk by beat/paragraph** (`~1–3` sentences per chunk) with a fixed `torch.manual_seed` inside one Colab execution so voice timbre stays consistent across the full documentary. Strip `[VISUAL]`/`[LOOP]` tags, normalize symbols (`₹`, `$`, `%`) into spoken words, and honor `[PAUSE: Xs]` markers.
-3. Download chunks, stitch with varied beat pauses (`0.40–0.75s`), pre-reveal breath pauses (`1.2–2.2s`), and act breaks (`1.5–2.5s`) to preserve **`19%–53%` unvoiced visual/SFX breathing space** (`/REA` range), and **immediately run `colab stop -s tts`**.
-4. Run `faster_whisper` (`word_timestamps=True`) to generate `voice/timings.json`, `voice/narration.vtt`, and styled keyword-highlighted `voice/narration.ass` (`MarginV=64`, `#F4D03F` keyword highlights).
-*(Secondary options: `F5-TTS` voice cloning, `Kokoro`, human VO, or `edge-tts` fallback.)*
+*(Optional Prompt B for Australian investigative baritone when desired:)*
+> *"A charismatic male documentary narrator in his early thirties with an authentic General Australian accent, warm slightly textured baritone, natural non-rhotic pronunciation and relaxed connected speech. Quiet confidence, intellectual curiosity, subtle dry wit and understated suspense. Dynamic conversational pacing, natural breathing and purposeful pauses. Never sound like a salesman, trailer voice or scripted newsreader."*
 
-## 2. Tone-Matched Music Strategy (Inspired by `/REA`)
-Choose one of two proven `/REA` architectures in `brief-ledger.md`—never loop one flat track mindlessly from `2.5s` to the end, and **never reuse the exact same audio file across all act cues**:
-- **Dynamic Multi-Cue Bed (`ColdFusion`, `CaspianReport`, `fern`, `hiddenindustrialgeo`):** Enter after the opening `~3s` hook line, shift to **distinct music files/stems** at major act/tone turns (e.g., mystery → mechanism → crisis → resolution), duck **`-18 to -24 dB`** under voice (`sidechaincompress`), and carve `1–3` brief **dry drop-outs (`< -35 dB`)** right before key revelations.
-- **Sparse Editorial Cues + Dry Stretches (`Wendover`, `Micro-Econ-YT`, `neueconomics`):** Let `30%–55%` of analytical explanation run **dry** (`< -35 dB` or sub-audible room tone) so voice authority and foley SFX hit harder, bringing music in only for openings, montages, and chapter transitions.
+1. **Preflight & Fallback:** Check `colab --help` before launching `colab new -s tts --gpu T4`; if Colab or GPU quota is unavailable, use local `Kokoro`, `edge-tts`, or human VO (never hardcode a user-specific absolute `voice_ref` path—read `brief-ledger.md`).
+2. **Chunking & Seamless Joins:** Strip `[VISUAL]`, `[LOOP]`, and `[PAUSE]` tags; split cleanly around `[ARCHIVAL_CLIP]` windows so the narrator pauses completely while archival clips speak. Normalize symbols (`₹`, `$`, `%`, acronyms) into spoken words. Synthesize in beat/paragraph chunks (`1–3` sentences) with fixed seed inside one session, join chunks with **15–30 ms crossfades**, inspect RMS consistency + proper-noun pronunciation, honor `[PAUSE: Xs]` (`0.40–0.75s` beat, `1.2–2.2s` reveal, `1.5–3.5s` act/emotional breath), and **immediately run `colab stop -s tts`**.
+3. **Ground-Truth Forced Alignment:** Run `faster_whisper` (`word_timestamps=True`) aligned/reconciled against `script.md` ground-truth words so misspelled ASR tokens never break `cut_word` anchoring. Emit `voice/timings.json`, `voice/narration.vtt`, and optional `voice/narration.ass` (`PlayResY=1080`, `MarginV=64`).
 
-## 3. High-Density Foley & Event-Bound SFX (`6–13 SFX/min`)
-- Target **`6–13` real foley/UI accents per minute** (e.g., `36–75` cues in a 6-minute film)—never `2/min` of repetitive clicks.
-- **Event-Bound Only:** Every SFX cue in `audio/sfx_cues.json` MUST bind to an on-screen event via **`shot_id` + `offset_s`** (on cut `offset_s: 0.0`, on sticker/callout pop-in, or on highlight sweep)—never unanchored `time_s` timestamps that drift on re-cuts.
-- Match sound to visual physics:
-  - **Map/Camera/Transition:** `whoosh`, `air_swish`, `riser`
-  - **Data/Pin/Highlight Reveal:** `pop`, `soft_ding`, `tick`, `marker_sweep`
-  - **Document/Archival Snap:** `paper_rustle`, `shutter`, `typewriter_tap`
-  - **Chapter/Crisis Impact:** `sub_hit`, `low_boom`
-- Scout missing CC0/royalty-free SFX via **`/ask`** (`mode: scout`). **Hard ban:** zero `math.sin` / raw oscillator tones.
+## 2. Foreground Archival Audio (`audio_mode: "archival_lead"`)
+- In `cinematic` and `hybrid` films (`ColdFusion`, `fern`), historical radio transmissions, press clips, and testimony clips take the **audio foreground at `0 dB` speech parity** while the narrator stays silent and music ducks `-18 to -24 dB` (or drops out cleanly).
+- Subtitle archival speech in `voice/narration.vtt` with speaker attribution (e.g., `[MISSION CONTROL]`) when audio quality is vintage/lo-fi.
 
-## 4. B-Roll Ambience & Mastering
-- Preserve subtle environmental B-roll audio (**`-24 to -18 dB`**) wherever real footage adds physical proof (engines, tarmac, crowd, courtrooms, machinery).
-- Master final mix (`audio/master_mix.wav`) to **`-14 to -16 LUFS`** with **`TP <= -1.5 dB`**.
+## 3. Tone-Matched Music Strategy (Inspired by `/REA`)
+Choose one of three `/REA`-proven architectures in `brief-ledger.md`—never loop one flat track mindlessly end-to-end:
+- **Dynamic Multi-Cue Bed (`CaspianReport`, `fern`, `hiddenindustrialgeo`):** Enter after the opening hook, shift to **distinct music stems** at major act/tone turns, duck **`-18 to -24 dB`** under voice (`sidechaincompress`), and carve `1–3` dry drop-outs (`< -35 dB`) before major reveals.
+- **Cinematic Score + Diegetic Drops (`ColdFusion`):** Reserve `35%–50%` unvoiced breathing space; pair emotional/tension cues with sub-bass drones, switch/mechanical foley, and **total score silence** during critical waiting/climax sequences (`0 dB` archival radio or silence before impact).
+- **Sparse Editorial Cues + Dry Stretches (`Wendover`, `Micro-Econ-YT`, `neueconomics`):** Let **`50%–85%`** of analytical explanation run **dry** (`< -35 dB` or subtle room tone) so voice authority and crisp foley hit harder, bringing music in only for openings, montages, and act transitions.
+
+## 4. Motivated Foley & Soundscape (`>= 2.0 SFX/min`, Target `3–8/min`)
+- Every cue in `audio/sfx_cues.json` MUST bind to an on-screen event via **`shot_id` + `offset_s`** (never unanchored `time_s`).
+- Distinguish **diegetic/environmental sound** (switches, radio static, ship/engine rumble, crowd air, paper rustle, shutter, sub-bass tension drone) from **UI/transition accents** (`whoosh`, `pop`, `soft_ding`, `marker_sweep`, `sub_hit`). Match density to genre—never spam UI pops over calm analytical explanations.
+- **Hard ban:** zero `math.sin` / raw oscillator tones.
+
+## 5. B-Roll Ambience & Mastering
+- Preserve subtle environmental B-roll audio (**`-24 to -18 dB`**) wherever real footage adds physical proof.
+- Master stereo (`-ac 2`) `audio/master_mix.wav` to **`-14.5 ± 1.0 LUFS`** (`-13.5 to -16.5` accepted) with **`TP <= -1.5 dBTP`**.

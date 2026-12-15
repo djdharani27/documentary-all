@@ -1,30 +1,35 @@
 # Engineering, Tooling & Acceptance Reference
 
-## 1. Local + Colab Production Toolchain
+## 1. Local + Colab Production Toolchain (`all/scripts/`)
 
-- **Voice Synthesis & Word Alignment:**
-  - **Primary (Google Colab `Qwen3-TTS-12Hz-1.7B-VoiceDesign`):** `colab new -s tts --gpu T4`, install `qwen-tts soundfile`, strip `[VISUAL]`/`[LOOP]` tags, normalize symbols (`₹`, `$`, `%`) into spoken words, synthesize chunked by beat/paragraph (`float16`, `sdpa`, fixed seed, locked Prompt B from `audio.md`), stitch honoring `[PAUSE: Xs]` markers (`0.40–0.75s` beat pauses, `1.2–2.2s` pre-reveal pauses, `1.5–2.5s` act breaks), and **immediately run `colab stop -s tts`**.
-  - **Secondary / Fallback:** `F5-TTS` cloning, `Kokoro`, `edge-tts`, or human VO.
-  - **Alignment & Captions:** Run `faster_whisper` (`word_timestamps=True`) to produce `voice/timings.json` (words + pauses `>= 0.25s`), `voice/narration.vtt`, and styled `voice/narration.ass` (`PlayResY=1080`, `MarginV=64`, `#F4D03F` keyword highlights). Anchor `shots.json` cuts to exact words or `>= 0.25s` pauses.
-- **Multi-Source B-Roll Scout & Primary-Source Captures:**
-  - Query **Pexels, Pixabay, Wikimedia Commons, Internet Archive, and YouTube CC (`yt-dlp`)** from each line's `visual_intent` in parallel (one failure never blocks the rest); cache in `.media_cache/`, sample 3 frames (`20%`, `50%`, `80%`) for vision relevance (`>= 7.0`), pick best `2–4s` window (never `trim=0` slates), fall back to `2d` infographic if unmatched, and log `media/licenses.csv`.
-  - **Playwright Document Captures (`1920×1080`, `device_scale_factor=2`):** Hide `header`, `nav`, `aside`, `footer`, `.ad`, cookie/login modals; fail loudly on HTTP `>= 400`, `< 120` chars, or missing target phrase; dim context (`~32%`); export `<mark>` `getBoundingClientRect()` to `.meta.json`; animate zoom-to-line + highlight sweep + `<= 6`-word callout.
-- **Deterministic 2D & 3D Scene Rendering:**
-  - Every HTML/JS scene MUST expose `window.ready`, `window.sceneDuration`, and **`window.renderAt(tSeconds)`** (single numeric arg, zero `requestAnimationFrame` drift, offline-safe). Render via Playwright/Chromium (or Colab T4 GPU for heavy WebGL).
-  - **3D Craft (`motion.md`):** Use **Sculta**, CC0 `.glb`/`.gltf` models (`GLTFLoader`), or multi-part Three.js geometry with `PCFSoftShadowMap` and varied camera choreography.
-- **Multi-Cue Stereo Mixing & Video Assembly (FFmpeg):**
-  - Distinct music stems per act + `sidechaincompress` ducking (`-18 to -24 dB`) + `shot_id`-bound SFX (`6–13/min`, zero `math.sin`) + stereo (`-ac 2`) `loudnorm` (`-14 to -16 LUFS`, `TP <= -1.5 dBTP`).
-  - `1920×1080`, H.264 `crf 16–18`, stereo AAC `256k`, color-grade match, default eased push-ins (`1.0→1.07`) on stills, `speed`/`punch_in` accents, `overlay_badge` tags (`8–26`), transitions (`dissolve`, `blur`, `slide`, `whip_pan`, `zoom`, `wipe`, `flash`, `dip_black`, `<= 0.45s`).
-- **Hard-Fail MP4 QA (FFmpeg + `ffprobe`):**
-  - Run directly on `build/candidate.mp4` (`select='gt(scene,0.22)'`, `ebur128=peak=true`, `silencedetect=noise=-35dB:d=0.4`, `ffprobe`), extract `qa/final_mp4_strip.jpg`, and emit `qa/qa_routing.json` + `qa/report.md` routing failures back to the owning phase before promoting to `final.mp4`.
+- **Project Validation (`scripts/validate_project.py`):**
+  - Run `python scripts/validate_project.py --phase <1..7>` at every handoff gate to enforce `contracts.md` schemas, URL specificity (`sources.csv`), claim linkage (`claims.csv`), spoken-word budget math, `shots.json` interval contiguity, and `licenses.csv` completeness.
+- **Voice Synthesis & Ground-Truth Alignment:**
+  - **Primary (Google Colab `Qwen3-TTS-12Hz-1.7B-VoiceDesign` or `F5-TTS`):** Check `colab --help` first; synthesize in beat/paragraph chunks (`float16`, `sdpa`, fixed seed, genre-matched Voice Profile from `audio.md`), crossfade chunk joins (`15–30 ms`), split cleanly around `[ARCHIVAL_CLIP]` windows, check waveform RMS & pronunciation, stitch honoring `[PAUSE: Xs]`, and **immediately run `colab stop -s tts`**.
+  - **Secondary / Fallback:** Local `Kokoro`, `edge-tts`, or human VO.
+  - **Forced Alignment:** Run `faster_whisper` (`word_timestamps=True`) aligned against `script.md` ground-truth words to produce `voice/timings.json` (words, archival windows, pauses `>= 0.25s`), `voice/narration.vtt`, and optional `voice/narration.ass` (`PlayResY=1080`, `MarginV=64`). Anchor `shots.json` cuts to exact words, `>= 0.25s` pauses, or archival audio boundaries.
+- **Multi-Source Scout, Archival Clips & Document Captures:**
+  - Query **Pexels, Pixabay, Wikimedia Commons, Internet Archive, NASA/public-domain archives, and YouTube (`yt-dlp`)** from `visual_intent` in parallel; cache in `.media_cache/`, inspect 3 frames (`20%`, `50%`, `80%`) for relevance (`>= 7.0`), pick best active trim, or fall back to stylized `plate` (`media/plates/*`) / `2d` / `3d`. Log `media/licenses.csv`.
+  - **Playwright Document Captures (`1920×1080`, `device_scale_factor=2`):** Hide `header`, `nav`, `aside`, `footer`, `.ad`, cookie/login modals; fail loudly on HTTP `>= 400`, `< 120` chars, or missing target phrase (use official PDF/Wayback render fallback on `403` bot-blocks); dim context (`~32%`); export `<mark>` `getBoundingClientRect()` to `.meta.json`.
+- **Deterministic 2D, Alpha Overlays & 3D Scene Rendering (`scripts/render_scene.py`):**
+  - Every HTML/JS scene MUST expose `window.ready`, `window.sceneDuration`, and **`window.renderAt(tSeconds)`** (single numeric arg, zero `requestAnimationFrame` drift, offline-safe in `scenes/vendor/`).
+  - Run `python scripts/render_scene.py --html <scene.html> --out <out.mp4|mov> [--alpha]` to verify `renderAt(T2) → renderAt(T1)` backward-seek determinism, export `1080p` + `640×360` QA PNGs, and encode opaque `.mp4` or transparent `.mov` (`qtrle`/`prores_ks`) overlays.
+- **Storyboard Generation (`scripts/build_storyboard.py`):**
+  - Phase 2: `python scripts/build_storyboard.py --mode plan` → `storyboard-plan.html`.
+  - Phase 6: `python scripts/build_storyboard.py --mode full` → `storyboard.html` + `storyboard.jpg`.
+- **Sync-Safe Mixing & Video Assembly (`scripts/assemble_video.py`):**
+  - Distinct music stems + `archival_lead` `0 dB` speech + `broll` ambient (`-24 to -18 dB`) + `shot_id`-bound SFX + `sidechaincompress` ducking (`-18 to -24 dB` under narrator & archival speech) + stereo (`-ac 2`) `loudnorm` (`-14.5 ± 1.0 LUFS`, `TP <= -1.5 dBTP`).
+  - `assemble_video.py` **pre-pads outgoing clips by `transition_dur_s`** before FFmpeg `xfade` so total video duration matches `audio/master_mix.wav` (`|video_dur - audio_dur| <= 0.15s`), composites `overlay_alpha` layers cleanly, and encodes `1920×1080` H.264 `crf 16–18`, stereo AAC `256k`.
+- **Hard-Fail MP4 QA (`scripts/qa_mp4.py`):**
+  - Run `python scripts/qa_mp4.py` directly on `build/candidate.mp4` (`ffprobe` stream/duration sync, `ebur128`, `silencedetect`, `select='gt(scene,0.12)'` + `shots.json` pacing verification) to emit `qa/final_mp4_strip.jpg`, `qa/qa_routing.json`, and `qa/report.md`.
 
 ---
 
 ## 2. Quantitative Acceptance Gates (Hard Pass/Fail)
 
-1. **Pacing & Actual MP4 Cut Density:** Actual MP4 detected cuts `>= 7.5/min` (planned `8.0–18.0/min`); max gap between scene cuts `<= 12.0s`; zero static `broll`/`still` holds `> 6.5s`; median shot duration `<= 6.0s`.
-2. **Topic-Specific Real Media & Relevance:** Real `broll` + `still` + `doc_capture` cover `25%–60%` of runtime; **`>= 25` distinct clips/stills** (`6m+`) or `>= 12` (`2–5m`); **max `2×` reuse**; all `broll`/`still` `relevance_score >= 7.0`; zero corner watermarks.
-3. **Anti-PowerPoint Layout & Contrast:** Zero multi-box summary slides; max `<= 6`-word callout labels; zero consecutive duplicate `layout_archetype` cards; zero uncropped browser chrome on `doc_capture`.
-4. **Determinism & Phone-Size (`640×360`) Readability:** Backward seek `renderAt(T2) → renderAt(T1)` matches fresh `renderAt(T1)`; `0.5–1.5s` intra-shot visual changes; zero colliding labels.
-5. **Audio Integrity:** Stereo (`channels == 2`); zero `math.sin` tones; `sfx_per_min >= 5.0` (`shot_id`-bound); integrated loudness `-13.5 to -16.5 LUFS`, true peak `<= -1.0 dBTP`.
+1. **Two-Speed Pacing & Cadence:** Planned shot cadence matches `narrative_mode` (`6.5–19.0` shots/min; `>= 6.5/min` actual visual change or planned shots/min). Static unmoving `broll`/`still` holds `<= 6.5s` (except explicit `archival_lead`/`silent_beat` moments); evolving `2d`/`3d`/overlay anchors (`7–30s`) stage visual progress every `<= 3.5s`.
+2. **Topic-Specific Visual Proof & Relevance:** `broll` + `archival` + `still` + `plate` + `doc_capture` cover `20%–65%` of runtime (`10%–75%` allowed if `hiddenindustrialgeo`-style `2d`/`3d` diagrams carry the rest); `>= 12` distinct visual assets (`2–5m`) or `>= 15–25` (`6m+`); **max `2×` reuse**; all real footage `relevance_score >= 7.0`; zero corner watermarks.
+3. **Anti-PowerPoint Layout & Contrast:** Zero multi-box summary slides; max `<= 6`-word callout labels; zero consecutive duplicate `layout_archetype` static cards; zero uncropped browser chrome on `doc_capture`.
+4. **Determinism & Phone-Size (`640×360`) Readability:** Backward seek `renderAt(T2) → renderAt(T1)` matches fresh `renderAt(T1)`; zero colliding labels at `640×360`.
+5. **Audio Integrity & Sync:** Stereo (`channels == 2`); zero `math.sin` tones; `sfx_per_min >= 2.0` (`shot_id`-bound); integrated loudness **`-13.5 to -16.5 LUFS`**, true peak **`<= -1.5 dBTP`**; **`|video_dur - audio_dur| <= 0.15s`**.
 6. **Post-Encode MP4 Check:** `qa/report.md` PASS and visual inspection of `qa/final_mp4_strip.jpg` clean before promoting `final.mp4`.

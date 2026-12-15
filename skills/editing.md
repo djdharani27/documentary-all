@@ -1,24 +1,30 @@
 # Specialist Skill: Documentary Editing & Rhythm (`editing`)
 
-**Role:** Shot-by-shot Editorial Director. Transform a script from "narration + slow slides" into a tightly paced, high-retention documentary modeled on `@hiddenindustrialgeo`, `@neueconomics`, `@Micro-Econ-YT`, `@fern-tv`, `@CaspianReport`, `@ColdFusion`, and `@Wendoverproductions`.
+**Role:** Shot-by-shot Editorial Director. Build a tightly paced, high-retention documentary modeled on `@hiddenindustrialgeo`, `@neueconomics`, `@Micro-Econ-YT`, `@fern-tv`, `@CaspianReport`, `@ColdFusion`, and `@Wendoverproductions`.
 
-## 1. Per-Shot `/ask` Craft Scouting (Mandatory for Abstract or Key Beats)
-Before locking `shots.json`, never settle for a generic B-roll or text-card default. For every **Cold Open beat**, **major act turn**, and **abstract causal explanation**, invoke **`/ask`** (`mode: creative`) to scout 3–4 concrete editing treatments:
+## 1. Per-Shot `/ask` Craft Scouting (For Abstract or Key Beats)
+Before locking `shots.json`, never settle for generic stock filler. For every **Cold Open beat**, **major act turn**, and **abstract causal explanation**, invoke **`/ask`** (`mode: creative`) to scout 3–4 concrete editing treatments:
 - *"What physical object, archival clip, map move, or visual contrast makes this exact claim visceral in 3–5 seconds?"*
 - *"How would `fern`, `Wendover`, or `ColdFusion` cut this beat without putting a paragraph on screen?"*
 
-## 2. Hard Pacing & Rhythm Rules
-- **Target Cut Density:** **`8.0–15.0 cuts/min`** overall (median shot duration **`3.0–5.5s`**). Never produce a 6-minute film with `< 48` shots.
-- **No Dead Holds:** Static `broll` or `still` shots MUST NOT exceed **`6.5s`**. If a visual idea needs `12–30s` (an *Analytical Anchor* like `hiddenindustrialgeo` `#42` or `Micro-Econ-YT` `#79`), its internal state MUST evolve every **`1.5–3.5s`** (new curve, highlighted region, dimmed prior step, camera push).
-- **Two-Speed Alternation ("Anchor & Breather"):**
-  - **Compression Bursts (`0.4–2.2s`):** Rapid B-roll/photo/3D flashes for cascades, timelines, or mounting pressure (`ColdFusion`, `fern`, `CaspianReport`).
-  - **Pause-Aligned Cuts (`50%–83%`):** Anchor shot boundaries to `>= 0.25s` spoken pauses from `voice/timings.json` (`Phase 3`), using **J-cuts / L-cuts** (`0.2–0.5s` audio lead/trail) across dramatic B-roll turns.
-- **Beat-to-Shot Splitting & Shot-Size Alternation:** Split every narrative beat into **`2–5` complementary shots** (`show` → `orient` → `prove` → `contrast` → `consequence`). Tag `shot_size` (`CU | MCU | MS | FS | WS`) on every `broll`/`still`/`3d` shot and **alternate shot sizes** (target `/REA` mix: `~55% MCU, ~25% MS, ~12% CU, ~8% FS/WS`; never `> 2` consecutive shots at the same framing without an intentional axial punch-in). Never repeat the same medium or framing back-to-back.
+## 2. Two-Speed Pacing & Rhythm Rules
+Match target shot density to `narrative_mode` (never force one rigid cut rate onto every genre):
+- `hiddenindustrialgeo`-style diagram/cutaway: **`7–10` shots/min** (median `4.0–6.0s`)
+- `Wendover` / `Micro-Econ-YT` / `neueconomics`: **`9–12` shots/min** (median `3.5–5.0s`)
+- `ColdFusion` / `fern` cinematic: **`12–15` shots/min** (median `2.5–4.0s`)
+- `CaspianReport` kinetic geopolitical: **`15–19` shots/min** (median `2.0–3.2s`)
 
-## 3. Transition Grammar & Dynamic Accents (Purpose-Driven, Never Uniform)
-- **Hard Cut (`55%–85%` in analytical/forensic edits):** Default between B-roll shots, graphic-to-B-roll switches, **axial punch-in zooms (`punch_in: 1.15–1.25`) on emphasis words**, and photo-to-3D match cuts (`fern`).
-- **Brisk Cross-Dissolve (`dissolve`, `0.3–0.45s`):** Glue heterogeneous archival/stock clips (`Wendover`, `neueconomics`) or execute **hybrid prop bridges**.
-- **Short Directional / Cross Blur (`blur`, `0.3–0.4s`):** Bridge busy textured B-roll cleanly back onto a clean editorial canvas (`hiddenindustrialgeo`).
-- **Kinetic Transitions (`slide`, `whip_pan`, `zoom`, `wipe`, `flash`):** Use FFmpeg `xfade` kinetic transitions for high-energy chapter/compression bursts (`Micro-Econ-YT`, `neueconomics`, `fern`).
-- **Speed Ramps (`speed: 1.15–1.4` or `0.75`) & J/L-Cuts (`0.2–0.5s`):** Use subtle speed ramps (`setpts`) on establishing B-roll, and J/L-cut audio leads across dramatic turns.
-- **Dip to Black/White (`dip_black`/`dip_white`, `0.3–0.6s`):** Reserve strictly for major chapter pivots or emotional silences (`ColdFusion`).
+**Anchor & Breather Alternation:**
+- **No Dead Static Holds:** Unmoving `broll`/`still` shots MUST NOT exceed **`6.5s`** unless explicitly tagged `audio_mode: "archival_lead"` or `"silent_beat"` for testimony/suspense.
+- **Evolving Analytical/3D Anchors (`7–30s`):** Long holds are a signature strength of 6 of the 7 `/REA` channels (`47%–71%` of their runtime is in shots `> 6.5s`). Allow `7–30s` holds on `2d` diagrams, maps, curves, `3d` sweeps, or `plate` parallax **whenever internal visual state evolves every `1.0–3.5s`** (new curve segment, highlighted region, dimmed prior step, camera orbit/push).
+- **Compression Bursts (`0.4–2.2s`):** Rapid archival/B-roll/3D flashes for cascades, timelines, or mounting crisis (`ColdFusion`, `fern`, `CaspianReport`).
+- **Pause-Aligned Cuts (`40%–83%`):** Anchor shot boundaries to `>= 0.25s` spoken pauses or `[ARCHIVAL_CLIP]` turns from `voice/timings.json`, using **J-cuts / L-cuts** (`0.2–0.5s` audio lead/trail) across dramatic turns.
+- **Shot-Size Variety (Allow Consecutive Same-Medium Sequences):** Chaining `broll → broll` montages or `2d → 2d` explanation steps is normal and encouraged. Instead of banning consecutive mediums, tag `shot_size` (`ECU | CU | MCU | MS | FS | WS`) on visual shots and vary framing (`<= 2` consecutive identical framings without an axial `punch_in` or subject change).
+
+## 3. Transition Grammar & Dynamic Accents (Sync-Safe)
+- **Hard Cut (`55%–85%` in forensic/geopolitical edits):** Default between distinct shots, axial **punch-in zooms (`punch_in: 1.15–1.25`)** on emphasis words, and photo-to-3D match cuts (`fern`).
+- **Brisk Cross-Dissolve (`dissolve`, `0.3–0.45s`):** Signature bridge in `Wendover` (`~83%`), `neueconomics` (`~65%`), and `ColdFusion` (`~20%`) for gluing archival clips, aerials, or **match-dissolving** paper/diagrams into 3D scenes (`ColdFusion` `shot_156`).
+- **Short Directional / Cross Blur (`blur`, `0.3–0.4s`):** Bridge textured B-roll back to clean editorial canvases (`hiddenindustrialgeo`).
+- **Kinetic Transitions (`slide`, `whip_pan`, `zoom`, `wipe`, `flash`, `0.25–0.40s`):** Use for chapter turns and compression bursts (`Micro-Econ-YT`, `neueconomics`, `fern`).
+- **Dip to Black / Fade (`dip_black`, `fade`, `0.4–0.6s`):** Reserve for major chapter pivots, title cards (`THE MISSION`), or emotional silences (`ColdFusion`).
+- **Mandatory `xfade` Padding Rule:** Every non-cut overlap transition (`transition_dur_s > 0`) requires `assemble_video.py` to pre-pad the outgoing clip by `transition_dur_s` so total video duration remains locked to `shots[-1].end_s`.

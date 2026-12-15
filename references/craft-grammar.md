@@ -28,6 +28,6 @@ Pick one organizing idea. For example, follow the parcel throughout, borrow the 
 | ColdFusion | 313 | 13.2 | 3.13 s | 1.63–5.30 s |
 | Wendover | 118 | 9.8 | 4.70 s | 2.98–7.51 s |
 
-Calculated from detected shot durations, exclusive quartiles and `(shots − 1) × 60 / seconds`. Detection can split motion or merge a sequence. Compare the **distribution** and the reason for each hold. An evolving explanation can sustain a long shot. Equally long inserts can feel static at any average.
+Calculated from detected shot durations, exclusive quartiles and `(shots − 1) × 60 / seconds`. Detection can split motion or merge a dissolve sequence. Notice that **47%–71% of total runtime** in 6 of the 7 films (`hiddenindustrialgeo` 71%, `Micro-Econ-YT` 66%, `Wendover` 62%, `neueconomics` 57%, `ColdFusion` 52%, `fern` 47%) sits in shots `> 6.5s`—often `12–33s` evolving explanations, 3D camera sweeps, or testimony holds. Compare the **distribution** and the reason for each hold: an evolving explanation or emotional beat sustains a long shot, while an unmotivated static insert feels dead at any average.
 
 The automated reports explicitly lack visual model review. Their guesses about generated footage, lens, narrator, SFX and music cannot establish provenance or useful quotas. Six caption tracks cover seven films. Check audio directly when a transcript is missing. The examples suggest hypotheses to test on the channel's own audience. View counts alone cannot isolate the effect of editing.

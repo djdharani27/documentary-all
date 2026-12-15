@@ -35,7 +35,8 @@ Use at most two font families:
 - **Motion Language:** All entrances/exits use eased curves (`power2.out` / `cubic-bezier(0.22, 1, 0.36, 1)`), never linear slides; stage micro-changes every `0.5–1.5s`.
 
 - **1 Focal Idea Per Cut:** Max `1–2` short callout labels (`<= 6` words each) per graphic shot. **Zero multi-box summary slides** or paragraph walls duplicating narration.
-- **Composite Type Over Motion:** For hero stats (`$10B`, `0.6%`) or chapter titles, prefer compositing bold type directly over darkened/blurred B-roll or 3D renders (`ColdFusion`, `Wendover`, `fern`) rather than isolated text cards.
+- **Composite Type & Vectors Over Motion:** For hero stats (`$10B`, `0.6%`), handwritten checklists, route lines, or chapter titles, prefer compositing crisp transparent-background HTML/SVG (`overlay_alpha: true`) directly over darkened/blurred B-roll or 3D renders (`ColdFusion`, `Wendover`, `Micro-Econ-YT`, `fern`) rather than isolated opaque text cards.
+- **Moody Chapter Title Cards (`cinematic` mode):** Full-screen dark radial/archival canvas (`ColdFusion` style: `THE MISSION`, `HOUSTON, WE HAVE A PROBLEM`, `RE-ENTRY`) with subtle grain, `2–4` uppercase tracked words (`56–84 px`), and a `0.4–0.6s` `fade`/`dissolve` entry.
 
 | Element | 1080p Size | Placement & Rule |
 |---|---|---|

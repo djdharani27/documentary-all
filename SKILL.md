@@ -15,13 +15,13 @@ Take a curious global viewer from one concrete question to an earned answer. The
 
 | Stage | Outcome |
 |---|---|
-| 1 · [Report](phases/01-research.md) | A testable promise, exact evidence and a competing explanation |
-| 2 · [Write and board](phases/02-story-and-shots.md) | Script, designed sequences and a linked `storyboard.html` **before production** |
-| 3 · [Direct the voice](phases/03-voice-and-timing.md) | Approved performance, checked words, captions and frame-locked shots |
-| 4 · [Acquire](phases/04-media-and-proof.md) | Inspected, attributable footage, sound and source excerpts |
-| 5 · [Design and animate](phases/05-graphics-and-3d.md) | Tested opening and hardest explanation, then finished scenes |
-| 6 · [Cut and review](phases/06-storyboard.md) | Watchable mix and edit, refreshed HTML storyboard and recorded review **before final encode** |
-| 7 · [Finish](phases/07-mix-and-render.md) | Verified master, sidecar, credits and playback report |
+| 1 · [Report](phases/01-research.md) | A testable promise, exact evidence, competing explanation, and title/thumbnail concept |
+| 2 · [Write and board](phases/02-story-and-shots.md) | Script, designed sequences and a pre-production `storyboard-plan.html` **before production** |
+| 3 · [Direct the voice](phases/03-voice-and-timing.md) | Approved performance, checked words, captions, foreground archival cues and frame-locked shots |
+| 4 · [Acquire](phases/04-media-and-proof.md) | Inspected, attributable footage, archival clips, stylized plates, sound and source excerpts |
+| 5 · [Design and animate](phases/05-graphics-and-3d.md) | Tested opening and hardest explanation, alpha overlays and unified 3D/2D scenes |
+| 6 · [Cut and review](phases/06-storyboard.md) | Watchable mix and edit, full visual `storyboard.html` and recorded review **before final encode** |
+| 7 · [Finish](phases/07-mix-and-render.md) | Sync-verified master, sidecar, credits and playback report |
 
 ## Work autonomously
 
