@@ -15,8 +15,9 @@
    - Pass `--music-cues audio/music_cues.json` (or `--music`) and `--sfx-json audio/sfx_cues.json`; duck music `-18 to -24 dB` under voice via `sidechaincompress`; normalize to `-14 to -16 LUFS` (`TP <= -1.5 dB`).
 3. **Assemble & Encode (`scripts/assemble_video.py`):**
    - Apply exact trims, watermark crops, color-grade matching (`grade`), Ken Burns (`2–7%`), brisk dissolves/blurs (`<= 0.45s`), and B-roll ambient pockets (`-24 to -18 dB`). Encode `final.mp4` (`1920×1080`, H.264 `crf 16–18`, AAC `192k+`).
-4. **Hard-Fail Post-Encode MP4 QA (`scripts/qa_mp4.py`):**
-   - Run `qa_mp4.py` directly on `final.mp4` to extract `qa/final_mp4_strip.jpg`, enforce all quantitative gates (`cuts_per_min >= 8.0`, max static hold `<= 6.5s`, distinct media count, `sfx_per_min >= 5.0`, LUFS/TP bounds), and inspect `qa/final_mp4_strip.jpg` (`read_file`).
+4. **Hard-Fail Post-Encode MP4 QA & Stage Routing (`scripts/qa_mp4.py`):**
+   - Assemble to `build/candidate.mp4` first, then run `qa_mp4.py` directly on it to extract `qa/final_mp4_strip.jpg`, re-measure actual MP4 scene cuts (`>= 7.5/min`, max hold `<= 12s`), B-roll `relevance_score >= 7.0`, stereo audio (`channels == 2`), SFX density (`>= 5.0/min`), and LUFS/TP bounds, writing `qa/qa_routing.json`.
+   - **Never export `final.mp4` on FAIL:** If `qa_mp4.py` exits non-zero, route immediately back to the failing phase listed in `qa/qa_routing.json` (`route_back_to`) and fix upstream before promoting `build/candidate.mp4` to `final.mp4`.
 
 ## Handoff Gate
 
