@@ -1,0 +1,9 @@
+# Local voice references and machine caches stay private.
+assets/*.wav
+assets/*.mp3
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+.env

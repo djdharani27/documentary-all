@@ -1,7 +1,8 @@
-"""Synthesize narration (Colab Qwen3-TTS primary, Colab F5-TTS / edge-tts fallback) and align with faster_whisper.
+"""Synthesize or ingest narration and estimate word timings with faster_whisper.
 Usage:
   python tts_align.py --script script.txt --out-dir voice/ --engine colab-qwen3
-  python tts_align.py --script script.txt --out-dir voice/ --engine colab-f5 --ref-audio C:/Users/gearz/OneDrive/Desktop/video/narrator_9s.mp3
+  python tts_align.py --script script.txt --out-dir voice/ --engine colab-f5 --ref-audio approved.wav
+  python tts_align.py --script script.txt --out-dir voice/ --engine kokoro
   python tts_align.py --script script.txt --out-dir voice/ --engine edge-tts
   python tts_align.py --audio existing.wav --out-dir voice/
 """
@@ -9,18 +10,12 @@ import argparse
 import asyncio
 import json
 import re
-import shlex
 import subprocess
 from pathlib import Path
 
-DEFAULT_REF_AUDIO = r"C:\Users\gearz\OneDrive\Desktop\video\narrator_9s.mp3"
-DEFAULT_QWEN_ANCHOR = str(Path(__file__).resolve().parents[1] / "assets" / "qwen3_promptB_anchor.wav")
-DEFAULT_QWEN_ANCHOR_TEXT = (
-    "Imagine, for a moment, that you own a company worth a hundred billion dollars. "
-    "You've got millions of customers. Your competitors are struggling. "
-    "And you've just recorded the most profitable year in your company's history. "
-    "Sounds like a fairly good position to be in, doesn't it?"
-)
+from captions import generate
+from timeline import file_hash, read_json
+import wave
 DEFAULT_QWEN_INSTRUCT = (
     "A charismatic male documentary narrator in his early thirties with a distinctly authentic General Australian accent, "
     "warm slightly textured baritone, natural non-rhotic pronunciation, Australian vowel shifts and relaxed connected speech. "
@@ -40,14 +35,6 @@ def clean_caption_text(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
-def fmt_vtt(sec: float) -> str:
-    ms = int(round(max(0.0, sec) * 1000))
-    h, rem = divmod(ms, 3600000)
-    m, rem = divmod(rem, 60000)
-    s, ms = divmod(rem, 1000)
-    return f"{h:02d}:{m:02d}:{s:02d}.{ms:03d}"
-
-
 def transcribe_ref_audio(ref_audio: Path, model_size: str = "base") -> str:
     """Auto-transcribe reference audio via faster_whisper when --ref-text is omitted."""
     from faster_whisper import WhisperModel
@@ -58,35 +45,21 @@ def transcribe_ref_audio(ref_audio: Path, model_size: str = "base") -> str:
     return " ".join(seg.text.strip() for seg in segments).strip()
 
 
-def stitch_wavs_with_pauses(wav_paths: list[Path], pause_ms: int, tmp_dir: Path, out_wav: Path) -> None:
-    silence_wav = tmp_dir / "silence.wav"
-    subprocess.run(
-        [
-            "ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono",
-            "-t", f"{pause_ms / 1000.0:.3f}", str(silence_wav),
-        ],
-        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-    )
-    norm_parts = []
-    for idx, src in enumerate(wav_paths):
-        norm = tmp_dir / f"norm_{idx:03d}.wav"
-        subprocess.run(
-            ["ffmpeg", "-y", "-i", str(src), "-ar", "24000", "-ac", "1", str(norm)],
-            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-        )
-        norm_parts.append(norm)
-        if idx < len(wav_paths) - 1:
-            norm_parts.append(silence_wav)
-
-    list_file = tmp_dir / "concat.txt"
-    list_file.write_text(
-        "\n".join(f"file '{p.resolve().as_posix()}'" for p in norm_parts),
-        encoding="utf-8",
-    )
-    subprocess.run(
-        ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(list_file), "-c", "copy", str(out_wav)],
-        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-    )
+def stitch_wavs_with_pauses(wav_paths: list[Path], pause_ms: int | list, tmp_dir: Path, out_wav: Path) -> None:
+    """Keep a single speaker across takes. Let the director vary the gaps at paragraph boundaries."""
+    gaps = pause_ms if isinstance(pause_ms, list) else [pause_ms] * (len(wav_paths) - 1)
+    if len(gaps) != len(wav_paths) - 1 or any(type(ms) is not int or ms < 0 for ms in gaps):
+        raise ValueError("Give one non-negative integer gap in ms between each pair of paragraphs")
+    with wave.open(str(out_wav), "wb") as output:
+        output.setparams((1, 2, 24000, 0, "NONE", ""))
+        for i, src in enumerate(wav_paths):
+            data = subprocess.check_output(["ffmpeg", "-v", "error", "-i", str(src), "-ar", "24000",
+                                            "-ac", "1", "-f", "s16le", "-"])
+            if not data:
+                raise ValueError(f"Empty voice file: {src}")
+            output.writeframes(data)
+            if i < len(gaps):
+                output.writeframes(b"\0" * (48 * gaps[i]))
 
 
 def synth_colab_qwen3(
@@ -100,7 +73,7 @@ def synth_colab_qwen3(
     anchor_wav: Path | None = None,
     anchor_text: str | None = None,
 ) -> None:
-    """Synthesize consistent narration on Colab T4 using Qwen3-TTS-12Hz-1.7B-Base voice cloning from a locked Prompt B anchor."""
+    """Use a designed voice unless an authorized anchor and its transcript are explicit."""
     tmp_dir.mkdir(parents=True, exist_ok=True)
     use_anchor = anchor_wav and anchor_wav.is_file()
     runner_py = tmp_dir / "run_qwen3_chunks.py"
@@ -108,7 +81,7 @@ def synth_colab_qwen3(
         runner_src = "\n".join([
             "import soundfile as sf, torch",
             "from qwen_tts import Qwen3TTSModel",
-            f"ref_text = {json.dumps(anchor_text or DEFAULT_QWEN_ANCHOR_TEXT)}",
+            f"ref_text = {json.dumps(anchor_text)}",
             f"paragraphs = {json.dumps(paragraphs)}",
             "model = Qwen3TTSModel.from_pretrained('Qwen/Qwen3-TTS-12Hz-1.7B-Base', device_map='cuda:0', dtype=torch.float16, attn_implementation='sdpa')",
             "prompt = model.create_voice_clone_prompt(ref_audio='/content/anchor.wav', ref_text=ref_text, x_vector_only_mode=False)",
@@ -218,6 +191,24 @@ async def synth_edge_tts(paragraphs: list[str], voice: str, rate: str, pause_ms:
     stitch_wavs_with_pauses(wav_paths, pause_ms, tmp_dir, out_wav)
 
 
+def synth_local(paragraphs, voice, speed, pause_ms, tmp_dir, out_wav):
+    import numpy as np
+    import soundfile as sf
+    from kokoro import KPipeline
+
+    tmp_dir.mkdir(parents=True, exist_ok=True)
+    pipeline = KPipeline(lang_code=voice[0], repo_id="hexgrad/Kokoro-82M")
+    paths = []
+    for i, text in enumerate(paragraphs):
+        data = [x.audio.cpu().numpy() for x in pipeline(text, voice=voice, speed=speed)]
+        if not data:
+            raise ValueError(f"No narration for paragraph {i+1}")
+        dest = tmp_dir / f"local_{i:03d}.wav"
+        sf.write(dest, np.concatenate(data), 24000)
+        paths.append(dest)
+    stitch_wavs_with_pauses(paths, pause_ms, tmp_dir, out_wav)
+
+
 def load_audio_16k_mono(audio_path: Path):
     import numpy as np
     pcm = subprocess.check_output(
@@ -251,13 +242,11 @@ def align_audio(wav_path: Path, out_dir: Path, model_size: str = "base"):
                 "after_word": words[i]["word"],
             })
 
-    vtt_lines = ["WEBVTT", ""]
-    for idx, c in enumerate(cues, 1):
-        vtt_lines.extend([str(idx), f"{fmt_vtt(c['start'])} --> {fmt_vtt(c['end'])}", c["text"], ""])
-
-    (out_dir / "narration.vtt").write_text("\n".join(vtt_lines), encoding="utf-8")
+    if not words:
+        raise ValueError("No speech recognized. Check the input and language")
     (out_dir / "timings.json").write_text(
-        json.dumps({"duration": round(info.duration, 3), "words": words, "pauses": pauses, "cues": cues}, indent=2),
+        json.dumps({"duration": round(info.duration, 3), "words": words, "pauses": pauses,
+                    "voice_sha256": file_hash(wav_path), "cues": cues}, indent=2),
         encoding="utf-8",
     )
 
@@ -267,19 +256,34 @@ def main():
     ap.add_argument("--script", help="Plain narration text file (paragraphs separated by blank lines)")
     ap.add_argument("--audio", help="Optional existing voiceover audio file")
     ap.add_argument("--out-dir", required=True)
-    ap.add_argument("--engine", choices=("colab-qwen3", "colab-f5", "edge-tts"), default="colab-qwen3")
-    ap.add_argument("--instruct", default=DEFAULT_QWEN_INSTRUCT, help="VoiceDesign prompt for colab-qwen3")
-    ap.add_argument("--anchor-wav", default=DEFAULT_QWEN_ANCHOR, help="Locked Prompt B anchor WAV for Qwen3-TTS-Base cloning")
-    ap.add_argument("--anchor-text", default=DEFAULT_QWEN_ANCHOR_TEXT)
+    ap.add_argument("--engine", choices=("colab-qwen3", "colab-f5", "edge-tts", "kokoro"))
+    ap.add_argument("--instruct", help="VoiceDesign prompt for colab-qwen3")
+    ap.add_argument("--anchor-wav", help="Explicit authorized reference for colab-qwen3")
+    ap.add_argument("--anchor-text", help="Exact transcript of the supplied reference")
     ap.add_argument("--seed", type=int, default=42)
-    ap.add_argument("--ref-audio", default=DEFAULT_REF_AUDIO)
+    ap.add_argument("--ref-audio")
     ap.add_argument("--ref-text", default=None, help="Exact transcript of --ref-audio (auto-transcribed if omitted)")
     ap.add_argument("--colab-session", default="tts")
     ap.add_argument("--voice", default="en-US-AndrewMultilingualNeural")
     ap.add_argument("--rate", default="+0%")
+    ap.add_argument("--local-voice", default="bm_george")
+    ap.add_argument("--speed", type=float, default=1.0)
     ap.add_argument("--pause-ms", type=int, default=500)
+    ap.add_argument("--pauses", type=Path, help="JSON list of gap lengths in ms between paragraphs")
     ap.add_argument("--whisper-model", default="base")
     args = ap.parse_args()
+    if args.audio and args.engine:
+        ap.error("Use --audio to align a take, or --engine to synthesize one")
+    if not args.audio and (not args.engine or not args.script):
+        ap.error("Supply --audio or both --script and --engine")
+    if args.anchor_wav or args.anchor_text:
+        if (args.engine != "colab-qwen3" or args.instruct or not args.anchor_wav
+                or not args.anchor_text or not Path(args.anchor_wav).is_file()):
+            ap.error("Use a valid --anchor-wav and --anchor-text for colab-qwen3 without --instruct")
+    if args.engine == "colab-f5" and not args.ref_audio:
+        ap.error("colab-f5 requires an explicit authorized --ref-audio")
+    if args.pause_ms < 0 or args.speed <= 0:
+        ap.error("Invalid pause or speed")
 
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -293,11 +297,21 @@ def main():
                 check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
             )
     elif args.script:
-        raw = Path(args.script).read_text(encoding="utf-8")
+        raw = Path(args.script).read_text(encoding="utf-8-sig")
         paragraphs = [p.strip() for p in re.split(r"\n\s*\n", raw) if p.strip()]
+        if not paragraphs:
+            ap.error("Script is empty")
+        if args.pauses:
+            gaps = read_json(args.pauses)
+            if (not isinstance(gaps, list) or len(gaps) != len(paragraphs) - 1
+                    or any(type(n) is not int or n < 0 for n in gaps)):
+                ap.error("Give one non-negative integer gap in ms between each pair of paragraphs")
+            args.pause_ms = gaps
         if args.engine == "colab-qwen3":
             aw = Path(args.anchor_wav) if args.anchor_wav else None
-            synth_colab_qwen3(paragraphs, args.instruct, args.pause_ms, out_dir / "_tmp", out_wav, args.colab_session, args.seed, aw, args.anchor_text)
+            synth_colab_qwen3(paragraphs, args.instruct or DEFAULT_QWEN_INSTRUCT, args.pause_ms, out_dir / "_tmp", out_wav, args.colab_session, args.seed, aw, args.anchor_text)
+        elif args.engine == "kokoro":
+            synth_local(paragraphs, args.local_voice, args.speed, args.pause_ms, out_dir / "_tmp", out_wav)
         elif args.engine == "colab-f5":
             ref_path = Path(args.ref_audio)
             if not ref_path.is_file():
@@ -314,7 +328,8 @@ def main():
         check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
     )
     align_audio(out_wav, out_dir, args.whisper_model)
-    print(f"Aligned narration written to {out_dir}")
+    generate(out_dir, Path(args.script) if args.script else None)
+    print(f"Check {out_dir}/draft.vtt against the audio before saving narration.vtt")
 
 
 if __name__ == "__main__":
