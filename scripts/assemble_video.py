@@ -108,6 +108,12 @@ def prepare(proj, s, size):
                         f"crop=iw/({z0}+({z1}-{z0})*{curve}):ih/({z0}+({z1}-{z0})*{curve}),scale={w}:{h}:flags=lanczos"]
         else:
             filters += [f"fps={fps}", dimension_filter(s, w, h)]
+    if s.get("overlay_badge"):
+        badge = str(s["overlay_badge"]).replace("\\", "\\\\").replace(":", "\\:").replace("'", "\\'")
+        filters.append(
+            f"drawtext=text='{badge}':x=56:y=52:fontsize=26:fontcolor=white@0.92:"
+            f"box=1:boxcolor=0x12171E@0.78:boxborderw=10"
+        )
     filters += [f"trim=end_frame={frames+tail}", "setsar=1", "format=yuv420p",
                 f"settb=1/{fps}", "setpts=N"]
     return args + ["-i", str(src)], ",".join(filters)
