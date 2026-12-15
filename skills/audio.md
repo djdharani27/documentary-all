@@ -15,7 +15,7 @@ Synthesize via Google Colab (`Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign` or `F5-TTS` 
 - Foreground `archival_lead` clips run at **`0 dB` speech parity** while the narrator pauses and music ducks `-18 to -24 dB` (or drops to silence). Add subtle radio/archival EQ filtering only when matching real broadcast texture.
 
 ## 3. Melodic Electronic / Chillstep Score (`~100 BPM`)
-- **Multi-Cue Stem Progression (Never Flat Ambient Drone Wallpaper):** Use **distinct melodic electronic / synth-pulse / chillstep stems** across story stages (`curiosity synth pulse` → `warm melodic setup` → `driving bass/arp escalation` → `tense sub-pulse climax` → `reflective piano/pad resolution`). Never stretch one flat ambient drone pad across the film. Use `/ask` (`mode: scout`) to find clean royalty-free/CC0 stems.
+- **Multi-Cue Stem Progression (Never Flat Ambient Drone Wallpaper):** Use **distinct melodic electronic / synth-pulse / chillstep stems** across story stages (`curiosity synth pulse` → `warm melodic setup` → `driving bass/arp escalation` → `tense sub-pulse climax` → `reflective piano/pad resolution`). Never stretch one flat ambient drone pad across the film. Scout clean royalty-free/CC0 stems via `/ask` (`mode: scout`) across **FreePD (Electronic/Ambient), Incompetech, Pixabay Music, Mixkit, or user-supplied/Epidemic stems** (or generate clean instrumental stems on Colab if GPU is free).
 - **Intentional Silence Drop-Outs (`< -35 dB`):** Cut the score completely right before shocking turns, switch failures, or climax waits (`shot_258` parachute wait) so silence and real sound hit with maximum weight.
 - Duck score **`-18 to -24 dB`** under both narrator and `archival_lead` speech via FFmpeg `sidechaincompress`.
 

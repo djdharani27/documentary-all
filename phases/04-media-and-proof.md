@@ -18,9 +18,9 @@
      - `< 720p` source clips **OR** clips whose **post-crop effective resolution** drops below `1280×720` (e.g., cropping/zooming `1.5×` on an `800×450` clip yields an upscaled `533×300` image), or static blank frames,
      - Relevance score `< 7.0` against `visual_intent`.
 
-2. **Avoid Static Stills — Use AI Video Clips or Multi-Layer `2.5D` Plates (`media/plates/*`):**
-   - **Real Motion Over Stills:** Prefer authentic moving archival video or AI video generation (`Flow`, `Runway`, `Kling`, `Veo` when available) for dramatic historical/atmospheric shots instead of flat Ken Burns zoom on a JPEG.
-   - **Layered Cinematic Plates:** When using `image-generator` for dramatic inside-room tension or physical metaphors without real footage (e.g., astronauts in a dark freezing cabin, an engineer's notepad on a desk), generate cohesive **ColdFusion-grade editorial illustrations / cinematic plates** matching the Series & Visual Bible, paired with depth separation + particle assets so Phase 5 renders true `2.5D` motion—never a static single-plane zoom.
+2. **Avoid Static Stills — Use Real Archival Motion or Multi-Layer `2.5D` Depth Plates (`media/plates/*`):**
+   - **Real Motion First:** Prefer authentic moving archival video first (or AI video clips only if the user supplies them or has Google Flow/video gen open—do not assume external APIs like Runway/Kling/Veo are available).
+   - **Layered `2.5D` Plates (`image-generator`):** When no real footage exists for inside-room tension or historical reconstructions, generate cohesive **ColdFusion-grade editorial plates** via `image-generator` matching the Series & Visual Bible, then separate foreground/midground depth + dust/ember/smoke particle canvases in Phase 5—never animate a flat JPEG with bare Ken Burns zoom.
 
 3. **Capture Clean Unhighlighted Newsprint & Primary Documents (`media/docs/*.png`):**
    - Capture via Playwright (`1920×1080`, `device_scale_factor=2`): **strip ALL `header`, `nav`, `aside`, `footer`, `.ad`, and cookie banners**, verify `< 400` HTTP status + target phrase present, and crop tightly to the masthead + decisive paragraph.

@@ -11,7 +11,7 @@
 1. **Synthesize or Ingest Narration (`voice/narration.wav`):**
    - If human narration was supplied, normalize and inspect it.
    - Otherwise, strip `[VISUAL]`/`[LOOP]`/`[PAUSE]` tags, normalize symbols (`$`, `₹`, `%`, years, acronyms) into naturally spoken text, and **split cleanly around `[ARCHIVAL_CLIP]` windows** so the narrator pauses completely during foreground archival broadcasts/interviews.
-   - Synthesize using **ColdFusion Warm Reflective Voice** (`Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign` or `F5-TTS` voice clone on Colab T4, or local `Kokoro` / `edge-tts` if Colab is unavailable—use `/ask` `mode: unstick` if a TTS runtime hits issues).
+   - Synthesize using **ColdFusion Warm Reflective Voice** (`Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign`, `F5-TTS`, or `Chatterbox` on Colab T4 when a GPU slot is free, or local `Kokoro` / `edge-tts` if Colab is busy/unavailable—use `/ask` `mode: unstick` if a TTS runtime hits issues).
    - **Seamless Chunk Joins & Voice Polish:** Generate `1–3` sentence chunks with a fixed seed inside one session, join adjacent chunks with **15–30 ms crossfades**, trim dead air/metallic tail artifacts, apply a **warm voice EQ & compression chain** (gentle `+2 dB` warmth around `130 Hz`, `3.5 kHz` presence clarity, de-ess, light `2:1` compression—never raw dry robotic TTS), inspect proper-noun pronunciation, honor `[PAUSE: Xs]`, and **immediately run `colab stop -s tts`**. If Colab is unavailable and fallback (`Kokoro` / `edge-tts`) is used, state explicitly in `qa/report.md` that fallback TTS was used rather than human/VoiceDesign VO.
 
 2. **Ground-Truth Forced Alignment & Captions:**
