@@ -3,12 +3,13 @@
 - **Subagent Role:** Editorial Director
 - **Inputs:** `brief-ledger.md`, `shots.json`, `scenes/renders/*`, `qa/*_1080p.png`, `media/inspect/*_strip.jpg`, `media/docs/*.png`, `voice/timings.json`
 - **Skills & References:** [Editing Skill](../skills/editing.md), [Infographics Skill](../skills/infographics.md), [Craft Grammar](../references/craft-grammar.md)
-- **Outputs:** `storyboard.html`, `storyboard.jpg`, `storyboard-review.md`
+- **Outputs:** `storyboard.html`, `storyboard.jpg`, `retention-map.json`, `storyboard-review.md`
 - **Next:** [07 — Mix, Render & QA](07-mix-and-render.md)
 
 ## Execution Instructions
 
-1. **Generate Complete Visual Storyboard (`scripts/build_storyboard.py`):**
+1. **Generate Complete Visual Storyboard & Pre-Render Retention Map:**
+   - Run `python scripts/retention_map.py --shots shots.json --script script.md --out retention-map.json --strict` to verify hook cut density (`>= 2` shots in `0–5s`), pattern interrupts (`<= 15s` max gap), midpoint re-hook (`40%–60%`), and `[LOOP: OPEN]` → `[LOOP: PAYOFF]` pairing before any final render.
    - Run `scripts/build_storyboard.py` **before** final video assembly/encoding to generate `storyboard.html` and `storyboard.jpg` covering every shot in order.
 2. **Director's Pre-Render Audit (`storyboard-review.md`):**
    - Inspect `storyboard.jpg` (`read_file`) end-to-end and verify:
