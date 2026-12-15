@@ -29,7 +29,7 @@ def sample(video: Path, indexes, width=640):
         script = d / "sample.ffgraph"
         script.write_text(f"select={select},scale={width}:-2:flags=lanczos,setsar=1", encoding="utf-8")
         subprocess.run(["ffmpeg", "-loglevel", "error", "-xerror", "-i", str(video),
-                        "-filter_script:v", str(script), "-an", "-fps_mode", "passthrough",
+                        "-/filter:v", str(script), "-an", "-fps_mode", "passthrough",
                         "-q:v", "2", "-frames:v", str(len(indexes)), str(d / "%06d.jpg")],
                        check=True)
         results = {}
